@@ -126,7 +126,7 @@ The day-ahead market clears the projected aggregated power generation $P_g^o$ an
 \begin{equation} 
 P_g^o + \sum_{j\in\Omega} \alpha_j x_j^o  = x_{n+1}^o, \label{eq:DA_power}
 \end{equation}
-where $x_{n+1}^o=P_L^o$, $\alpha_j\in[0,\infty)$, and $\alpha_j x_j^o =\alpha_j P_j^o$ represent the bids by the renewable generation operators into the day-ahead market. Similarly, the real-time market clears the aggregated power generation $P_g$ and its associated price $\lambda$ by minimizing $J(P_g)$ under the following real-time power balance constraint:
+where $x_{n+1}^o=P_L^o$, \st{\mbox{$\alpha_j\in[0,\infty)$}} \hl{\mbox{$\alpha_j\in[0,1]$} when bids are capped at forecast generation, or \mbox{$\alpha_j\in[0,\infty)$} in the uncapped analysis}, and $\alpha_j x_j^o =\alpha_j P_j^o$ represent the bids by the renewable generation operators into the day-ahead market. Similarly, the real-time market clears the aggregated power generation $P_g$ and its associated price $\lambda$ by minimizing $J(P_g)$ under the following real-time power balance constraint:
 \begin{equation} 
 P_g + \sum_{j\in\Omega} x_j   = x_{n+1}. \label{eq:RT_power}
 \end{equation}
@@ -223,7 +223,7 @@ which yields the optimal bidding strategy \eqref{eq:optimal_1}. This completes t
 
 It follows from \eqref{eq:alpha_1} that
 \[ \lim_{\beta\rightarrow-1/(4a_2)} \alpha = 0, \quad  \lim_{\beta\rightarrow0} \alpha = 0.5, \quad \lim_{\beta\rightarrow +\infty} \alpha = 1. \]
-Since $\alpha\in[0,1]$, the design parameter $\beta$ translates an operator's risk level into a specific choice of $\alpha$ value. Although the specific value corresponding to the risk neutral choice may differ, this translation is applicable to not only cooperative coalition game but also noncooperative games. 
+\st{Since \mbox{$\alpha\in[0,1]$}} \hl{For the common coalition coefficient, \mbox{$\alpha\in[0,1]$}}, the design parameter $\beta$ translates an operator's risk level into a specific choice of $\alpha$ value. Although the specific value corresponding to the risk neutral choice may differ, this translation is applicable to not only cooperative coalition game but also noncooperative games. 
 
 The following theorem provides the solution to non-cooperative optimization in which each agent devises its strategy according to its own objective function $J_i$. 
 
@@ -497,6 +497,26 @@ All operators gain equally from adopting the risk seeking strategy and moving fr
 
 In what follows, the Pareto-optimal bidding strategy is cast into a distributed optimization algorithm so that {\it minimum} information sharing is needed and privacy is protected.   
 
+\subsection{\texorpdfstring{\protect\hl{Bidding Limits and Saturation}}{Bidding Limits and Saturation}}
+\hl{For positive forecasts, bid limits \mbox{$0\le\alpha_i x_i^o\le u_i$}, and \mbox{$\beta_i\ge-1/(4a_2)$}, strict concavity gives}
+\begin{equation}
+\colorbox{yellow!45}{$\alpha_i^{\rm BR}=\left[\dfrac{(1+4a_2\beta_i)(x_r^o-\sum_{j\ne i}\alpha_jx_j^o)}{(2+4a_2\beta_i)x_i^o}\right]_0^{u_i/x_i^o},$}
+\label{eq:cap_best_response}
+\end{equation}
+\hl{where brackets denote interval projection. For forecast caps, uncapped RN and ERS bids are feasible when every \mbox{$\eta_i$} is at least \mbox{$1/(n+1)$} and \mbox{$1/(2n)$}, respectively. Capped RN bids satisfy \mbox{$\alpha_i=\min\{u_i,t\}/x_i^o$} with \mbox{$t+\sum_i\min\{u_i,t\}=x_r^o$}.}
+
+\hl{By \mbox{\eqref{eq:Pi_exp}}, the optimal feasible total bid is \mbox{$T=\min\{x_r^o/2,\sum_i u_i\}$}. Choose}
+\begin{equation}
+\colorbox{yellow!45}{$\alpha_i^*=\min\{u_i,t\}/x_i^o,\qquad\sum_i\min\{u_i,t\}=T.$}
+\label{eq:cap_level}
+\end{equation}
+\hl{Find \mbox{$t$} by sharing the remaining target equally among unsaturated operators, fixing bids at any exceeded caps, and repeating. If \mbox{$T=\sum_i u_i$}, all bids equal their caps. This rule preserves nonnegativity and the target total. The common coefficient}
+\begin{equation}
+\colorbox{yellow!45}{$\beta^{\rm cap}=\dfrac{1}{4a_2}\left(\dfrac{t}{x_r^o-T}-1\right)$}
+\label{eq:cap_beta}
+\end{equation}
+\hl{induces this allocation: since \mbox{$x_r^o-T>0$}, unsaturated bids satisfy \mbox{\eqref{eq:cap_best_response}}, while saturated bids have unconstrained best responses at least their caps. Hence the allocation is Nash for the redesigned objectives and Pareto efficient in expected profits. The original ERS coefficient is recovered when caps do not bind and \mbox{$T=x_r^o/2$}. Algorithm 1 implements uncapped ERS; capped implementation additionally requires the saturation calculation.}
+
 \section{Distributed Risk Aware Solutions}
 
 It follows from \eqref{eq:Pi_exp}, Theorem 1, Theorem 2, and Corollary~4 that the Pareto-optimal total profit 
@@ -622,28 +642,23 @@ Table~\ref{tab:comparison}
 %and Figure~\ref{fig:algo1_comp_alpha}--\ref{fig:algo1_comp_profit}
 summarizes the performance of all four strategies. The distributed Algorithm~1 exactly reproduces the centralized Pareto-optimal result: each operator independently estimates $\hat{n}_i=3$ and $\hat{x}_r^o=300$\,MW from the consensus protocols and submits its own bid $\alpha_i^*$, yet the group achieves the same collective profit as the centralized solution without any operator revealing private information. Table~\ref{tab:comparison} also
 % or Figure~\ref{fig:algo1_comp_alpha}
-shows that RN Nash bids are noticeably higher for all operators, with operator~3 of the smallest capacity ($\eta_3=0.267$) bidding the highest and closest to the upper bound (of $\alpha_i^*\le1$). In essence, RS strategies push all bids down toward the coalition values. 
+shows that RN Nash bids are noticeably higher for all operators, with operator~3 of the smallest capacity ($\eta_3=0.267$) bidding the highest and \st{closest to the upper bound (of \mbox{$\alpha_i^*\le1$})} \hl{closest to bidding its full forecast quantity}. In essence, RS strategies push all bids down toward the coalition values. 
 
 Figure~\ref{fig:algo1_comp_profit_perunit_s1} compares 
 per-unit profits under the four different strategies. Specifically, we see that all the operators share the same per-unit profit under the coalition strategy and the total profit is maximized; that all the operators achieve lower profits under the risk neutral Nash strategy, with the higher-capacity operator(s) suffering more reduction; and that equal risk seeking Nash strategy (either centralized or distributed) achieves Pareto-optimal performance (the same as the coalition strategy) collectively, with the total profit being maximized (to the same value as the coalition solution) and with the lower-capacity operator(s) gaining more profit enhancement. Indeed, all the operators benefit from adopting an equal risk seeking Nash strategy, albeit non-uniformly. The equal risk seeking result assumes all operators adopt the same $\beta'=-\tfrac{1}{6}$; the following subsection examines what happens when they do not.
 
 \subsection{\texorpdfstring{\protect\hl{Unilateral Deviations}}{Unilateral Deviations}}
-\hl{Let \mbox{$q_i=\alpha_i x_i^o$}, \mbox{$R=\sum_jx_j^o>0$}, and \mbox{$Q=\sum_jq_j$}. Equations \mbox{\eqref{eq:Pi_j_exp}} and \mbox{\eqref{eq:sigma_lambda}} give, up to terms independent of bids,}
-\[
-\colorbox{yellow!45}{$J_i=2a_2q_i(R-Q)-4a_2^2\beta_i(R-Q)^2+C_i.$}
-\]
-\hl{Under ERS, \mbox{$q_i^*=R/(2n)$}, \mbox{$Q^*=R/2$}, and \mbox{$\beta_i^*=(1-n)/(4a_2n)$}. Hold all other bids fixed and increase operator \mbox{$i$}'s bid by \mbox{$d$}. Direct subtraction yields}
-\[
-\colorbox{yellow!45}{$\Delta\Pi_i=2a_2\left[\dfrac{R(n-1)}{2n}d-d^2\right].$}
-\]
-\hl{For \mbox{$n>1$} and \mbox{$a_2>0$}, expected profit is maximized at \mbox{$d^*=R(n-1)/(4n)$}, provided the resulting bid is feasible. The gain is \mbox{$2a_2(d^*)^2>0$}. Setting \mbox{$\beta_i=0$} makes this the controller's best response to the unchanged bids of the other operators. However, evaluating the same bid change with the original ERS coefficient gives}
-\[
-\colorbox{yellow!45}{$\Delta J_i=-2a_2(1+2a_2\beta_i^*)d^2
-=-a_2\dfrac{n+1}{n}d^2.$}
-\]
-\hl{Thus every nonzero feasible bid deviation lowers the original objective, consistently with the fixed-coefficient Nash equilibrium. An owner maximizing expected profit can nevertheless gain by changing its coefficient and bid. Changing the coefficient alone leaves monetary profit unchanged.}
-
-\hl{In this example, \mbox{$R=300$} MW, \mbox{$n=3$}, and \mbox{$a_2=0.1$}. Operator 1 can raise its bid from 50 to 100 MW, gaining 500 \$/hr in expected profit while losing 333.33 \$/hr in its original ERS objective. This calculation holds the other bids fixed and does not describe a new equilibrium after all operators readjust.}
+\hl{Under ERS, all three operators choose \mbox{$a_2\beta_i=-1/6$} and bid 50 MW each. Suppose operator 1 instead chooses \mbox{$\beta_1=0$} and bids 100 MW while operators 2 and 3 retain their 50 MW bids. The day-ahead price falls from 51 to 41 \$/MWh. Using the same profit convention as Table \mbox{\ref{tab:comparison}}, which excludes the covariance offset, the expected profits are}
+\begin{center}
+\colorbox{yellow!45}{\begin{tabular}{lrrr}
+Operator & ERS & Deviation & Change\\
+1 & 4,020 & 4,520 & $+500$\\
+2 & 3,600 & 3,100 & $-500$\\
+3 & 3,180 & 2,680 & $-500$\\
+Total & 10,800 & 10,300 & $-500$
+\end{tabular}}
+\end{center}
+\hl{All entries are in \$/hr. Operator 1 gains at the expense of the other operators, while aggregate profit falls. Evaluated with the original ERS coefficients, the objectives \mbox{$J_1,J_2,J_3$} decrease by 333.33, 1,333.33 and 1,333.33 \$/hr, respectively. Thus operator 1 gains in expected profit but loses under its original objective. The other operators' bids are held fixed in this comparison.}
 
 \subsection{Unequal Risk Levels}
 
@@ -671,7 +686,8 @@ URS S1-D           & $(0.292,\,0.350,\,1.000)$ & $(29.8,\,31.5,\,51.0)$ & $10{,}
 
 While $\Pi$ is optimized, there are substantial disparities among the values of $\Pi_i$ under URS S1-A and URS S1-B. This is because different risk seeking levels adopted by the operators push some of their bidding values substantially away from coalition bidding values or ERS bidding values. Clearly, some of the operators would feel unfair as a result of different risk seeking levels, which further justifies the use of the proposed ERS strategy.
 
-URS strategy S1-B also pushes operator 3's bid above $1$, which is an overbidding case. Capping $\alpha_3^*$ at $1$ renders URS strategy S1-C, which, while simple for operator 3 to implement, is no longer Pareto optimal. URS strategy S1-D restores Pareto optimality by re-calculating $\alpha_i^*$. Detailed analysis on achieving Pareto optimality while disallowing overbid is not included in this paper due to page limitation. 
+\st{URS strategy S1-B also pushes operator 3's bid above \mbox{$1$}, which is an overbidding case. Capping \mbox{$\alpha_3^*$} at \mbox{$1$} renders URS strategy S1-C, which, while simple for operator 3 to implement, is no longer Pareto optimal. URS strategy S1-D restores Pareto optimality by re-calculating \mbox{$\alpha_i^*$}. Detailed analysis on achieving Pareto optimality while disallowing overbid is not included in this paper due to page limitation. }
+\hl{S1-B exceeds operator 3's forecast cap. S1-C clips that bid alone and need not remain a Nash equilibrium. S1-D has quantities \mbox{$(35,35,80)$} MW, totaling 150 MW; it attains maximum aggregate profit and is induced by \mbox{$a_2\boldsymbol\beta=(-23/120,-23/120,-7/60)$}, as direct substitution in \mbox{\eqref{eq:cap_best_response}} verifies. The common-coefficient construction in \mbox{\eqref{eq:cap_level}} instead gives \mbox{$(47.5,47.5,30)$} MW for forecasts \mbox{$(120,100,30)$} MW. For forecasts \mbox{$(1,18,18,18,45)$}, it gives \mbox{$(1,12.25,12.25,12.25,12.25)$} MW, avoiding negative bids.}
 
 Several general observations can be seen from the case study:
 \begin{itemize}
