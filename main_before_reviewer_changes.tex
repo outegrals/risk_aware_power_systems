@@ -143,7 +143,7 @@ where $\beta_i\in\mathbb{R}$,
 = \lambda^o \alpha_i x_i^o + \mathbb{E}[\lambda (x_i - \alpha_i x_i^o)], \label{eq:Pi_i}
 \end{equation}
 \end{subequations}
-and the pair $\{\alpha_i, \; \beta_i\}$ represents the bidding strategy of the $i$-th operator into the electricity markets. Throughout this paper, $J_i$ exclusively denotes the risk aware objective defined in~\eqref{eq:J_i}; the special case $\beta_i=0$ reduces $J_i$ to pure expected profit maximization and is referred to as the risk neutral strategy. If $\beta_i=0$ is chosen, the $i$-th entity aims to maximize its average profit from the total revenues from participating in the day-ahead and real-time markets. By selecting $\beta_i>0$, the $i$-th entity also attempts to reduce its profit variation by suppressing variations of real-time price $\lambda$ around day-ahead price $\lambda^o$.  By choosing $\beta_i<0$, the $i$th entity tries to maximize its profit by encouraging more variations of real-time price $\lambda$ around day-ahead price $\lambda^o$. In other words, the $i$-th entity is risk averse if $\beta_i>0$ and risk seeking if $\beta_i<0$.
+and the pair $\{\alpha_i, \; \beta_i\}$ represents the bidding strategy of the $i$-th operator into the electricity markets. Throughout this paper, $J_i$ exclusively denotes the risk aware objective defined in~\eqref{eq:J_i}; the special case $\beta_i=0$ reduces $J_i$ to pure expected profit maximization and is referred to as the risk neutral strategy. If $\beta_i=0$ is chosen, the $i$-th entity aims to maximize its average profit from the total revenues from participating in the day-ahead and real-time markets. By selecting $\beta_i>0$, the $i$-th entity \st{also attempts to reduce its profit variation by suppressing variations of real-time price} \hl{penalizes the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$.  By choosing $\beta_i<0$, the $i$th entity \st{tries to maximize its profit by encouraging more variations of real-time price} \hl{rewards the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$. In other words, the $i$-th entity is risk averse if $\beta_i>0$ and risk seeking if $\beta_i<0$. \hl{Reducing the expected squared price deviation does not necessarily reduce profit variance.}
 
 The risk aware bidding strategy $\{\alpha_i,\beta_i\}$ offers four advantages: (i) achieving Pareto-optimal Nash equilibria that maximize the total profit $\sum_{i\in\Omega} \Pi_i$; 
 % (equivalently, maximizing $g(\alpha_1^*,\cdots,\alpha_n^*)$ as defined in \eqref{eq:G});
@@ -270,6 +270,8 @@ where the identity $\mathbb{E}[x_ix_j]=x_i^ox_j^o+\sigma_{ij}$ is used. On the o
 && \left.+ \left(\sum_{j\in\Omega} (1-\alpha_j) x_j^o\right)^2 \right]
 , \label{eq:sigma_lambda}
 \end{eqnarray}
+\hl{The expected squared price deviation equals the real-time price variance plus the squared difference between the expected real-time and day-ahead prices. In \mbox{\eqref{eq:Pi_j_exp}} and \mbox{\eqref{eq:sigma_lambda}}, the variance and covariance terms do not depend on the bids. Changing uncertainty therefore changes objective values but leaves the optimal bids unchanged when forecasts, coefficients and bidding limits are fixed. The deterministic model gives the same bids. Bidding affects the expected price difference.}
+
 The expression of $J_i$ defined in \eqref{eq:J_i} becomes explicit in terms of $\alpha_i$ by combining \eqref{eq:Pi_j_exp} and \eqref{eq:sigma_lambda}. Taking the partial derivatives of $J_i$ with respect to $\alpha_i$ yields
 \begin{subequations}
 \begin{eqnarray} 
@@ -509,6 +511,8 @@ Direct implementation of strategy \eqref{eq:alpha_optimal_simplified} by the $i$
     \item The total of renewable operators participating in the markets, $n$, which could be either fixed or changing; 
     \item The percentage of renewable generation contributed by the $i$th operator with respect to the total renewable generation, $\eta_i$.
 \end{itemize}
+\hl{In a centralized implementation, a trusted utility supplies the number of participating operators and the total forecast renewable generation, allowing each operator to calculate its generation share and determine its optimal bid using \mbox{\eqref{eq:alpha_optimal_simplified}}.}
+
 In what follows, $\eta_i$ is determined distributively and iteratively, based on the following lemma \cite{qu}. 
 
 \noindent \textbf{Lemma 2:} {\it Consider $n$ agents and their average consensus protocol:
@@ -539,7 +543,7 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \end{algorithmic}
 \end{algorithm}
 
-The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols \eqref{eq:xi} and \eqref{eq:psi}.
+The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. \st{There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols} \st{\mbox{\eqref{eq:xi} and \eqref{eq:psi}}}. \hl{The initial forecast state is transmitted to neighbors in the first exchange. Neighbors are trusted to follow the protocol and protect received forecasts, including the utility in the star topology. Secrecy against inference or collusion is not guaranteed.}
 
 Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction and requires no additional peer-to-peer links. 
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
