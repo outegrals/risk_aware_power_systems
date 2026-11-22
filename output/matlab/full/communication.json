@@ -115,7 +115,7 @@
       ],
       "final_error": 0.051457932252333194,
       "timed_iterations": 37,
-      "measured_kernel_seconds": 0.0011355416666666666,
+      "measured_kernel_seconds": 0.001868,
       "network": [
         {
           "one_peer": false,
@@ -692,7 +692,7 @@
       ],
       "final_error": 2.7830537874251604E-10,
       "timed_iterations": 27,
-      "measured_kernel_seconds": 0.00065416666666666672,
+      "measured_kernel_seconds": 0.001806375,
       "network": [
         {
           "one_peer": false,
@@ -1241,7 +1241,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 16,
-      "measured_kernel_seconds": 0.00040604166666666669,
+      "measured_kernel_seconds": 0.00080745833333333331,
       "network": [
         {
           "one_peer": false,
@@ -1750,7 +1750,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 3.4625E-5,
+      "measured_kernel_seconds": 0.00024666666666666668,
       "network": [
         {
           "one_peer": false,
@@ -2471,7 +2471,7 @@
       ],
       "final_error": 0.023359059526228521,
       "timed_iterations": 131,
-      "measured_kernel_seconds": 0.00019758333333333333,
+      "measured_kernel_seconds": 0.000575375,
       "network": [
         {
           "one_peer": false,
@@ -3220,7 +3220,7 @@
       ],
       "final_error": 6.5483618527650833E-11,
       "timed_iterations": 277,
-      "measured_kernel_seconds": 0.000262625,
+      "measured_kernel_seconds": 0.0012434583333333334,
       "network": [
         {
           "one_peer": false,
@@ -3825,7 +3825,7 @@
       ],
       "final_error": 3.637978807091713E-10,
       "timed_iterations": 41,
-      "measured_kernel_seconds": 4.2708333333333332E-5,
+      "measured_kernel_seconds": 4.5833333333333334E-5,
       "network": [
         {
           "one_peer": false,
@@ -4334,7 +4334,7 @@
       ],
       "final_error": 9.0949470177292824E-13,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 1.3041666666666667E-5,
+      "measured_kernel_seconds": 3.6166666666666667E-5,
       "network": [
         {
           "one_peer": false,
@@ -5111,7 +5111,7 @@
       ],
       "final_error": 0.012890097219496965,
       "timed_iterations": 825,
-      "measured_kernel_seconds": 0.0010016666666666668,
+      "measured_kernel_seconds": 0.001600125,
       "network": [
         {
           "one_peer": false,
@@ -5920,7 +5920,7 @@
       ],
       "final_error": 5.2968971431255341E-9,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.00132525,
+      "measured_kernel_seconds": 0.0014362916666666667,
       "network": [
         {
           "one_peer": false,
@@ -6669,7 +6669,7 @@
       ],
       "final_error": 7.2759576141834259E-11,
       "timed_iterations": 258,
-      "measured_kernel_seconds": 0.00026108333333333333,
+      "measured_kernel_seconds": 0.00028225,
       "network": [
         {
           "one_peer": false,
@@ -7178,7 +7178,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 2.525E-5,
+      "measured_kernel_seconds": 1.4916666666666667E-5,
       "network": [
         {
           "one_peer": false,
@@ -7971,7 +7971,7 @@
       ],
       "final_error": 0.00941276119556278,
       "timed_iterations": 1811,
-      "measured_kernel_seconds": 0.0021914166666666666,
+      "measured_kernel_seconds": 0.0038512916666666665,
       "network": [
         {
           "one_peer": false,
@@ -8792,7 +8792,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.0015309166666666668,
+      "measured_kernel_seconds": 0.0018092083333333332,
       "network": [
         {
           "one_peer": false,
@@ -9561,7 +9561,7 @@
       ],
       "final_error": 4.6566128730773926E-10,
       "timed_iterations": 560,
-      "measured_kernel_seconds": 0.001121,
+      "measured_kernel_seconds": 0.0007795833333333333,
       "network": [
         {
           "one_peer": false,
@@ -10070,7 +10070,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 1.6791666666666667E-5,
+      "measured_kernel_seconds": 1.8083333333333334E-5,
       "network": [
         {
           "one_peer": false,
@@ -10871,7 +10871,7 @@
       ],
       "final_error": 0.0068848049268126488,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.002918375,
+      "measured_kernel_seconds": 0.0040148333333333329,
       "network": [
         {
           "one_peer": false,
@@ -11700,7 +11700,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.001924625,
+      "measured_kernel_seconds": 0.002454375,
       "network": [
         {
           "one_peer": false,
@@ -12485,7 +12485,7 @@
       ],
       "final_error": 3.7252902984619141E-9,
       "timed_iterations": 1254,
-      "measured_kernel_seconds": 0.0018240416666666667,
+      "measured_kernel_seconds": 0.002295375,
       "network": [
         {
           "one_peer": false,
@@ -12994,7 +12994,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 3.5458333333333332E-5,
+      "measured_kernel_seconds": 1.1E-5,
       "network": [
         {
           "one_peer": false,
@@ -13727,7 +13727,7 @@
       ],
       "final_error": 0.026816565543413162,
       "timed_iterations": 178,
-      "measured_kernel_seconds": 0.000163625,
+      "measured_kernel_seconds": 0.00022575,
       "network": [
         {
           "one_peer": false,
@@ -14484,7 +14484,7 @@
       ],
       "final_error": 8.7311491370201111E-10,
       "timed_iterations": 376,
-      "measured_kernel_seconds": 0.00021491666666666667,
+      "measured_kernel_seconds": 0.000232875,
       "network": [
         {
           "one_peer": false,
@@ -15121,7 +15121,7 @@
       ],
       "final_error": 2.3283064365386963E-10,
       "timed_iterations": 56,
-      "measured_kernel_seconds": 5.4625E-5,
+      "measured_kernel_seconds": 5.2666666666666668E-5,
       "network": [
         {
           "one_peer": false,
@@ -15630,7 +15630,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 1.05E-5,
+      "measured_kernel_seconds": 1.1208333333333334E-5,
       "network": [
         {
           "one_peer": false,
@@ -16411,7 +16411,7 @@
       ],
       "final_error": 0.013658039271831512,
       "timed_iterations": 1048,
-      "measured_kernel_seconds": 0.0011264583333333333,
+      "measured_kernel_seconds": 0.00119275,
       "network": [
         {
           "one_peer": false,
@@ -17224,7 +17224,7 @@
       ],
       "final_error": 5.0663948059082031E-7,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.0013297083333333333,
+      "measured_kernel_seconds": 0.0014337083333333333,
       "network": [
         {
           "one_peer": false,
@@ -17977,7 +17977,7 @@
       ],
       "final_error": 7.4505805969238281E-9,
       "timed_iterations": 327,
-      "measured_kernel_seconds": 0.000337875,
+      "measured_kernel_seconds": 0.000581375,
       "network": [
         {
           "one_peer": false,
@@ -18486,7 +18486,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 1.2E-5,
+      "measured_kernel_seconds": 1.5625E-5,
       "network": [
         {
           "one_peer": false,
@@ -19279,7 +19279,7 @@
       ],
       "final_error": 0.0091535225510597229,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.0024347916666666667,
+      "measured_kernel_seconds": 0.00308075,
       "network": [
         {
           "one_peer": false,
@@ -20104,7 +20104,7 @@
       ],
       "final_error": 0,
       "timed_iterations": 2000,
-      "measured_kernel_seconds": 0.0015401666666666667,
+      "measured_kernel_seconds": 0.0018869583333333334,
       "network": [
         {
           "one_peer": false,
@@ -20877,7 +20877,7 @@
       ],
       "final_error": 4.4703483581542969E-8,
       "timed_iterations": 697,
-      "measured_kernel_seconds": 0.00082783333333333331,
+      "measured_kernel_seconds": 0.00095433333333333329,
       "network": [
         {
           "one_peer": false,
@@ -21386,7 +21386,7 @@
       ],
       "final_error": 7.4505805969238281E-9,
       "timed_iterations": 1,
-      "measured_kernel_seconds": 1.1875E-5,
+      "measured_kernel_seconds": 1.2083333333333333E-5,
       "network": [
         {
           "one_peer": false,

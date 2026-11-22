@@ -38,3 +38,7 @@ Random capped cases, incentive cases, and packet-loss episodes use MATLAB's seed
 ## Why legacy scripts are retained
 
 Root power-market scripts remain unchanged for historical reproducibility and manuscript figure paths. The new runner is the central validation workflow. Unrelated MATLAB exercises are archived separately, with a recovery manifest.
+
+## Consumer impacts and bidding benchmark
+
+The runner includes validate_market_comparison. It generates consumer-accounting and mean–variance comparison JSON/CSV and PNG figures. See [MARKET_COMPARISON.md](MARKET_COMPARISON.md) for the literature source, assumptions, parameter sweep, numerical checks and welfare interpretation.

@@ -1,0 +1,178 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\sloppy
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,nosep}
+\newcommand{\issue}[2]{\subsection*{Issue #1. #2}}
+\begin{document}
+\fontsize{9.5}{11}
+\selectfont
+\begin{center}
+{\LARGE Reviewer experiment audit}\\[6pt]
+{\large Reviewer comments, results and remaining work}\\[5pt]
+November 21, 2026
+\end{center}
+Results below are from the completed MATLAB studies and analytical checks. Proposed additions are labeled separately. R1--R4 identify the reviewers.
+
+\issue{1}{Larger systems}
+\textbf{Reviewer issue (Reviewer 1, comment 7)}\par
+``Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.''
+
+\textbf{Answer}\par
+
+The dynamic study includes 360 trajectories across 10, 50 and 100 operators, four uncertainty scales and 30 replicates per setting. Each trajectory spans 48 hours at 15-minute intervals, totaling 69,120 intervals. Communication evidence covers 32 profiles and extends to 200 operators. The capped-game study includes 100 randomized cases across 2, 3, 10, 50 and 100 operators.
+
+A compact manuscript table at uncertainty scale 1 could show RN, fixed ERS and retuned cash per operator for 10, 50 and 100 operators, together with paired improvement intervals. Full scale sweeps can remain in the repository.
+
+\textbf{Remaining work.} The dynamic strategy computation is centralized and communication is evaluated separately. Some long consensus cases use spectral evaluation. The new consumer and bidding benchmark studies still use three operators. Those comparisons can be extended to 10, 50 and 100 operators. All current larger-system evidence is synthetic and measured on one host.
+
+\textbf{Evidence files.} \path{output/matlab/full/dynamic_microgrids.json}, \path{communication.json}, \path{risk_and_caps.json}, and \path{validation_summary.json} in the same folder.
+
+\issue{2}{Uncertainty sensitivity and calibration}
+\textbf{Reviewer issue (Reviewer 2, comment 3)}\par
+``Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.''
+
+\textbf{Answer}\par
+
+The risk/cap and market-comparison studies use uncertainty scales 0, 0.5, 1 and 2. They verify profit moments and bidding responses. They retain one correlation matrix, with renewable--renewable correlation 0.3 and renewable--load correlation 0.2.
+
+\textbf{Recommended addition.} Sweep renewable equicorrelation over \{0,0.3,0.6,0.9\} and common renewable--load correlation over \{0,0.2,0.4,0.55\}, keeping marginal standard deviations, forecasts, caps and preference coefficients fixed. For three renewables, all proposed pairs satisfy positive definiteness. Repeat covariance, direct-moment, best-response and bounded-support feasibility checks. Record RN/ERS bid invariance and mean--variance responses. Produce PNG heatmaps and JSON/CSV evidence.
+
+Real-data calibration requires synchronized forecasts and realizations for generation and load, documented timestamps and units, and chronological calibration/evaluation splits. Realized generation alone cannot calibrate forecast-error covariance.
+
+\textbf{Evidence files.} \path{matlab/+rap/covariance.m}, \path{matlab/validate_risk_and_caps.m}, \path{matlab/validate_market_comparison.m}.
+\issue{3}{Practical bidding limits}
+\textbf{Reviewer issue (Reviewer 1, comment 4)}\par
+``Resolve the inconsistency regarding $\alpha_i>1$ and formally incorporate practical bidding limits into the Nash/Pareto analysis.''
+
+\textbf{Answer}\par
+
+The current allocation-specific coefficient formula is consistent under positive total forecast, positive quadratic cost coefficient, nonnegative finite caps and the stated coefficient admissibility condition. Its denominator remains positive. Existing numerical checks emphasize a retuned common coefficient, leaving a regression gap for arbitrary heterogeneous target allocations.
+
+\textbf{Recommended addition.} Verify the manuscript's S1-D allocation (35,35,80) MW and normalized coefficients (-23/120,-23/120,-7/60). Add a zero-bid allocation (0,70,80), shortage caps (30,20,10), all-zero caps and a single-operator case. Generate 20 feasible heterogeneous allocations at each of 2, 3, 10, 50 and 100 operators. Check feasibility, the target aggregate quantity, independent scalar-root equilibrium recovery and direct constrained unilateral objectives. Handle zero caps explicitly when fitting objectives.
+
+Retain S1-C as a negative control. With bids (12,48,80) MW and its original coefficients, operator 1's best response is approximately 12.740741 MW. Simple clipping therefore fails the equilibrium check.
+
+These results concern Nash equilibrium under prescribed objectives and Pareto efficiency in expected profits. They retain the controller-adherence assumption.
+
+\textbf{Evidence files.} \path{matlab/validate_risk_and_caps.m}, \path{matlab/+rap/strategies.m}, \path{matlab/+rap/equilibrium.m}.
+
+\issue{4}{Communication, convergence and scalability}
+\textbf{Reviewer issue (Reviewer 1, comment 5)}\par
+``Revisit the scalability claim because the consensus gain and star-graph node degree depend on n.''
+
+\textbf{Answer}\par
+
+The communication study evaluated 32 graph/size/precision profiles, independent losses of 0, 5 and 20 percent, 1 and 10 ms transmission slots, two scheduling assumptions and 2,000 episodes per network setting. A 120-round buffered-retry replay verifies lossless-state equivalence.
+
+\textbf{Recommended additions.}
+\begin{itemize}
+\item Execute every update for representative long ring cases: 42,906 rounds for the fine-grid 100-operator case and 149,272 rounds for the baseline 200-operator case. Compare the states with spectral evaluation and measure complete execution time.
+\item Add a two-state burst-loss process and temporary outages. Record attempts, completion times, deadline failures and state agreement after completed rounds, including mask exchange.
+\item Verify that permanent disconnection produces no result by the deadline. Membership changes require separate protocol analysis.
+\item Export PNG robustness plots with JSON/CSV configurations and seeds.
+\end{itemize}
+
+Physical fallback requires communication outcomes to be coupled to the microgrid simulation and an explicit feasible fallback policy. Measured deployment performance requires actual processes, sockets or devices. Encryption, active attacks and dropout recovery introduce additional implementation or protocol requirements.
+
+\textbf{Evidence files.} \path{matlab/validate_communication.m}, \path{matlab/+rap/network.m}, \path{output/matlab/full/communication.json}.
+\issue{5}{Dynamic microgrid relevance}
+\textbf{Reviewer issue (Reviewer 1, comment 6)}\par
+``Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.''
+
+\textbf{Answer}\par
+
+The simulations track battery energy during supervisory operation. It includes charge/discharge limits, 10--90 percent state-of-charge bounds, conversion efficiency, imports, export limits and curtailment. Each trajectory contains 192 fifteen-minute steps.
+
+The physical controller is independent of bids. Compared bidding strategies therefore share physical trajectories while differing in settlements and scheduled quantities. Electrical stability remains untested because voltage, frequency, inverter, reactive-power and line-flow states are outside this model.
+
+\textbf{Recommended addition within the current model.} Couple communication completion to each supervisory interval. Record whether the bid arrives before the deadline, apply an explicitly specified fallback when necessary, and recompute settlements and contractual shortfalls using paired physical realizations. Check lossless parity, fallback feasibility, missed deadlines and recovery. This first requires mapping physical forecasts and caps to the communication protocol actually executed.
+
+An electrical-dynamics study requires a plant/controller model, network parameters, operating points, disturbances, numerical time steps and stability metrics. It would substantially extend the present market model. Supervisory scheduling with storage-state evolution is the scope supported by current evidence.
+
+\textbf{Evidence files.} \path{matlab/+rap/physics.m}, \path{matlab/validate_dynamic_microgrids.m}, \path{output/matlab/full/representative_trajectory.csv}.
+
+\newpage
+\issue{6}{Dispatch feasibility and electrical-network constraints}
+\textbf{Reviewer issue (Reviewer 2, comment 5)}\par
+``The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.''
+
+\textbf{Answer}\par
+
+Conventional generation remains within its bounds in the evaluated scenarios. The bounded baseline uses 500 MW conventional capacity. Even at uncertainty scale 2, residual conventional generation ranges from approximately 7.79 to 192.21 MW. Dynamic checks verify positive margins across 69,120 visited intervals and the conditional support at those states. Local export caps are represented, but electrical power flow is absent. Communication graphs do not represent transmission networks.
+
+\textbf{Smallest addition.} Audit conventional capacities of 500, 200, 150 and 100 MW. Enumerate bounded scenarios and report violation probability and maximum deficit for day-ahead and real-time operation separately. This identifies where the existing closed-form prices apply, without claiming a constrained market-clearing solution.
+
+A binding-cap study needs an explicit clearing model with emergency supply or load shedding and curtailment, together with declared penalties. Check balances, feasibility, complementarity and transition prices. Clipping conventional dispatch while retaining the original prices is insufficient.
+
+A two-bus DC model with a limited line could demonstrate congestion, but requires locational settlements and independently recomputed bidding responses. It would establish DC-network sensitivity, not AC feasibility or electrical stability.
+
+\textbf{Evidence files.} \path{matlab/validate_dispatch_feasibility.m}, \path{matlab/+rap/physics.m}, \path{output/matlab/full/dispatch_feasibility.json}.
+\issue{7}{Privacy validation}
+\textbf{Reviewer issue (Reviewer 1, comment 1)}\par
+``Clarify and rigorously validate the privacy-preserving claim of Algorithm 1; standard consensus may reveal $x_i^o$.''
+
+\textbf{Answer}\par
+
+The original consensus exposes forecasts during the initial exchange. The masked protocol recovers aggregate forecasts in the tested cases; exact three-operator arithmetic and exhaustive small adversary-view comparisons check its scoped privacy properties. It includes utility-plus-one-operator collusion and disconnected honest-mask-graph counterexamples. The masked results assume the stated passive-adversary model.
+
+\textbf{Recommended additions.}
+\begin{itemize}
+\item Record sender, receiver and value for Algorithm 1's initial exchange and first update; export utility forecast-reconstruction errors.
+\item Enumerate small cycle, path and complete mask graphs with different coalitions. Compare same-total input views and demonstrate component-total disclosure when honest connectivity fails.
+\item Add a mask-reuse counterexample showing disclosure of forecast changes modulo the field across two runs.
+\item Produce a PNG showing reconstruction or indistinguishability results with the observer's permitted information explicitly identified.
+\end{itemize}
+
+Constrained bidding privacy requires analyzing cap disclosures, active-set decisions and repeated aggregate queries. Dropout recovery changes mask cancellation. Active attacks require integrity mechanisms. Secure deployment requires authenticated private channels and secret fresh randomness; seeded public test masks provide numerical fixtures only.
+
+The historical privacy README still refers to archived Python commands and says MATLAB conversion has not occurred. Update those reproduction instructions while retaining artifact provenance.
+
+\textbf{Evidence files.} \path{matlab/validate_masked_consensus.m}, \path{output/matlab/full/masked_consensus.json}, \path{output/privacy/README.md}.
+
+\issue{8}{Comparison with an existing bidding method}
+\textbf{Reviewer issue (Reviewer 3, comment 5)}\par
+``The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.''
+
+\textbf{Answer}\par
+
+Mean--variance bidding changes with uncertainty magnitude, whereas RN and fixed ERS bids remain constant. Direct unilateral quadratic checks confirm the computed mean--variance best responses. Zero uncertainty and zero risk coefficient recover RN bids, and Gaussian moments match the analytical formulas. The saved run has 64 cases and maximum best-response error approximately $10^{-13}$ MW.
+
+All compared strategies share forecasts, caps, distributions, settlement equations and full-information inputs. The gamma sweep avoids a single favorable parameter choice. This is an established mean--variance criterion adapted to the manuscript's market. It does not reproduce Liu and Wu's full multimarket allocation algorithm. ERS and mean--variance optimize different objectives; higher expected profit alone does not establish superiority. The plotted risk statistic is mean individual profit standard deviation.
+
+\textbf{Recommended additions.} Extend to 10, 50 and 100 operators with documented demand, covariance and price-slope scaling. Use analytical Gaussian moments instead of exponentially growing product quadrature, with independent small-instance and seeded Monte Carlo checks. Add correlation and heterogeneous-preference sweeps and individual profit/risk tables. A mean--CVaR comparison or faithful replication of another compatible published decision rule would broaden the evidence, requiring separate solver validation.
+
+\textbf{Evidence and source.} \path{matlab/validate_market_comparison.m}, \path{matlab/MARKET_COMPARISON.md}; Liu and Wu (2006), \href{https://doi.org/10.1109/TPWRS.2006.882455}{doi:10.1109/TPWRS.2006.882455}.
+\issue{9}{Consumer impacts and market efficiency}
+\textbf{Reviewer issue (Reviewer 3, comment 3)}\par
+``The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.''
+
+\textbf{Answer}\par
+
+Consumer payments increase under ERS relative to RN. The increase equals the combined increase in renewable and conventional-generator profits. At uncertainty scale 1, bounded-distribution results are
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Quantity (dollars per hour) & RN & ERS\\
+\hline
+Consumer payment & 14,456.00 & 20,456.00\\
+Renewable aggregate profit & 9,601.88 & 10,726.88\\
+Conventional profit & 3,689.56 & 8,564.56\\
+Physical generation cost & 1,164.56 & 1,164.56\\
+\hline
+\end{tabular}
+\end{center}
+The consumer-payment increase of \$6,000 equals the renewable-profit increase of \$1,125 plus the conventional-profit increase of \$4,875. It is approximately 41.5 percent of RN consumer payments. Scenario-by-scenario accounting is checked, with maximum saved residual $3.64\times10^{-12}$.
+
+Consumers procure the entire load forecast day ahead and settle deviations in real time. Demand is inelastic and physical dispatch is bid-independent. The zero welfare difference follows from this model structure. It cannot establish zero efficiency cost of withholding when demand responds or commitment, ramping and congestion affect dispatch.
+
+\textbf{Recommended additions.} Independently check closed-form expected consumer payments and conventional profits. Plot payments across all uncertainty scales and benchmark coefficients, using the already generated data. Extend the parameterized study to 10, 50 and 100 operators and vary renewable penetration and bidding caps. Include percentages alongside dollar changes. Elastic demand and welfare effects from altered consumption or constrained dispatch require a revised market model and equilibria.
+
+\textbf{Evidence files.} \path{matlab/validate_market_comparison.m}, \path{matlab/MARKET_COMPARISON.md}, \path{output/matlab/full/market_comparison.json}.
+
+\end{document}
