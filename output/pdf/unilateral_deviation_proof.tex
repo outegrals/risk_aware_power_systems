@@ -1,0 +1,91 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\definecolor{ink}{RGB}{28,61,99}
+\begin{document}
+{\Large\bfseries\color{ink} Why unilateral deviation can raise profit}\par
+{\small Explanatory note accompanying the three-operator example.}
+
+\textbf{Claim.} ERS is Nash for the prescribed objectives with fixed risk coefficients. It need not be Nash for owners maximizing expected monetary profit. These are different optimization problems.
+
+\textbf{Assumptions.} Forecasts are $(120,100,80)$ MW, forecast demand is 400 MW, $a_2=0.1$, and $a_1=1$. The agreed bids are $(50,50,50)$ MW and $\beta_i=-5/3$ (equivalently $a_2\beta_i=-1/6$). Only operator 1 changes its bid to $q$; the other two remain at 50 MW. Means, uncertainty distribution, and physical production are unchanged. Both 50 and 100 MW satisfy operator 1's forecast cap of 120 MW.
+
+\textbf{Proof.}
+\textbf{1. Prices and expected profit.} Total day-ahead bidding is $q+100$, hence
+\[
+\lambda^o(q)=0.2[400-(q+100)]+1=61-0.2q,
+\qquad \mathbb E[\lambda]=0.2(400-300)+1=21.
+\]
+Write $C_i=\operatorname{Cov}(\lambda,x_i)$ for the bid-independent covariance offset. Then
+\begin{align*}
+\Pi_1(q)&=\lambda^o(q)q+\mathbb E[\lambda(x_1-q)]
+ =2520+0.2q(200-q)+C_1,\\
+\Pi_1(q)-\Pi_1(50)&=500-0.2(q-100)^2.
+\end{align*}
+Therefore $\Pi_1'(q)=40-0.4q$ and $\Pi_1''(q)=-0.4<0$: the profit-maximizing bid is $q=100$ MW, giving a gain of \$500/h. Choosing $\beta_1=0$ makes this operator's objective equal to expected profit; changing beta alone, without changing the bid, produces no monetary gain.
+
+\textbf{2. The original ERS objective.} Let $V=\operatorname{Var}(\lambda)$, which is independent of the bid. Keeping the original $\beta_1=-5/3$ gives
+\[
+J_1(q)=\Pi_1(q)+\frac53\left[V+(\mathbb E[\lambda]-\lambda^o(q))^2\right]
+      =\Pi_1(q)+\frac53\left[V+0.04(200-q)^2\right].
+\]
+Subtracting its value at the agreed bid cancels $C_1$ and $V$:
+\[
+\boxed{J_1(q)-J_1(50)=-\frac{2}{15}(q-50)^2\le0.}
+\]
+Thus 50 MW uniquely maximizes the original objective. At 100 MW, $\Delta J_1=-1000/3=-333.33$ \$/h, even though $\Delta\Pi_1=+500$ \$/h. By the same calculation for each operator with the other bids at 50 MW, no operator benefits in its fixed ERS objective from deviating.
+
+\textbf{3. Effects on the other operators.} Their bids and expected real-time settlement are unchanged. Their day-ahead receipts change with the price:
+\[
+\Delta\Pi_2=\Delta\Pi_3=50[\lambda^o(q)-\lambda^o(50)]=-10(q-50),
+\qquad \Delta\!\sum_i\Pi_i=-0.2(q-50)^2.
+\]
+At $q=100$, each other operator loses \$500/h and total profit falls by \$500/h. This establishes a profitable monetary deviation, not a profitable deviation in the original ERS objective.\hfill$\square$
+
+\textbf{Implication.} The fixed-coefficient Nash result does not establish that profit-maximizing owners will retain the agreed coefficients and bids. The example holds other bids fixed; it is not a new equilibrium after all operators respond.
+
+\newpage
+{\Large\bfseries\color{ink} The same result in figures}\par
+\includegraphics[width=\linewidth]{../explanatory/unilateral_who_gains.png}
+
+{\small\textbf{Figure 1.} Operator 1 doubles its bid while the others keep theirs unchanged. The price falls by \$10/MWh; operator 1 gains, but operators 2 and 3 and the group lose.}
+
+\includegraphics[width=0.78\linewidth]{../explanatory/unilateral_profit_vs_objective.png}
+
+{\small\textbf{Figure 2.} All three curves show changes from the agreed 50 MW bid. Orange: operator 1 profit. Blue: operator 1 original objective with fixed $\beta_1=-5/3$. Dashed green: group total profit, $\Delta\sum_i\Pi_i=-0.2(q-50)^2$. At 100 MW, these changes are $+500$, $-333.33$, and $-500$ \$/h, respectively. Covariance offsets cancel.}
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Expected profit (\$/h)&Agreed ERS&Deviation&Change\\\midrule
+Operator 1&4020&4520&+500\\
+Operator 2&3600&3100&$-500$\\
+Operator 3&3180&2680&$-500$\\
+Group total&10800&10300&$-500$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Absolute profit levels omit the same bid-independent covariance offsets as the manuscript example. All changes remain valid when those offsets are included.}
+
+\newpage
+{\Large\bfseries\color{ink} Why the objectives differ from profit}\par
+For every operator, the original ERS coefficient is $\beta_i=-5/3$, so
+\[
+J_i=\Pi_i+\underbrace{\frac53\mathbb E[(\lambda-\lambda^o)^2]}_{\text{price-spread contribution}}.
+\]
+This contribution is part of the prescribed objective, not a cash payment. Since the price spread and coefficient are common, its change is the same for all operators:
+\[
+\Delta S(q)=\frac53\left[0.04(200-q)^2-900\right],
+\qquad \Delta J_i(q)=\Delta\Pi_i(q)+\Delta S(q).
+\]
+\textbf{Why 50 MW maximizes $J_1$.} At $q=50$, the marginal profit gain is $\Pi_1'(50)=20$, while the marginal loss of the spread contribution is $S'(50)=-20$. They cancel: $J_1'(50)=0$. Furthermore $J_1''=-4/15<0$, proving a strict maximum. Profit itself continues increasing until $q=100$.
+
+\includegraphics[width=\linewidth]{../explanatory/all_operator_components.png}
+{\small\textbf{Figure 3.} Orange plus dashed purple equals blue in each panel. Every horizontal axis is \emph{operator 1's bid}. The panels for operators 2 and 3 show consequences of operator 1's action, not their own optimization problems. Their own bids remain fixed.}
+
+\includegraphics[width=\linewidth]{../explanatory/all_operator_change_breakdown.png}
+{\small\textbf{Figure 4.} At $q=100$ MW, operator 1 gains \$500/h in profit but loses \$833.33/h in the spread contribution. Operators 2 and 3 each lose both \$500/h in profit and \$833.33/h in the spread contribution. Thus all three original objectives decrease.}
+
+\textbf{Interpretation.} Operator 1's monetary gain does not offset its lost spread contribution under the original objective. An owner who instead chooses $\beta_1=0$ removes that contribution and maximizes profit alone. The blue curves always retain the original coefficients so that the before/after comparison uses the same objectives.
+\end{document}

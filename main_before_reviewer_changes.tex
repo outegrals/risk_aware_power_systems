@@ -57,7 +57,7 @@ Under these assumptions, the equilibrium is determined once risk preferences are
 
 In parallel, stochastic and robust optimization models have been developed for microgrids and their aggregators to bid into day-ahead and real-time balancing markets \cite{7273948, 7393823, 8554122}, bi-level and tri-level formulations have been used to co-design retailer decisions and market operation \cite{9018247, 10908096}, and distributed schemes have been proposed for the energy management of multiple microgrids in real-time markets \cite{8141420}. However, in all of these formulations, each participant optimizes its own bid against exogenous prices or a fixed market design; moreover, their distributed bid coordination has not been studied, nor have Nash and Pareto properties been analyzed. 
 
-In the paper, day-ahead and real-time electricity markets with renewable operators as market participants are analyzed systematically and analytically through the risk aware optimization framework. In this framework, the risk level of renewable operators is parameterized in terms of the penalty on price variations. Optimization of risk level parameters provides the means of moving the Nash equilibrium to the Pareto frontier. In this sense, individual risk level is not merely a preference parameter but a methodology through which self-interested agents can distributively move toward Pareto optimality \st{while maintaining their own incentive and Nash strategy} \hl{while each operator follows a Nash strategy for its prescribed objective with the selected risk coefficient held fixed}. This is analogous to the so-called mechanism design literature~\cite{hurwicz1960optimality,myerson1979incentive} in the sense that,  rather than redesigning the market structure, \st{the risk parameters act as a voluntary coordination instrument, inducing Pareto-optimal Nash behavior without coercive means or centralized enforcement} \hl{the risk parameters are selected to induce a profit-efficient Nash equilibrium, assuming adherence to the agreed coefficients}. This risk aware optimization methodology is analytically formulated and rigorously analyzed, and it is also shown that the equal risk seeking (ERS) Nash strategy is best at avoiding disparity among the individual payoffs. The proposed distributed algorithm of implementing the ERS Nash strategy exchanges only privacy-preserving information through neighboring communication, in line with standard distributed algorithms \cite{qu, molzahn2017survey, yang2019survey}. This two-layer structure, in which the physical dispatch of renewable generation and microgrids is coordinated through an overlaid communication network, reflects the cyber-physical character of modern microgrids: the cyber layer carries only consensus variables while all market-sensitive data remain local to each operator.
+In the paper, day-ahead and real-time electricity markets with renewable operators as market participants are analyzed systematically and analytically through the risk aware optimization framework. In this framework, the risk level of renewable operators is parameterized in terms of the penalty on price variations. Optimization of risk level parameters provides the means of moving the Nash equilibrium to the Pareto frontier. In this sense, individual risk level is not merely a preference parameter but a methodology through which self-interested agents can distributively move toward Pareto optimality \st{while maintaining their own incentive and Nash strategy} \hl{with Nash bids for the prescribed objectives}. This is analogous to the so-called mechanism design literature~\cite{hurwicz1960optimality,myerson1979incentive} in the sense that,  rather than redesigning the market structure, \st{the risk parameters act as a voluntary coordination instrument, inducing Pareto-optimal Nash behavior without coercive means or centralized enforcement} \hl{the agreed risk coefficients induce a profit-efficient Nash equilibrium}. This risk aware optimization methodology is analytically formulated and rigorously analyzed, and it is also shown that the equal risk seeking (ERS) Nash strategy is best at avoiding disparity among the individual payoffs. The proposed distributed algorithm of implementing the ERS Nash strategy exchanges only privacy-preserving information through neighboring communication, in line with standard distributed algorithms \cite{qu, molzahn2017survey, yang2019survey}. This two-layer structure, in which the physical dispatch of renewable generation and microgrids is coordinated through an overlaid communication network, reflects the cyber-physical character of modern microgrids: the cyber layer carries only consensus variables \st{while all market-sensitive data remain local to each operator} \hl{under the privacy assumptions of Algorithm 1}.
 
 
 The remainder of the paper is organized as follows. Section~II formulates the day-ahead and real-time electricity markets in a stochastic setting and introduces risk aware objectives for renewable operators to perform cooperative and noncooperative optimization. In Section~III, coalition bidding strategy and Nash bidding strategy under fixed risk level parameters are derived. In Section~IV, Pareto-optimal condition is obtained for risk level parameters, equal risk seeking (ERS) strategy is synthesized to achieve Pareto optimality. Section~V presents a distributed algorithm for renewable operators to implement their ERS strategies. Illustrative case studies are provided in Section~VI, followed by the concluding remarks in Section~VII.
@@ -126,7 +126,7 @@ The day-ahead market clears the projected aggregated power generation $P_g^o$ an
 \begin{equation} 
 P_g^o + \sum_{j\in\Omega} \alpha_j x_j^o  = x_{n+1}^o, \label{eq:DA_power}
 \end{equation}
-where $x_{n+1}^o=P_L^o$, \st{\mbox{$\alpha_j\in[0,\infty)$}} \hl{\mbox{$\alpha_j\in[0,1]$} when bids are capped at forecast generation, or \mbox{$\alpha_j\in[0,\infty)$} in the uncapped analysis}, and $\alpha_j x_j^o =\alpha_j P_j^o$ represent the bids by the renewable generation operators into the day-ahead market. Similarly, the real-time market clears the aggregated power generation $P_g$ and its associated price $\lambda$ by minimizing $J(P_g)$ under the following real-time power balance constraint:
+where $x_{n+1}^o=P_L^o$, \st{\mbox{$\alpha_j\in[0,\infty)$}} \hl{\mbox{$\alpha_j\in[0,1]$} with forecast caps, or \mbox{$\alpha_j\ge0$} without caps}, and $\alpha_j x_j^o =\alpha_j P_j^o$ represent the bids by the renewable generation operators into the day-ahead market. Similarly, the real-time market clears the aggregated power generation $P_g$ and its associated price $\lambda$ by minimizing $J(P_g)$ under the following real-time power balance constraint:
 \begin{equation} 
 P_g + \sum_{j\in\Omega} x_j   = x_{n+1}. \label{eq:RT_power}
 \end{equation}
@@ -143,11 +143,11 @@ where $\beta_i\in\mathbb{R}$,
 = \lambda^o \alpha_i x_i^o + \mathbb{E}[\lambda (x_i - \alpha_i x_i^o)], \label{eq:Pi_i}
 \end{equation}
 \end{subequations}
-and the pair $\{\alpha_i, \; \beta_i\}$ represents the bidding strategy of the $i$-th operator into the electricity markets. \hl{The coefficients \mbox{$\beta_i$} are jointly designed to maximize aggregate expected profit and held fixed during the Nash bidding game.} Throughout this paper, $J_i$ exclusively denotes the risk aware objective defined in~\eqref{eq:J_i}; the special case $\beta_i=0$ reduces $J_i$ to pure expected profit maximization and is referred to as the risk neutral strategy. If $\beta_i=0$ is chosen, the $i$-th entity aims to maximize its average profit from the total revenues from participating in the day-ahead and real-time markets. By selecting $\beta_i>0$, the $i$-th entity \st{also attempts to reduce its profit variation by suppressing variations of real-time price} \hl{penalizes the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$.  By choosing $\beta_i<0$, the $i$th entity \st{tries to maximize its profit by encouraging more variations of real-time price} \hl{rewards the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$. In other words, the $i$-th entity is risk averse if $\beta_i>0$ and risk seeking if $\beta_i<0$. \hl{Reducing the expected squared price deviation does not necessarily reduce profit variance.}
+and the pair $\{\alpha_i, \; \beta_i\}$ represents the bidding strategy of the $i$-th operator into the electricity markets. \hl{Here, \mbox{$\beta_i$} is a design coefficient held fixed during bidding.} Throughout this paper, $J_i$ exclusively denotes the risk aware objective defined in~\eqref{eq:J_i}; the special case $\beta_i=0$ reduces $J_i$ to pure expected profit maximization and is referred to as the risk neutral strategy. If $\beta_i=0$ is chosen, the $i$-th entity aims to maximize its average profit from the total revenues from participating in the day-ahead and real-time markets. By selecting $\beta_i>0$, the $i$-th entity \st{also attempts to reduce its profit variation by suppressing variations of real-time price} \hl{penalizes the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$.  By choosing $\beta_i<0$, the $i$th entity \st{tries to maximize its profit by encouraging more variations of real-time price} \hl{rewards the expected squared deviation of real-time price} $\lambda$ around day-ahead price $\lambda^o$. In other words, the $i$-th entity is risk averse if $\beta_i>0$ and risk seeking if $\beta_i<0$. \hl{This criterion does not ensure lower profit variance.}
 
 The risk aware bidding strategy $\{\alpha_i,\beta_i\}$ offers four advantages: (i) achieving Pareto-optimal Nash equilibria that maximize the total profit $\sum_{i\in\Omega} \Pi_i$; 
 % (equivalently, maximizing $g(\alpha_1^*,\cdots,\alpha_n^*)$ as defined in \eqref{eq:G});
-(ii) enabling distributed implementation without centralized coordination; (iii) \st{maintaining incentive compatibility as firms remain self-interested} \hl{providing Nash-optimal bids for the prescribed objectives with fixed coefficients}; and (iv) preserving privacy through minimal information exchange. Power grid congestion is not considered in this paper but could be incorporated in future work.
+(ii) enabling distributed implementation without centralized coordination; (iii) \st{maintaining incentive compatibility as firms remain self-interested} \hl{ensuring Nash optimality for fixed risk coefficients}; and (iv) preserving privacy through minimal information exchange. Power grid congestion is not considered in this paper but could be incorporated in future work.
 
 To characterize these strategies, we first solve the centralized case under global information, which provides the analytical foundation for the Nash equilibrium and Pareto conditions derived in subsequent sections.
 
@@ -270,7 +270,7 @@ where the identity $\mathbb{E}[x_ix_j]=x_i^ox_j^o+\sigma_{ij}$ is used. On the o
 && \left.+ \left(\sum_{j\in\Omega} (1-\alpha_j) x_j^o\right)^2 \right]
 , \label{eq:sigma_lambda}
 \end{eqnarray}
-\hl{The expected squared price deviation equals the real-time price variance plus the squared difference between the expected real-time and day-ahead prices. In \mbox{\eqref{eq:Pi_j_exp}} and \mbox{\eqref{eq:sigma_lambda}}, the variance and covariance terms do not depend on the bids. Changing uncertainty therefore changes objective values but leaves the optimal bids unchanged when forecasts, coefficients and bidding limits are fixed. The deterministic model gives the same bids. Bidding affects the expected price difference.}
+\hl{The metric equals price variance plus squared expected price spread. Uncertainty terms in \mbox{\eqref{eq:Pi_j_exp}}--\mbox{\eqref{eq:sigma_lambda}} are bid-independent, so fixed forecasts, coefficients and limits yield the same bids regardless of uncertainty magnitude, including the deterministic case.}
 
 The expression of $J_i$ defined in \eqref{eq:J_i} becomes explicit in terms of $\alpha_i$ by combining \eqref{eq:Pi_j_exp} and \eqref{eq:sigma_lambda}. Taking the partial derivatives of $J_i$ with respect to $\alpha_i$ yields
 \begin{subequations}
@@ -503,19 +503,19 @@ In what follows, the Pareto-optimal bidding strategy is cast into a distributed 
 \colorbox{yellow!45}{$\alpha_i^{\rm BR}=\left[\dfrac{(1+4a_2\beta_i)(x_r^o-\sum_{j\ne i}\alpha_jx_j^o)}{(2+4a_2\beta_i)x_i^o}\right]_0^{u_i/x_i^o},$}
 \label{eq:cap_best_response}
 \end{equation}
-\hl{where brackets denote interval projection. For forecast caps, uncapped RN and ERS bids are feasible when every \mbox{$\eta_i$} is at least \mbox{$1/(n+1)$} and \mbox{$1/(2n)$}, respectively. Capped RN bids satisfy \mbox{$\alpha_i=\min\{u_i,t\}/x_i^o$} with \mbox{$t+\sum_i\min\{u_i,t\}=x_r^o$}.}
+\hl{where brackets denote interval projection. Uncapped RN and ERS respect forecast caps when all \mbox{$\eta_i\ge1/(n+1)$} and \mbox{$\eta_i\ge1/(2n)$}, respectively.}
 
 \hl{By \mbox{\eqref{eq:Pi_exp}}, the optimal feasible total bid is \mbox{$T=\min\{x_r^o/2,\sum_i u_i\}$}. Choose}
 \begin{equation}
 \colorbox{yellow!45}{$\alpha_i^*=\min\{u_i,t\}/x_i^o,\qquad\sum_i\min\{u_i,t\}=T.$}
 \label{eq:cap_level}
 \end{equation}
-\hl{Find \mbox{$t$} by sharing the remaining target equally among unsaturated operators, fixing bids at any exceeded caps, and repeating. If \mbox{$T=\sum_i u_i$}, all bids equal their caps. This rule preserves nonnegativity and the target total. The common coefficient}
+\hl{Share the remaining target equally, fix exceeded caps, and repeat; if \mbox{$T=\sum_i u_i$}, use all caps. The common coefficient}
 \begin{equation}
 \colorbox{yellow!45}{$\beta^{\rm cap}=\dfrac{1}{4a_2}\left(\dfrac{t}{x_r^o-T}-1\right)$}
 \label{eq:cap_beta}
 \end{equation}
-\hl{induces this allocation: since \mbox{$x_r^o-T>0$}, unsaturated bids satisfy \mbox{\eqref{eq:cap_best_response}}, while saturated bids have unconstrained best responses at least their caps. Hence the allocation is Nash for the redesigned objectives and Pareto efficient in expected profits. The original ERS coefficient is recovered when caps do not bind and \mbox{$T=x_r^o/2$}. Algorithm 1 implements uncapped ERS; capped implementation additionally requires the saturation calculation.}
+\hl{satisfies \mbox{\eqref{eq:cap_best_response}}, giving a Nash equilibrium for the redesigned objectives and Pareto efficiency in expected profits. It recovers ERS without binding caps; otherwise Algorithm 1 requires the saturation calculation.}
 
 \section{Distributed Risk Aware Solutions}
 
@@ -531,15 +531,14 @@ Direct implementation of strategy \eqref{eq:alpha_optimal_simplified} by the $i$
     \item The total of renewable operators participating in the markets, $n$, which could be either fixed or changing; 
     \item The percentage of renewable generation contributed by the $i$th operator with respect to the total renewable generation, $\eta_i$.
 \end{itemize}
-\hl{In a centralized implementation, a trusted utility supplies the number of participating operators and the total forecast renewable generation, allowing each operator to calculate its generation share and determine its optimal bid using \mbox{\eqref{eq:alpha_optimal_simplified}}.}
 
 In what follows, $\eta_i$ is determined distributively and iteratively, based on the following lemma \cite{qu}. 
 
-\noindent \textbf{Lemma 2:} {\it Consider $n$ agents and their average consensus protocol:
+\noindent \textbf{Lemma 2:} {\it Consider \st{\mbox{$n$}} \hl{\mbox{$m$}} agents and their average consensus protocol:
 \begin{eqnarray*}
 z_i(k+1) & = & z_i(k) + \epsilon_i \sum_{j \in \mathcal{N}_i} [z_j(k) - z_i(k)], \label{eq:consensus} 
 \end{eqnarray*}
-where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\epsilon_i > 0$ is the consensus gain satisfying $\epsilon_i < \tfrac{1}{\max_i |\mathcal{N}_i|}$. Then, as long as the communication topology is connected, the average consensus is reached in the sense that  
+where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\epsilon_i > 0$ is the consensus gain satisfying $\epsilon_i < \tfrac{1}{\max_i |\mathcal{N}_i|}$. \hl{Use a common gain \mbox{$\epsilon_i=\epsilon$}, synchronous updates, and a fixed undirected graph.} Then, as long as the communication topology is connected, the average consensus is reached in the sense that  
 \begin{eqnarray*}
 \lim_{k \to \infty} z_i(k) & = & \frac{1}{m}\sum_{j=1}^m z_j(0), \quad \forall i.
 \end{eqnarray*}
@@ -549,23 +548,31 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \caption{Distributed Risk-Aware Nash Optimization}
 \label{alg:dist_risk_aware}
 \begin{algorithmic}[1]
-\Require $c>0$;\; $\xi_{n+1}(0)=1,\;\psi_{n+1}(0)=0$;\; $\xi_i(0)=0,\;\psi_i(0)=x_i^o$
+\Require \st{\mbox{$c>0$}} \hl{public iteration count \mbox{$K\ge2$}}; $\xi_{n+1}(0)=1$; $\xi_i(0)=0$
+\State \st{\mbox{$\psi_{n+1}(0)=0,\;\psi_i(0)=x_i^o$}} \hl{Set \mbox{$s_i=x_i^o$} for operators and \mbox{$s_{n+1}=0$}. Choose private random \mbox{$\psi_i(0)$}; retain \mbox{$h_i(0)=2s_i-\psi_i(0)$} locally.}
 \Ensure $\alpha_i^*$ for each operator $i$
-\State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi} until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}:
+\State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi} \st{until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}} \hl{for \mbox{$K$} synchronous rounds, transmitting only \mbox{$\xi_i,\psi_i$}}:
 \begin{equation}
     \xi_i(k+1) = \xi_i(k) + \epsilon_i \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)], \label{eq:xi}
 \end{equation}
 \begin{equation}
-\psi_i(k+1) = \psi_i(k) + \epsilon_i \sum_{j \in \mathcal{N}_i} [\psi_j(k) - \psi_i(k)]. \label{eq:psi}
+\text{\st{\mbox{$\psi_i(k+1)=\psi_i(k)+\epsilon_i\sum_{j\in\mathcal N_i}[\psi_j(k)-\psi_i(k)]$}}}.
+\end{equation}
+\begin{equation}
+\colorbox{yellow!45}{$\begin{aligned}
+\psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}a_{ij}(k)(\psi_j(k)-\psi_i(k))\\
+&\quad+\epsilon b_i(k)(h_i(k)-\psi_i(k)),\\
+h_i(k+1)&=h_i(k)+\epsilon b_i(k)(\psi_i(k)-h_i(k)).
+\end{aligned}$}\label{eq:psi}
 \end{equation}
 \State Compute individually $\hat{n}_i = 1/\xi_i - 1$, $\eta_i = x_i^o\xi_i/\psi_i$, and $\beta_i' \triangleq a_2\beta_i = (1-\hat{n}_i)/(4\hat{n}_i)$
 \State Choose $\alpha_i^* = 1/(2\hat{n}_i\eta_i)$.
 \end{algorithmic}
 \end{algorithm}
 
-The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. \st{There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols} \st{\mbox{\eqref{eq:xi} and \eqref{eq:psi}}}. \hl{The initial forecast state is transmitted to neighbors in the first exchange. Neighbors are trusted to follow the protocol and protect received forecasts, including the utility in the star topology. Secrecy against inference or collusion is not guaranteed.}
+The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. \st{There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols} \st{\mbox{\eqref{eq:xi} and \eqref{eq:psi}}}. \hl{State decomposition~\mbox{\cite{wang2019state}} transmits only one of two substates. At \mbox{$k=0$}, arbitrary real weights \mbox{$a_{ij}(0)=a_{ji}(0)$} are shared confidentially between endpoints, while \mbox{$b_i(0)$} remains local. For \mbox{$k\ge1$}, set \mbox{$a_{ij}=b_i=1$} and \mbox{$0<\epsilon<1/(d_{\max}+1)$}. Conservation of \mbox{$\sum_i(\psi_i+h_i)=2x_r^o$} and the primitive doubly stochastic update ensure convergence to \mbox{$x_r^o/(n+1)$}; finite rounds give approximate bids. With confidential authenticated weight exchange and generic initial substates, forecasts are not uniquely identifiable to protocol-following observers if each protected operator has a neighbor outside their coalition: different forecasts can produce identical transmissions through adjusted private first-round weights. The aggregate is disclosed, and privacy fails if all neighbors collude.}
 
-Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction and requires no additional peer-to-peer links. 
+Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction \st{and requires no additional peer-to-peer links}. \hl{Privacy against a curious utility requires operator-to-operator links satisfying the above condition; an operator ring suffices when only the utility is curious.} 
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
 
 \section{Illustrative Example \label{sec:examples}}
@@ -648,7 +655,7 @@ Figure~\ref{fig:algo1_comp_profit_perunit_s1} compares
 per-unit profits under the four different strategies. Specifically, we see that all the operators share the same per-unit profit under the coalition strategy and the total profit is maximized; that all the operators achieve lower profits under the risk neutral Nash strategy, with the higher-capacity operator(s) suffering more reduction; and that equal risk seeking Nash strategy (either centralized or distributed) achieves Pareto-optimal performance (the same as the coalition strategy) collectively, with the total profit being maximized (to the same value as the coalition solution) and with the lower-capacity operator(s) gaining more profit enhancement. Indeed, all the operators benefit from adopting an equal risk seeking Nash strategy, albeit non-uniformly. The equal risk seeking result assumes all operators adopt the same $\beta'=-\tfrac{1}{6}$; the following subsection examines what happens when they do not.
 
 \subsection{\texorpdfstring{\protect\hl{Unilateral Deviations}}{Unilateral Deviations}}
-\hl{Under ERS, all three operators choose \mbox{$a_2\beta_i=-1/6$} and bid 50 MW each. Suppose operator 1 instead chooses \mbox{$\beta_1=0$} and bids 100 MW while operators 2 and 3 retain their 50 MW bids. The day-ahead price falls from 51 to 41 \$/MWh. Using the same profit convention as Table \mbox{\ref{tab:comparison}}, which excludes the covariance offset, the expected profits are}
+\hl{Under ERS, \mbox{$a_2\beta_i=-1/6$} and each bid is 50 MW. If operator 1 chooses \mbox{$\beta_1=0$} and bids 100 MW with other bids fixed, the day-ahead price falls from 51 to 41 \$/MWh. Expected profits (\$/hr), excluding covariance offsets as in Table \mbox{\ref{tab:comparison}}, become}
 \begin{center}
 \colorbox{yellow!45}{\begin{tabular}{lrrr}
 Operator & ERS & Deviation & Change\\
@@ -658,7 +665,7 @@ Operator & ERS & Deviation & Change\\
 Total & 10,800 & 10,300 & $-500$
 \end{tabular}}
 \end{center}
-\hl{All entries are in \$/hr. Operator 1 gains at the expense of the other operators, while aggregate profit falls. Evaluated with the original ERS coefficients, the objectives \mbox{$J_1,J_2,J_3$} decrease by 333.33, 1,333.33 and 1,333.33 \$/hr, respectively. Thus operator 1 gains in expected profit but loses under its original objective. The other operators' bids are held fixed in this comparison.}
+\hl{Operator 1 gains 500 \$/hr, but its original ERS objective falls by 333.33 \$/hr. Thus Nash optimality for fixed \mbox{$J_i$} does not ensure adherence by expected-profit-maximizing owners.}
 
 \subsection{Unequal Risk Levels}
 
@@ -687,7 +694,7 @@ URS S1-D           & $(0.292,\,0.350,\,1.000)$ & $(29.8,\,31.5,\,51.0)$ & $10{,}
 While $\Pi$ is optimized, there are substantial disparities among the values of $\Pi_i$ under URS S1-A and URS S1-B. This is because different risk seeking levels adopted by the operators push some of their bidding values substantially away from coalition bidding values or ERS bidding values. Clearly, some of the operators would feel unfair as a result of different risk seeking levels, which further justifies the use of the proposed ERS strategy.
 
 \st{URS strategy S1-B also pushes operator 3's bid above \mbox{$1$}, which is an overbidding case. Capping \mbox{$\alpha_3^*$} at \mbox{$1$} renders URS strategy S1-C, which, while simple for operator 3 to implement, is no longer Pareto optimal. URS strategy S1-D restores Pareto optimality by re-calculating \mbox{$\alpha_i^*$}. Detailed analysis on achieving Pareto optimality while disallowing overbid is not included in this paper due to page limitation. }
-\hl{S1-B exceeds operator 3's forecast cap. S1-C clips that bid alone and need not remain a Nash equilibrium. S1-D has quantities \mbox{$(35,35,80)$} MW, totaling 150 MW; it attains maximum aggregate profit and is induced by \mbox{$a_2\boldsymbol\beta=(-23/120,-23/120,-7/60)$}, as direct substitution in \mbox{\eqref{eq:cap_best_response}} verifies. The common-coefficient construction in \mbox{\eqref{eq:cap_level}} instead gives \mbox{$(47.5,47.5,30)$} MW for forecasts \mbox{$(120,100,30)$} MW. For forecasts \mbox{$(1,18,18,18,45)$}, it gives \mbox{$(1,12.25,12.25,12.25,12.25)$} MW, avoiding negative bids.}
+\hl{S1-B exceeds operator 3's forecast cap. S1-C clips that bid alone and need not remain a Nash equilibrium. S1-D has quantities \mbox{$(35,35,80)$} MW, totaling 150 MW; it attains maximum aggregate profit and is induced by \mbox{$a_2\boldsymbol\beta=(-23/120,-23/120,-7/60)$}, as direct substitution in \mbox{\eqref{eq:cap_best_response}} verifies.}
 
 Several general observations can be seen from the case study:
 \begin{itemize}

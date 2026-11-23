@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[left=1.0in, right=1.0in, top=0.5in, bottom=1.0in]{geometry}
+\usepackage{graphicx}
+\pagestyle{plain}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{enumerate}
+\usepackage{comment}
+\usepackage{soul}
+
+\begin{document}
+\begin{tabbing}
+\today
+\end{tabbing}
+
+\vspace*{.2in}
+
+\begin{tabbing}
+Dr. Shichao Liu \\
+Editor-in-Chief \\
+{\it IEEE Transactions on Industrial Cyber-Physical Systems}
+\end{tabbing}
+
+\vspace*{.2in}
+
+\noindent {{\bf Subject:} Revision of TICPS-26-0258}
+
+\vspace*{.2in}
+
+\noindent Dear Dr. Liu:
+
+\vspace*{.2in}
+
+\noindent We are pleased to submit the revision of our manuscript, entitled "A Distributed Risk-Aware Bidding Strategy for Incorporating Renewable Generation and Dynamic Microgrids into Real-Time Electricity Market" (with manuscript ID TICPS-26-0258), for further consideration of publication in \textit{IEEE Transactions on Industrial Cyber-Physical Systems}.
+
+\vspace*{.2in}
+
+\noindent In this revision, we have thoroughly addressed all comments provided by the Associate Editor and Reviewers. An accompanying response letter offers point-by-point explanations of how each comment is addressed, and all changes in the final manuscript are highlighted for clarity. Also, a clean copy is also attached. 
+
+\vspace*{.2in}
+
+\noindent We sincerely thank you, Associate Editor, and the reviewers for your editorial work and review feedback, which has further improved the quality and presentation of our work.
+
+\vspace*{.2in}
+
+\noindent Sincerely,
+
+\vspace*{.4in}
+
+\noindent Zhihua Qu \\
+Pegasus Professor \& T. J. Riordan and H. C. Towle Chair \\
+Director of RISES, University Research Center on Energy Systems \\
+Email: qu@ucf.edu \\
+Ph: (407) 823-5976 \\
+Web pages: http://www.ece.ucf.edu/~qu/ and https://rises.research.ucf.edu
+
+\newpage
+\begin{center}
+    \textbf{Response to Co-Editor-in-Chief}
+\end{center}
+
+\noindent {\it the reviewers raised critical comments on this work, such as risk-awareness is independent of uncertainty parameters, privacy-conserving claim lacks of proof, some draws in the theoretical lemmas.}
+
+\vspace*{.1in}
+
+\textbf{Response:}
+
+\vspace*{.2in}
+In closing, we would like to thank the Co-Editor-in-Chief for the constructive guidance.
+
+\newpage
+\begin{center}
+    \textbf{Response to Associate Editor}
+\end{center}
+
+\noindent (There are no comments. Please check to see if comments were included as a file attachment with this e-mail or as an attachment in your Author Center.) \textcolor{red}{Tommy: please check the portal}
+
+\vspace*{.1in}
+
+\textbf{Response:}
+
+\vspace*{.2in}
+In closing, we would like to thank the Associate Editor for the constructive guidance.
+
+\newpage
+\begin{center}
+    \textbf{Responses to Reviewer 1's Comments}
+\end{center}
+
+\noindent {\it This paper proposed a risk aware bidding framework. Then three different strategies are compared to show the effectiveness of the proposed method. Comments are listed as follows:}
+
+\begin{enumerate}
+
+\item {\it Clarify and rigorously validate the privacy-preserving claim of Algorithm 1; standard consensus may reveal $x_i(0)$}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text in Section V, ``Distributed Risk Aware Solutions,'' in Algorithm 1 and the following privacy and topology discussion.
+
+\item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' and following the corrected price-deviation expansion in Section IV.
+
+\item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
+
+\item {\it Resolve the inconsistency regarding $\alpha_i>1$ and formally incorporate practical bidding limits into the Nash/Pareto analysis.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text in Section II, the ``Bidding Limits and Saturation'' subsection of Section IV, and the ``Unequal Risk Levels'' subsection of Section VI.
+
+\item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
+
+\item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
+
+\item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
+
+\end{enumerate}
+
+\vspace*{.2in}
+In closing, we would like to thank Reviewer~1 for the careful and thorough reading of the manuscript and for his/her constructive comments.
+
+\newpage
+\begin{center}
+    \textbf{Responses to Reviewer 2's Comments}
+\end{center}
+
+\noindent  {\it This paper studies the bidding decisions of renewable generators in a two-settlement electricity market with uncertain generation and demand. A price-deviation term is introduced into each generator's objective, and conditions are derived under which the resulting Nash equilibrium maximizes the generators' aggregate expected profit. The paper also proposes an equal risk-seeking strategy and a consensus-based implementation, supported by a three-generator example. The paper proposes an interesting idea. The main concerns are listed below.}
+
+\begin{enumerate}
+
+\item[1.] {\it The role of the risk parameter is not clear. The paper treats $\beta_i$ both as a generator's risk preference and as a design variable that can be adjusted to obtain a desirable equilibrium. These are different interpretations. If it represents a genuine preference, the market operator cannot simply choose it.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
+
+\item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
+
+\item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' and following the corrected price-deviation expansion in Section IV.
+
+\item[4.] {\it Equation (15) contains an incorrect covariance expansion.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is corrected by the highlighted sign and coefficient in the covariance expansion corresponding to Equation (15) of the submitted manuscript, in Section IV.
+
+\item[5.] {\it The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.}
+
+\end{enumerate}
+
+\vspace*{.2in}
+In closing, we would like to thank Reviewer~2 for his/her useful and constructive comments.
+
+\newpage
+\begin{center}
+    \textbf{Responses to Reviewer 3's Comments}
+\end{center}
+
+\noindent  {\it This paper proposes risk-aware Nash bidding strategies and a distributed algorithm for renewable operators to achieve the Pareto-optimal total profit. However, the proposed equilibrium is not self-enforcing, the risk parameter is unrelated to uncertainty and essentially induces collusive withholding, the distributed algorithm is flawed, and the validation is insufficient.}
+
+\begin{enumerate}
+
+\item[1.] {\it Since each operator can earn more by unilaterally deviating from the proposed strategy, the authors should explain why self-interested operators would follow it without enforcement.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
+
+\item[2.] {\it The risk term depends on the bids only through a deterministic price spread, so the strategies are independent of uncertainty, and the authors should justify calling this parameter a risk attitude.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' and following the corrected price-deviation expansion in Section IV.
+
+\item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
+
+\item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
+
+\item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
+
+\end{enumerate}
+
+\vspace*{.2in}
+In closing, we would like to thank Reviewer~3 for his/her useful and constructive comments.
+
+\newpage
+\begin{center}
+    \textbf{Responses to Reviewer 4's Comments}
+\end{center}
+
+\noindent  {\it This manuscript presents a distributed risk-aware bidding strategy for renewable energy operators in electricity markets. The topic is relevant and the analytical results are potentially valuable. However, several issues require further clarification and improvement.}
+
+\begin{enumerate}
+
+\item[Issue 1.] {\it The covariance terms in (15) appear inconsistent with (7a)–(7b) and Lemma 1. The authors should verify the signs and coefficients of these terms and clarify their impact on subsequent results.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is corrected by the highlighted sign and coefficient in the covariance expansion corresponding to Equation (15) of the submitted manuscript, in Section IV.
+
+\item[Issue 2.] {\it  Under (7b), the real-time price variance is independent of the bidding coefficients. The authors should clarify the economic meaning of the proposed risk measure and its advantages over conventional bidding strategies.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' and following the corrected price-deviation expansion in Section IV.
+
+\item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text in Section II, the ``Bidding Limits and Saturation'' subsection of Section IV, and the ``Unequal Risk Levels'' subsection of Section VI.
+
+\item[Issue 4.] {\it Lemma 2 permits heterogeneous consensus gains, which do not generally guarantee convergence to the arithmetic average. The authors should specify sufficient conditions for average consensus to ensure the correctness of Algorithm 1.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted conditions in Lemma 2 and the discussion following Algorithm 1 in Section V.
+
+\item[Issue 5.] {\it Algorithm 1 initializes consensus variables with private generation forecasts, which may be disclosed through communication. The authors should clarify the privacy assumptions and justify the claimed privacy-preserving property.}
+
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text in Section V, ``Distributed Risk Aware Solutions,'' in Algorithm 1 and the following privacy and topology discussion.
+
+\item[Issue 6.] The numerical studies are limited to a three-operator system, and explicit dynamic microgrid models are absent. The authors should strengthen the numerical validation and clarify the relevance to dynamic microgrid applications.
+
+\end{enumerate}
+
+\vspace*{.2in}
+In closing, we would like to thank Reviewer~4 for his/her useful and constructive comments.
+
+\end{document}
