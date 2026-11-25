@@ -46,3 +46,7 @@ The runner includes validate_market_comparison. It generates consumer-accounting
 ## Prediction and counterplay
 
 The root `run_counterplay_demo.m` runs consensus followed by conditional prediction and an observed-bid response. See [COUNTERPLAY.md](COUNTERPLAY.md) for the event interface, assumptions, and integration tests.
+
+## State-decomposition consensus
+
+The bidding driver now uses the discrete-time protocol ported from the supplied privacy-consensus example. See [STATE_DECOMPOSITION.md](STATE_DECOMPOSITION.md) for initialization, private-weight requirements, and `test_state_decomposition`.

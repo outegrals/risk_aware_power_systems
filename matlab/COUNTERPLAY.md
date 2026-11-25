@@ -32,9 +32,10 @@ to stop after the integrated stage without rerunning the legacy studies.
   are not implemented. This is a simulated observation interface.
 - An infeasible uncapped ERS baseline is rejected rather than silently clipped
   into a different controller design.
-- The existing ordinary consensus implementation is unchanged. This extension
-  adds no privacy guarantee; its shared cap/bid inputs have their own disclosure
-  assumptions. It is not the manuscript's state-decomposition implementation.
+- The root algorithm now uses the supplied state-decomposition protocol for
+  forecasts; see STATE_DECOMPOSITION.md. The shared cap/bid inputs used by
+  counterplay have separate disclosure assumptions. Private aggregation does
+  not provide private counterplay computation.
 
 ## Tests
 

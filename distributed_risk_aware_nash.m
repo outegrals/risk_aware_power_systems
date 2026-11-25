@@ -5,8 +5,10 @@
 %
 % ALGORITHM STRUCTURE (Algorithm 1 in paper):
 %   Phase 1: Two consensus protocols (xi, psi) run until convergence
-%            - Utility (node n+1): xi_{n+1}(0)=1, psi_{n+1}(0)=0
-%            - Operator i:         xi_i(0)=0,      psi_i(0)=x_i^o
+%            - Count: utility xi=1, operators xi=0
+%            - Forecast: randomized transmitted psi and hidden h,
+%              psi_i(0)+h_i(0)=2*x_i^o; utility pair sums to zero.
+%              Private symmetric first-round weights follow supplied sim.py.
 %   Phase 2: Each operator locally computes:
 %            - n_hat = 1/xi_i - 1
 %            - eta_i = x_i^o / (psi_i/xi_i)   [psi/xi -> x_r^o]
@@ -59,7 +61,7 @@ Deg = diag(sum(Adj, 2));
 L_full = Deg - Adj;
 
 % Consensus parameters
-epsilon_c     = 0.1;      % step size (< 1/max_degree = 1/n)
+epsilon_c     = 0.1;      % validated below against augmented degrees
 max_cons_iter = 500;
 cons_tol      = 1e-10;
 plot_tail_buffer = 12;              % extra samples after detected convergence
@@ -139,42 +141,38 @@ fprintf('----------------------------------------------------------\n');
 fprintf('  PART 2: DISTRIBUTED ALGORITHM 1 (One-Shot Consensus)\n');
 fprintf('----------------------------------------------------------\n\n');
 
-% ---- Phase 1: Consensus initialization ----
-% xi:  utility=1, operators=0
-% psi: utility=0, operators=x_i^o
-xi_init  = zeros(N_total, 1);  xi_init(n+1)  = 1;
-psi_init = zeros(N_total, 1);  psi_init(1:n) = x0;
-
-fprintf('Phase 1: Running consensus protocols...\n');
-fprintf('  xi_init  = [%s]\n', num2str(xi_init'));
-fprintf('  psi_init = [%s]\n\n', num2str(psi_init'));
-
-% Run both protocols and record full history for plotting
-xi_hist  = zeros(N_total, max_cons_iter);
-psi_hist = zeros(N_total, max_cons_iter);
-xi  = xi_init;
-psi = psi_init;
-xi_iters  = max_cons_iter;
-psi_iters = max_cons_iter;
-
-for k = 1:max_cons_iter
-    xi_hist(:,k)  = xi;
-    psi_hist(:,k) = psi;
-    xi_new  = xi  - epsilon_c * L_full * xi;
-    psi_new = psi - epsilon_c * L_full * psi;
-    if k > 1
-        if norm(xi_new - xi) < cons_tol && xi_iters == max_cons_iter
-            xi_iters = k;
-        end
-        if norm(psi_new - psi) < cons_tol && psi_iters == max_cons_iter
-            psi_iters = k;
-        end
+% ---- Phase 1: Count consensus and state-decomposed forecast consensus ----
+xi_init=zeros(N_total,1);xi_init(end)=1;
+forecast_inputs=[x0;0];
+privacy_seed=4;
+if isfield(prediction_config,'privacySeed'),privacy_seed=prediction_config.privacySeed;end
+% Unit post-initial internal weights match the manuscript's nominal update.
+% The supplied protocol's PRIVATE first round is retained, not omitted.
+privacy_consensus=rap.state_decomposition_consensus(forecast_inputs,Adj,epsilon_c, ...
+    max_cons_iter,privacy_seed,struct('internal',ones(N_total,1)));
+psi_init=privacy_consensus.transmittedInitial;
+psi_hist=privacy_consensus.transmittedHistory(:,1:max_cons_iter);
+psi_final=privacy_consensus.transmittedFinal;
+% Hidden diagnostics are stored only in this central simulator workspace.
+hidden_final=privacy_consensus.hiddenFinal;
+xi=xi_init;xi_hist=zeros(N_total,max_cons_iter);
+xi_iters=max_cons_iter;psi_iters=max_cons_iter;
+for k=1:max_cons_iter
+    xi_hist(:,k)=xi;
+    next=xi-epsilon_c*L_full*xi;
+    if k>1 && norm(next-xi)<cons_tol && xi_iters==max_cons_iter,xi_iters=k;end
+    xi=next;
+    % Diagnostic only; execute all public rounds, not an xi-only stop rule.
+    if k>1 && norm(privacy_consensus.transmittedHistory(:,k+1)-privacy_consensus.transmittedHistory(:,k))<cons_tol ...
+            && norm(privacy_consensus.hiddenHistory(:,k+1)-privacy_consensus.hiddenHistory(:,k))<cons_tol ...
+            && psi_iters==max_cons_iter
+        psi_iters=k;
     end
-    xi  = xi_new;
-    psi = psi_new;
 end
-xi_final  = xi;
-psi_final = psi;
+xi_final=xi;
+fprintf('Phase 1: state-decomposed forecast consensus (%d rounds).\n',max_cons_iter);
+fprintf('  Conservation residual: %.3g; simulation average error: %.3g\n', ...
+    privacy_consensus.massResidual,privacy_consensus.simulationAverageError);
 
 xi_bar  = mean(xi_final);
 psi_bar = mean(psi_final);
