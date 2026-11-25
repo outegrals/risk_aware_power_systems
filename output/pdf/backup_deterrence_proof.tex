@@ -1,0 +1,100 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{result}{Result}\theoremstyle{remark}\newtheorem{remark}{Remark}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}{\Large\bfseries Can Anticipated Counterplay Sustain ERS?}\end{center}
+\section*{1\quad Conditional response game}
+Let $n\ge2$, $x_r^o=\sum_i x_i^o>0$, and $a_2>0$. The agreed ERS quantities are $\alpha_i^{\rm ERS}x_i^o=x_r^o/(2n)$. Forecast distributions and physical output are bid-independent, as in the manuscript. An operator compares adherence with a unilateral deviation under the following timing:
+\begin{enumerate}
+\item If all adhere, the ERS bids are executed.
+\item A deviating operator $i$ commits its quantity $\alpha_i x_i^o$ first.
+\item With probability $p$, all other operators observe the deviation in time and choose a mutual profit-maximizing response. With probability $1-p$, all retain ERS bids. The same $p$ applies to every nonzero deviation considered.
+\end{enumerate}
+The deviator cannot revise its committed bid after the response. All response decisions maximize $\Pi_j$, not the original fixed ERS objectives. The probability $p$ describes a joint response event; it is not an independent per-operator detection probability. No penalties or transfers are imposed.
+
+\section*{2\quad General uncapped result}
+For compactness in this proof only, set $R=x_r^o$ and $b=\alpha_i x_i^o$. Let $C_i=\mathbb E[\lambda x_i]$, which is independent of bidding. Suppose all responding operators' limits are inactive.
+\begin{result}
+Against a fixed deviation $b\ge0$, each of the $n-1$ responding operators bids $\max\{0,(R-b)/n\}$. For $0\le b\le R$, the deviator's expected profit is
+\[
+C_i+2a_2b[A(p)-B(p)b],\qquad
+A(p)=\frac{R[(n+1)-(n-1)p]}{2n},\quad
+B(p)=1-\frac{n-1}{n}p.
+\]
+With no binding limit on its own bid, its optimal deviation is $b^*(p)=A(p)/(2B(p))$. Relative to ERS, the maximum expected gain is
+\[
+\boxed{G^*(p)=\frac{a_2R^2(n-1)^2(1-p)^2}{8n^2B(p)}.}
+\]
+Thus every $p<1$ permits a profitable deviation. At $p=1$, the best deviation $b=R/2$ ties the ERS payoff; adherence is only weakly optimal.
+\end{result}
+\begin{proof}
+\emph{Response equilibrium.} Each follower's best response is half the residual forecast after the other quantities, projected onto its feasible interval. For $b<R$, setting all follower quantities to $t$ gives $2t=R-b-(n-2)t$, hence $t=(R-b)/n$. Strict concavity of each profit in its own quantity verifies the best responses. For $b\ge R$, all followers bid zero.
+
+\emph{Expected payoff.} Without response, the other quantities total $(n-1)R/(2n)$, giving profit $C_i+2a_2b[R(n+1)/(2n)-b]$. With response, the residual $R-\sum_j\alpha_jx_j^o$ equals $(R-b)/n$, giving $C_i+(2a_2/n)b(R-b)$. Weighting these expressions by $1-p$ and $p$ gives the stated quadratic.
+
+\emph{Optimization.} Since $B(p)>0$, the quadratic is strictly concave and is maximized at $b^*=A/(2B)\in[R(n+1)/(4n),R/2]$. Bids above $R$ have nonpositive bid-dependent profits and cannot improve upon ERS. The ERS payoff is $C_i+a_2R^2/(2n)$. Subtracting it from $C_i+a_2A^2/(2B)$ and simplifying gives $G^*(p)$. It is positive for $p<1$ and zero for $p=1$.
+\end{proof}
+
+\newpage
+\section*{3\quad Forecast caps can strengthen deterrence}
+With quantity caps $u_j$, the responding quantities are $\min\{u_j,t\}$, where
+\[
+t+\sum_{j\ne i}\min\{u_j,t\}=R-b\quad (b<R).
+\]
+For $b\ge R$, all responses are zero. The deviator's gain becomes
+\[
+G_i(b,p)=2a_2b\left[(1-p)\left(\frac{R(n+1)}{2n}-b\right)
++p\left(R-b-\sum_{j\ne i}\min\{u_j,t\}\right)\right]-\frac{a_2R^2}{2n}.
+\]
+Deterrence requires $G_i(b,p)\le0$ for every feasible deviation $b\in[0,u_i]$, $b\ne R/(2n)$. Adherence itself yields gain zero and does not trigger a response. The continuation expression at exactly the ERS bid is only a mathematical extension used to bound deviations.
+
+\begin{result}[Three-operator example]
+For $R=300$ MW, $a_2=0.1$, and $u=(120,100,80)$ MW, no operator has a profitable unilateral deviation in this conditional response game when
+\[
+\boxed{p\ge\frac78=87.5\%.}
+\]
+The individual thresholds for operators 1, 2, and 3 are $7/8$, $3/4$, and $9/16$, respectively. Equality gives indifference for the corresponding operator; strict inequality gives strict preference for adherence over every nonzero feasible deviation.
+\end{result}
+\begin{proof}
+For $n=3$, ERS's bid-dependent profit is 1500 \$/h. When neither follower is capped,
+\[
+G_i(b,p)=0.2b\left[(200-100p)-\left(1-\frac{2p}{3}\right)b\right]-1500.
+\]
+For operator 3 this formula holds throughout $[0,80]$. For operators 1 and 2, the 80 MW follower cap binds for $0\le b<60$. In that interval the other follower bids $(220-b)/2$, giving
+\[
+G_i(b,p)=0.2b\left[(200-90p)-\left(1-\frac p2\right)b\right]-1500.
+\]
+At the proposed thresholds, both quadratics increase throughout their respective feasible intervals up to the deviator's cap. The gains at $b=60$ for operators 1 and 2 are $-450$ and $-360$ \$/h. Their maxima, and operator 3's maximum, are therefore attained at their own caps. Substitution gives
+\[
+G_1(120,p)=420-480p,\quad
+G_2(100,p)=500-\frac{2000}{3}p,\quad
+G_3(80,p)=420-\frac{2240}{3}p.
+\]
+These expressions vanish at $7/8$, $3/4$, and $9/16$. Below each threshold, that operator's capped bid is a profitable deviation. Across the feasible ranges, responding followers bid more in total than the unchanged ERS followers, so $G_i(b,p)$ decreases with $p$ for every $b>0$. The threshold bounds therefore remain valid for larger $p$. Taking the largest threshold establishes the result for all three operators.
+\end{proof}
+\textbf{Why checking only 100 MW is insufficient.} A response probability above 75\% deters operator 1's 100 MW bid. But at $p=0.8$, its 120 MW bid still gains $420-480(0.8)=36$ \$/h. The 87.5\% bound accounts for this adjustment of the deviation quantity.
+
+\newpage
+\section*{4\quad Numerical check and interpretation}
+\includegraphics[width=\linewidth]{../profit_backup/deterrence_thresholds.png}\par
+\textbf{Figure 1.} Left: the largest gain among feasible deviation bids. A negative value means retaining ERS is preferable; the actual choice includes adherence with zero gain. Right: the best bid conditional on deviating. Operators adapt their deviation quantities as the response probability increases, reaching their caps before their deterrence thresholds.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Operator&Forecast cap (MW)&Critical response probability&Binding deviation (MW)\\\midrule
+1&120&87.5\%&120\\
+2&100&75\%&100\\
+3&80&56.25\%&80\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Credibility of the response.} For a committed deviation, the follower quantities solve the followers' profit-maximizing game. No follower can improve its expected profit by changing its quantity alone after that response equilibrium has formed. This establishes best-response credibility conditional on profit-maximizing continuation play. It does not establish that players maximizing the original fixed $J_j$ would switch objectives, nor that followers can observe and respond before submission closes.
+
+\textbf{What the result establishes.} With the stated caps, timing, and response probability, adherence survives unilateral deviations in this conditional game. Prediction identifies the relevant gains and backup quantities; deterrence comes from the anticipated response. A credible implementation must provide a binding first submission, timely observation, and an opportunity for the others to respond. The current consensus algorithm does not provide these mechanisms. Without them, this is a conditional deterrence result, not a proof that the present simultaneous-bidding mechanism is self-enforcing or a complete sequential-equilibrium construction.
+
+\textbf{Limits.} The proof treats one deviator and an all-or-none response. Independent response probabilities, several simultaneous deviators, noisy detection, false alarms, response costs, and revisions by the initial deviator define different games. In particular, coordinated deviation by several operators is not excluded by the unilateral result.
+
+\textbf{Validation.} The MATLAB evaluation sweeps 1001 response probabilities and 12,001 feasible quantities per operator. It reproduces the analytical thresholds and verifies follower best responses at 153 committed-deviation settings. The numerical sweep checks the formulas; the threshold proof above covers the continuous bid intervals.
+\end{document}

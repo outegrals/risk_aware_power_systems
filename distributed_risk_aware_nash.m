@@ -17,7 +17,12 @@
 % n is assumed known (per problem statement), but is also estimated via
 % consensus for generality/verification.
 
-clc; clear; close all;
+% Optional struct for reproducible headless runs and observed-bid scenarios.
+% prediction_config.event supplies a verified, committed bid and revision times.
+if ~exist('prediction_config','var'), prediction_config=struct(); end
+clc; clearvars -except prediction_config; close all;
+algorithm_root=fileparts(mfilename('fullpath'));
+addpath(fullfile(algorithm_root,'matlab'));
 set(groot, 'defaultFigureWindowStyle', 'docked');
 set(groot, 'defaultFigureColor', 'w');
 set(groot, 'defaultAxesColor', 'w');
@@ -75,6 +80,9 @@ save_figs  = true;
 plot_figs  = true;   % set false to skip all plotting (just run computations)
 close_figs = true;   % set true to close all figures after saving
 fig_out_dir = 'figures';
+if isfield(prediction_config,'plotFigures'), plot_figs=prediction_config.plotFigures; end
+if isfield(prediction_config,'saveFigures'), save_figs=prediction_config.saveFigures; end
+if isfield(prediction_config,'outputDirectory'), fig_out_dir=prediction_config.outputDirectory; end
 
 %% ========================================================================
 %                         DERIVED QUANTITIES
@@ -221,6 +229,38 @@ Pi_dist = profit(alpha_dist, a2, a1, x0, xL0, xr0, eta_dist, sigma_r2, sigma_L2,
 
 for i = 1:n
     fprintf('  Op %d: alpha* = %.6f\n', i, alpha_dist(i));
+end
+
+%% Prediction and counterplay extension (actual consensus outputs)
+% Disclosed quantity limits are separate inputs; they are not inferred by consensus.
+% For this synthetic scenario, forecast caps are explicitly supplied by the simulator.
+counterplay_caps=x0;
+if isfield(prediction_config,'quantityCaps'), counterplay_caps=prediction_config.quantityCaps(:); end
+counterplay_event=struct();
+if isfield(prediction_config,'event'), counterplay_event=prediction_config.event; end
+if isfield(prediction_config,'probability')
+    assert(isempty(fieldnames(counterplay_event)), ...
+        'Choose either a supplied event or probability-driven decisions, not both.');
+    probability_settings=prediction_config.probability;
+    if ~isfield(probability_settings,'uniformDraw')
+        assert(isfield(probability_settings,'seed'),'A seed or explicit uniformDraw is required.');
+        probability_stream=RandStream('mt19937ar','Seed',probability_settings.seed);
+        probability_settings.uniformDraw=rand(probability_stream);
+    end
+    counterplay_result=rap.probability_counterplay(n_hat,xr0_dist,x0,counterplay_caps,a2,probability_settings);
+    disp(counterplay_result.probabilityDecision);
+else
+    counterplay_result=rap.counterplay_stage(n_hat,xr0_dist,x0,counterplay_caps,counterplay_event);
+end
+counterplay_result.expectedProfitWithoutCovariance = ...
+    (2*a2*(xL0-xr0)+a1)*x0 + 2*a2*counterplay_result.executedQuantity ...
+    .* (xr0-sum(counterplay_result.executedQuantity));
+fprintf('Prediction/counterplay stage: %s\n',counterplay_result.status);
+fprintf('Executed quantities: [%s] MW\n',num2str(counterplay_result.executedQuantity'));
+% Keep the original ERS study variables intact; executed bids are explicitly
+% counterplay_result.executedQuantity / executedAlpha.
+if isfield(prediction_config,'stageOnly') && prediction_config.stageOnly
+    return;
 end
 
 %% ========================================================================

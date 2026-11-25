@@ -42,3 +42,7 @@ Root power-market scripts remain unchanged for historical reproducibility and ma
 ## Consumer impacts and bidding benchmark
 
 The runner includes validate_market_comparison. It generates consumer-accounting and mean–variance comparison JSON/CSV and PNG figures. See [MARKET_COMPARISON.md](MARKET_COMPARISON.md) for the literature source, assumptions, parameter sweep, numerical checks and welfare interpretation.
+
+## Prediction and counterplay
+
+The root `run_counterplay_demo.m` runs consensus followed by conditional prediction and an observed-bid response. See [COUNTERPLAY.md](COUNTERPLAY.md) for the event interface, assumptions, and integration tests.

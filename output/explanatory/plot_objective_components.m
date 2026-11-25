@@ -14,7 +14,7 @@ for i=1:3
  b=plot(q,dSpread,'--','Color',[.50 .27 .65],'LineWidth',2.3);
  c=plot(q,dObjective(i,:),'Color',[.14 .37 .66],'LineWidth',2.8);
  xline(50,':','ERS','LabelVerticalAlignment','top');xline(100,':','Deviation','LabelVerticalAlignment','top');yline(0,':');
- xlabel('Operator 1 bid (MW)');ylabel('Change from ERS ($/h)');grid on;ylim([-1900 2100]);xlim([0 120]);
+ xlabel('Operator 1 bid \alpha_1 x_1^o (MW)');ylabel('Change from ERS ($/h)');grid on;ylim([-1900 2100]);xlim([0 120]);
  title(sprintf('Operator %d',i));
  legend([a b c],{'Profit change','Price-spread contribution change','Their sum: original objective change'},'Location','southoutside','FontSize',10);
 end

@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{result}{Result}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}{\Large\bfseries Profit-Maximizing Prediction and Backup Bids}\end{center}
+\section*{1\quad Information and timing}
+The ERS consensus supplies the operator count $n$ and total forecast $x_r^o$. Each operator knows its own quantity limit $u_i$ and recommended bid $\alpha_i^{\rm ERS}x_i^o=x_r^o/(2n)$. The proposed extension computes conditional predictions and backup bids locally, without changing consensus. Every backup maximizes expected monetary profit, corresponding to $\beta_i=0$.
+
+Prediction requires an assumption about the others' bids. Predicting a capped deviation also requires the deviator's limit $u_j$; consensus does not disclose that limit. If it is unknown, the uncapped prediction is only a scenario. Activation requires verified bids or binding announcements before the responding operator's own submission becomes final. Algorithm 1 currently provides neither disclosure nor a revision window.
+
+\section*{2\quad Conditional prediction and best response}
+\begin{result}
+For fixed other bid quantities, operator $i$'s unique profit-maximizing bid is
+\[
+(\alpha_i x_i^o)^{\rm BR}
+=\left[\frac{x_r^o-\sum_{k\ne i}\alpha_kx_k^o}{2}\right]_0^{u_i},
+\]
+where brackets denote projection onto the indicated interval.
+\end{result}
+\begin{proof}
+The manuscript's prices give
+\[
+\Pi_i=\mathbb E[\lambda x_i]+2a_2\alpha_i x_i^o
+ \left(x_r^o-\sum_{k\ne i}\alpha_kx_k^o-\alpha_i x_i^o\right).
+\]
+The first term is bid-independent. Differentiation with respect to $\alpha_i x_i^o$ gives $2a_2(x_r^o-\sum_{k\ne i}\alpha_kx_k^o-2\alpha_i x_i^o)$ and second derivative $-4a_2<0$. Projection of the stationary point proves the result.
+\end{proof}
+\textbf{Local extension to Algorithm 1.}
+\begin{enumerate}
+\item Compute the recommended ERS bid using the consensus output.
+\item For each possible deviator $j$, assume the other operators retain ERS bids and predict
+\[
+\widehat{\alpha_jx_j^o}=\min\left\{u_j,\frac{x_r^o(n+1)}{4n}\right\}.
+\]
+\item For each $j\ne i$, calculate a conditional backup assuming the remaining $n-2$ operators retain ERS:
+\[
+(\alpha_i x_i^o)^{\rm backup\mid j}
+=\left[\frac{x_r^o-\widehat{\alpha_jx_j^o}-(n-2)x_r^o/(2n)}{2}\right]_0^{u_i}.
+\]
+\item Use the prediction as a scenario, not as evidence of deviation. If a deviation is verified in time, update the assumed bid vector and recompute the best response. If multiple operators respond, account for their responses rather than independently reusing the single-responder backup.
+\end{enumerate}
+\textbf{Multiple responders.} If $m$ operators simultaneously maximize profit against a fixed outside total $B$, their unconstrained equilibrium quantity is $(x_r^o-B)/(m+1)$ each. With caps, solve $t+\sum_{i\in\mathcal R}\min\{u_i,t\}=x_r^o-B$ and use $\min\{u_i,t\}$; if $B\ge x_r^o$, all best responses are zero. This describes a conditional equilibrium with outside bids fixed, not an equilibrium in which all operators may revise.
+
+\newpage
+\section*{3\quad Three-operator evaluation}
+Use $x^o=u=(120,100,80)$ MW, $x_r^o=300$ MW, $a_2=.1$, and $\mathbb E[\lambda]=21$ \$/MWh. The ERS bids are $(50,50,50)$ MW. The predicted profit-maximizing deviation quantities are $(100,100,80)$ MW; operator 3's prediction is limited by its cap.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Backup quantity (MW)&Deviator 1&Deviator 2&Deviator 3\\\midrule
+Operator 1&--&75&85\\
+Operator 2&75&--&85\\
+Operator 3&75&75&--\\\bottomrule
+\end{tabular}
+\end{center}
+Every entry assumes only the named responder adjusts after the named deviation; all remaining operators retain 50 MW.
+
+\includegraphics[width=\linewidth]{../profit_backup/backup_comparison.png}\par
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Scenario&$\Pi_1$&$\Pi_2$&$\Pi_3$&Total\\\midrule
+ERS: $(50,50,50)$&4020&3600&3180&10800\\
+Deviation: $(100,50,50)$&4520&3100&2680&10300\\
+One backup: $(100,75,50)$&4020&3225&2430&9675\\
+Independent backups: $(100,75,75)$&3520&2850&2430&8800\\
+Joint backup equilibrium: $(100,66.67,66.67)$&3853.33&2988.89&2568.89&9411.11\\
+All profit-maximize: $(75,75,75)$&3645&3225&2805&9675\\\bottomrule
+\end{tabular}\end{center}
+Profits are in \$/h and omit bid-independent covariance offsets; comparisons are unaffected.
+
+\textbf{Finding.} A 75 MW backup improves operator 2's profit by \$125/h when operator 1 bids 100 MW and operator 3 remains at 50 MW. If both responders independently choose 75 MW, each would instead prefer 62.5 MW against the resulting bids. Their mutual best responses, holding operator 1 at 100 MW, are 66.67 MW each. If operator 1 can also revise, the full profit-maximizing equilibrium is 75 MW each. None of these calculations establishes that switching to backups preserves ERS or makes the original agreement self-enforcing.
+
+\textbf{Validation.} The MATLAB script verifies the response formulas against 300 randomly generated capped scalar problems and checks the best-response residuals of the conditional and full equilibria. These are static analytical evaluations, not a simulation of bid disclosure, deadlines, or detection errors.
+\end{document}

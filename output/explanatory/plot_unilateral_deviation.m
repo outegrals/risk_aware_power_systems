@@ -31,7 +31,7 @@ plot([50 100],[0 500],'o','Color',orange,'MarkerFaceColor',orange);plot([50 100]
 plot(100,-500,'o','Color',green,'MarkerFaceColor',green);
 text(101,-620,'  -$500/h group','Color',green);
 text(101,600,'  +$500/h profit','Color',orange);text(101,-230,'  -$333.33/h J_1','Color',blue);
-xlim([0 130]);ylim([-1700 800]);grid on;xlabel('Operator 1 day-ahead bid (MW); other bids fixed at 50 MW each');ylabel('Change from agreed ERS ($/h)');
+xlim([0 130]);ylim([-1700 800]);grid on;xlabel('Operator 1 bid \alpha_1 x_1^o (MW); other bids fixed at 50 MW each');ylabel('Change from agreed ERS ($/h)');
 legend('Operator 1 profit \Pi_1','Operator 1 original ERS objective J_1','Group total profit \Sigma_i \Pi_i','Location','south');
 title({'Why deviation can pay despite the Nash result','50 MW maximizes original J_1 and group profit; 100 MW maximizes operator 1 profit'});
 set(findall(f,'Type','axes'),'Color','w','XColor',[.15 .15 .15],'YColor',[.15 .15 .15]);
