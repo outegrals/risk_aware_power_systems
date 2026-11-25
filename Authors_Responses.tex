@@ -95,9 +95,9 @@ In closing, we would like to thank the Associate Editor for the constructive gui
 
 \item {\it Clarify and rigorously validate the privacy-preserving claim of Algorithm 1; standard consensus may reveal $x_i(0)$}
 
-\textbf{Response:}
+\textbf{Response:} Thank you for the catch. The reviewer is correct that, in the original manuscript, $x_i^0$ is revealed by the $i$th bidder through $\psi_i(0)$ to its neighbors. This information leakage is now eliminated by choosing $\psi_i(0)$ as a random value and using an additional private variable $h_i(0)=2x_i^0 -\psi(0)$ to ensure the same consensus. 
 \\\textbf{Manuscript revision:}
-This is clarified by the highlighted text in Section V, ``Distributed Risk Aware Solutions,'' in Algorithm 1 and the following privacy and topology discussion.
+Algorithm 1 and its related discussion have been revised with \hl{highlighted texts}. 
 
 \item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
 
