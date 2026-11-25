@@ -102,26 +102,68 @@ Algorithm 1 and its related discussion have been revised with \hl{highlighted te
 \item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
 
 \textbf{Response:}
-\\\textbf{Manuscript revision:}
-This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' and following the corrected price-deviation expansion in Section IV.
+The bidding strategy is independent of uncertainty magnitude
+because variances and covariances enter the objectives through
+terms that do not depend on the bids. Thus, with forecast means,
+risk coefficients, and bidding limits fixed, changing uncertainty
+affects expected payoffs but not the optimal bids.
+
+The price-deviation metric satisfies
+\[
+\mathbb{E}[(\lambda-\lambda^o)^2]
+=
+\operatorname{Var}(\lambda)
++
+(\mathbb{E}[\lambda]-\lambda^o)^2.
+\]
+It represents the expected squared difference between real-time
+and day-ahead settlement prices. Since the price variance is
+bid-independent in this model, the coefficient $\beta_i$ affects
+bidding through the expected price spread. A positive coefficient
+penalizes this spread, while a negative coefficient rewards it
+
+\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective
+definition in Section II, ``Problem Formulation,'' and following
+the price-deviation expansion in Section IV.
 
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
-\textbf{Response:} The coefficients $\beta_i$ are design variables selected to maximize aggregate expected profit and held fixed in the subsequent Nash bidding game. The equilibrium is defined with respect to $J_i$, not $\Pi_i$ alone. Changing $\beta_i$ changes the objective and hence the game. For example, changing operator 1's coefficient from the ERS value to zero allows its expected-profit-maximizing bid to increase from 50 to 100 MW with the other bids fixed. Its expected profit increases by \$500/h, but its original ERS objective decreases by \$333.33/h. This does not contradict Nash optimality for fixed $J_i$; the analysis does not establish an equilibrium in coefficient selection.
+\textbf{Response:} The Nash equilibrium is defined with respect to the prescribed
+objectives $J_i$, with the designed coefficients $\beta_i$ held
+fixed. In the illustrative example, operator 1 can increase its
+expected profit $\Pi_1$ by \$500/h by increasing its bid from
+50 to 100 MW while the other bids remain unchanged. However,
+its original ERS objective $J_1$ decreases by \$333.33/h, so this
+deviation is not beneficial under the objective defining the
+equilibrium. The deviation also reduces the other operators'
+profits and the aggregate expected profit. Similarly, deviations
+by other operators can reduce operator 1's profit. The unilateral
+profit gain therefore does not imply an advantage when other
+operators also adjust their bids.
 \\\textbf{Manuscript revision:}
-This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' identifying $\beta_i$ as a design coefficient held fixed during bidding.
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
 
 \item {\it Resolve the inconsistency regarding $\alpha_i>1$ and formally incorporate practical bidding limits into the Nash/Pareto analysis.}
 
-\textbf{Response:} We distinguish the unconstrained bidding model, which permits $\alpha_i>1$, from the no-overbidding case $0\le\alpha_i\le1$. For positive forecasts, the unconstrained RN and ERS bids respect this cap when every $\eta_i\ge1/(n+1)$ and $\eta_i\ge1/(2n)$, respectively. When ERS exceeds a cap, the revised saturation rule fixes the affected bids at one and shares the remaining target equally among the unsaturated operators, repeating as necessary. This preserves $\sum_i\alpha_i^*x_i^o=x_r^o/2$, which maximizes aggregate expected profit.
+\textbf{Response:}
+The condition $\alpha_i\le1$ applies when bids are limited to
+forecast generation. The unconstrained Nash solutions can yield
+$\alpha_i>1$, corresponding to bids above the forecast.
+We have clarified these two settings.
 
-For fixed coefficients $\beta_i\ge-1/(4a_2)$, strict concavity gives the constrained best response
-\[
-\alpha_i^{\rm BR}=\left[\frac{(1+4a_2\beta_i)(x_r^o-\sum_{j\ne i}\alpha_jx_j^o)}{(2+4a_2\beta_i)x_i^o}\right]_0^1,
-\]
-where brackets denote projection onto $[0,1]$. At the proposed allocation, choose $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$. Since the total bid is $x_r^o/2$, substitution into the best response returns $\alpha_i^*$ for every operator. The allocation is therefore a Nash equilibrium for the redesigned objectives and Pareto efficient in expected profits. The coefficients coincide for unsaturated operators and recover the original ERS coefficient when no cap binds. Simply clipping a bid without reallocating the remainder need not preserve either property.
-\\\textbf{Manuscript revision:}
-This is clarified by the highlighted text in Section II, the ``Bidding Limits and Saturation'' subsection of Section IV, and the ``Unequal Risk Levels'' subsection of Section VI.
+When overbidding is prohibited, bids that exceed the forecast
+are saturated at $\alpha_i=1$, and the remaining target is
+redistributed among the unsaturated operators. This process
+is repeated until all bids satisfy the limits, preserving
+the profit-maximizing total bid $x_r^o/2$. The corresponding
+coefficients $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$ support
+these bids as a Nash equilibrium for the prescribed objectives.
+
+\textbf{Manuscript revision:}
+This is clarified by the highlighted text in Section II,
+the ``Bidding Limits and Saturation'' subsection of Section IV,
+and the ``Unequal Risk Levels'' subsection of Section VI.
 
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
@@ -145,24 +187,15 @@ In closing, we would like to thank Reviewer~1 for the careful and thorough readi
 
 \item[1.] {\it The role of the risk parameter is not clear. The paper treats $\beta_i$ both as a generator's risk preference and as a design variable that can be adjusted to obtain a desirable equilibrium. These are different interpretations. If it represents a genuine preference, the market operator cannot simply choose it.}
 
-\textbf{Response:} Here $\beta_i$ is a coordinated design coefficient, rather than an intrinsic preference chosen by the market operator. The coefficients are selected to maximize aggregate expected profit and then held fixed while operators optimize $J_i$. The Nash result concerns bidding with these prescribed objectives; it does not establish that operators maximizing $\Pi_i$ alone would choose the same coefficients.
+\textbf{Response:}
 \\\textbf{Manuscript revision:}
-This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' identifying $\beta_i$ as a design coefficient held fixed during bidding.
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
 
 \item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
 
-\textbf{Response:} The reviewer is correct about the expected-profit gain. The Nash equilibrium, however, is defined for the fixed objectives $J_i$. With $a_2\beta_1=-1/6$, increasing operator 1's bid from 50 to 100 MW while keeping the other bids at 50 MW increases $\Pi_1$ by \$500/h but decreases its original $J_1$ by \$333.33/h. Thus the deviation is not beneficial under the objective used in the Nash analysis. Setting $\beta_1=0$ instead makes $J_1=\Pi_1$ and changes the game. The expected profits, excluding the bid-independent covariance offsets as in Table I, are:
-\begin{center}
-\begin{tabular}{lrrr}
-Operator & ERS & Deviation & Change\\
-1 & 4,020 & 4,520 & $+500$\\
-2 & 3,600 & 3,100 & $-500$\\
-3 & 3,180 & 2,680 & $-500$\\
-Total & 10,800 & 10,300 & $-500$
-\end{tabular}
-\end{center}
-\noindent\textbf{Manuscript revision:}
-This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' identifying $\beta_i$ as a design coefficient held fixed during bidding.
+\textbf{Response:}
+\\\textbf{Manuscript revision:}
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
 
 \item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
 
@@ -173,8 +206,25 @@ This is clarified by the highlighted text following the objective definition in 
 \item[4.] {\it Equation (15) contains an incorrect covariance expansion.}
 
 \textbf{Response:}
-\\\textbf{Manuscript revision:}
-This is corrected by the highlighted sign and coefficient in the covariance expansion corresponding to Equation (15) of the submitted manuscript, in Section IV.
+Thank you for identifying this error. The covariance expansion
+in Equation (15) should be
+\[
+\operatorname{Var}\!\left(x_{n+1}-\sum_{j\in\Omega}x_j\right)
+=
+\sigma_{LL}-2\sum_{j\in\Omega}\sigma_{jL}
++\sum_{j\in\Omega}\sum_{l\in\Omega}\sigma_{jl}.
+\]
+The generation--load covariance term requires a negative sign,
+and the double sum has coefficient one because it already
+includes both off-diagonal covariance terms. These corrections
+affect the objective values but not the optimal bidding
+strategies, since the corrected terms are independent of
+the bids.
+
+\textbf{Manuscript revision:}
+This is corrected by the highlighted sign and coefficient
+in the expansion corresponding to Equation (15) of the
+submitted manuscript, in Section IV.
 
 \item[5.] {\it The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.}
 
@@ -194,9 +244,9 @@ In closing, we would like to thank Reviewer~2 for his/her useful and constructiv
 
 \item[1.] {\it Since each operator can earn more by unilaterally deviating from the proposed strategy, the authors should explain why self-interested operators would follow it without enforcement.}
 
-\textbf{Response:} Self-interest is represented by maximizing the prescribed objective $J_i$, with $\beta_i$ fixed. No unilateral bid change improves that objective at the proposed Nash equilibrium. In the three-operator example, the deviation that increases $\Pi_1$ by \$500/h decreases the original ERS objective $J_1$ by \$333.33/h. An operator maximizing monetary profit alone has a different objective. The fixed-coefficient Nash result does not provide enforcement of coefficient adoption; the revised wording limits the claim to the prescribed objectives.
+\textbf{Response:}
 \\\textbf{Manuscript revision:}
-This is clarified by the highlighted text following the objective definition in Section II, ``Problem Formulation,'' identifying $\beta_i$ as a design coefficient held fixed during bidding.
+This is clarified by the highlighted text following the objective definition in Section II and in the ``Unilateral Deviations'' subsection of Section VI, ``Illustrative Example.''
 
 \item[2.] {\it The risk term depends on the bids only through a deterministic price spread, so the strategies are independent of uncertainty, and the authors should justify calling this parameter a risk attitude.}
 
