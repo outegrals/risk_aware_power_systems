@@ -119,7 +119,25 @@ The bidding range and saturation rule are added in Sections II and IV with \hl{h
 
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
+\textbf{Response:} The reviewer is correct. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give the worst-case convergence factor
+\[
+\rho_n=1-\frac{3-\sqrt5}{4(n+1)}.
+\]
+Reducing the combined $(\psi,h)$ state error in Euclidean norm by a factor $0<\delta<1$ therefore requires at most
+\[
+k_\delta=\left\lceil\frac{\log(1/\delta)}{-\log\rho_n}\right\rceil
+=O\!\left(n\log\frac1\delta\right)
+\]
+rounds. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. We have corrected the size-independent convergence claim.
+
+\textbf{Manuscript revision:}
+The scalability statement, convergence factor, and iteration count are given in Section VI with \hl{highlighted text}.
+
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
+
+\textbf{Response:} The proposed bidding strategy applies to microgrid aggregators at the supervisory market level, using forecast net generation available for grid exchange. Local controllers manage storage and electrical dynamics, which are not explicitly modeled in the present analysis. We have clarified this application and the scope of the results.
+\\\textbf{Manuscript revision:}
+The microgrid application and modeling scope are clarified in Section II with \hl{highlighted text}.
 
 \item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
 
@@ -192,6 +210,10 @@ The metric and uncertainty dependence are clarified in Sections II and III with 
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
+
+\textbf{Response:} The revised algorithm uses a common gain for arithmetic averaging, with synchronous updates on a fixed connected undirected graph. Random initialization and the private state remove direct forecast disclosure through the first message, although they do not alone prevent inference by the utility from later messages. We have also corrected the scalability claim: with $\epsilon=1/[2(n+1)]$, the state-decomposition convergence factor is $\rho_n=1-(3-\sqrt5)/[4(n+1)]$, giving $O(n\log(1/\delta))$ rounds for a relative state-error reduction by $\delta$. The utility exchanges $2n$ directed messages per round when the transmitted variables are bundled.
+\\\textbf{Manuscript revision:}
+Lemma 2 and Algorithm 1 in Section V, and the convergence analysis in Section VI, have been revised with \hl{highlighted texts}.
 
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
 

@@ -1,0 +1,1865 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        4020,
+        3600,
+        3180
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 10800,
+      "consumer_expected_payment": 20400,
+      "conventional_expected_profit": 8500,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2520,
+        2100,
+        1680
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 6300,
+      "consumer_expected_payment": 8400,
+      "conventional_expected_profit": 1000,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3225,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        0,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14400,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3636.96,
+        3219,
+        2800.7599999999998
+      ],
+      "renewable_profit_sd": [
+        117.9897215862466,
+        94.432407572824232,
+        80.217405230223065
+      ],
+      "renewable_total_profit": 9656.72,
+      "consumer_expected_payment": 14414,
+      "conventional_expected_profit": 3641.1400000000003,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        4011.96,
+        3594,
+        3175.7599999999998
+      ],
+      "renewable_profit_sd": [
+        155.0502318605167,
+        121.33622542340758,
+        87.360357725170829
+      ],
+      "renewable_total_profit": 10781.72,
+      "consumer_expected_payment": 20414,
+      "conventional_expected_profit": 8516.14,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2511.96,
+        2094,
+        1675.76
+      ],
+      "renewable_profit_sd": [
+        126.66402172677134,
+        105.74724393571692,
+        84.639424040277
+      ],
+      "renewable_total_profit": 6281.72,
+      "consumer_expected_payment": 8414,
+      "conventional_expected_profit": 1016.1399999999999,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3636.96,
+        3219,
+        2800.7599999999998
+      ],
+      "renewable_profit_sd": [
+        117.9897215862466,
+        94.432407572824232,
+        80.217405230223065
+      ],
+      "renewable_total_profit": 9656.72,
+      "consumer_expected_payment": 14414,
+      "conventional_expected_profit": 3641.1400000000003,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75.096020505508449,
+        75.010293956111354,
+        74.918725124488319
+      ],
+      "total_bid": 225.02503958610811,
+      "day_ahead_price": 35.994992082778381,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3638.0242329282623,
+        3218.7787639987691,
+        2799.1656900935523
+      ],
+      "renewable_profit_sd": [
+        117.89090878306024,
+        94.42855220758608,
+        80.160142363833941
+      ],
+      "renewable_total_profit": 9655.9686870205842,
+      "consumer_expected_payment": 14411.996833111352,
+      "conventional_expected_profit": 3639.8881460907696,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        75.911159179783965,
+        75.100683490297229,
+        74.234973713488031
+      ],
+      "total_bid": 225.24681638356924,
+      "day_ahead_price": 35.950636723286152,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3646.8801641404989,
+        3216.8030365339282,
+        2785.6201241530562
+      ],
+      "renewable_profit_sd": [
+        117.06918699876763,
+        94.395003333998673,
+        79.697959761083
+      ],
+      "renewable_total_profit": 9649.3033248274842,
+      "consumer_expected_payment": 14394.254689314461,
+      "conventional_expected_profit": 3628.8113644869773,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        81.0819988348262,
+        75.838926399240393,
+        70.238537483343464
+      ],
+      "total_bid": 227.15946271741007,
+      "day_ahead_price": 35.568107456517986,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3693.1712718150143,
+        3198.8296291710931,
+        2699.0025616460139
+      ],
+      "renewable_profit_sd": [
+        112.60671021834659,
+        94.141528177608009,
+        77.721800315611631
+      ],
+      "renewable_total_profit": 9591.0034626321212,
+      "consumer_expected_payment": 14241.242982607193,
+      "conventional_expected_profit": 3534.0995199750737,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        90.032927682239247,
+        78.461039270222059,
+        66.100524248762866
+      ],
+      "total_bid": 234.59449120122417,
+      "day_ahead_price": 34.081101759755164,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3689.6898887400494,
+        3120.3568388699205,
+        2540.4276840712309
+      ],
+      "renewable_profit_sd": [
+        108.26885772256863,
+        93.54022186299801,
+        77.044682693703734
+      ],
+      "renewable_total_profit": 9350.4744116812,
+      "consumer_expected_payment": 13646.440703902066,
+      "conventional_expected_profit": 3179.8262922208637,
+      "expected_generation_cost": 1116.14,
+      "welfare_excluding_fixed_consumer_utility": -1116.14
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3612.84,
+        3201,
+        2788.04
+      ],
+      "renewable_profit_sd": [
+        240.20739039421753,
+        193.80318263640555,
+        164.41810614989205
+      ],
+      "renewable_total_profit": 9601.880000000001,
+      "consumer_expected_payment": 14455.999999999998,
+      "conventional_expected_profit": 3689.5599999999995,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3987.84,
+        3576,
+        3163.04
+      ],
+      "renewable_profit_sd": [
+        313.32984281743745,
+        246.53533945461035,
+        178.38529544196507
+      ],
+      "renewable_total_profit": 10726.880000000001,
+      "consumer_expected_payment": 20456,
+      "conventional_expected_profit": 8564.56,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2487.84,
+        2076,
+        1663.04
+      ],
+      "renewable_profit_sd": [
+        257.2710446202604,
+        215.91589473681631,
+        173.05869995442927
+      ],
+      "renewable_total_profit": 6226.88,
+      "consumer_expected_payment": 8455.9999999999982,
+      "conventional_expected_profit": 1064.5599999999997,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3612.84,
+        3201,
+        2788.04
+      ],
+      "renewable_profit_sd": [
+        240.20739039421753,
+        193.80318263640555,
+        164.41810614989205
+      ],
+      "renewable_total_profit": 9601.880000000001,
+      "consumer_expected_payment": 14455.999999999998,
+      "conventional_expected_profit": 3689.5599999999995,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75.377300113284889,
+        75.040868132750219,
+        74.681508242554628
+      ],
+      "total_bid": 225.09967648858975,
+      "day_ahead_price": 35.98006470228205,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3616.99683278034,
+        3200.1170599440129,
+        2781.7738255374784
+      ],
+      "renewable_profit_sd": [
+        239.44934237316357,
+        193.773431811898,
+        163.98570791923612
+      ],
+      "renewable_total_profit": 9598.88771826183,
+      "consumer_expected_payment": 14448.025880912823,
+      "conventional_expected_profit": 3684.5781626509879,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        78.119308587155459,
+        75.376429645141229,
+        72.446622931000846
+      ],
+      "total_bid": 225.94236116329751,
+      "day_ahead_price": 35.8115277673405,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3644.9063083040946,
+        3192.4400806919971,
+        2736.0851671925666
+      ],
+      "renewable_profit_sd": [
+        234.33821794872028,
+        193.53740715077376,
+        161.37608804600021
+      ],
+      "renewable_total_profit": 9573.4315561886579,
+      "consumer_expected_payment": 14380.611106936201,
+      "conventional_expected_profit": 3642.6195507475427,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        86.884698335056939,
+        77.250933261363343,
+        66.96062508807168
+      ],
+      "total_bid": 231.09625668449198,
+      "day_ahead_price": 34.780748663101605,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3685.1761904248219,
+        3140.575695264884,
+        2585.8075446628914
+      ],
+      "renewable_profit_sd": [
+        223.11003510493515,
+        192.49169274363629,
+        158.27772866271283
+      ],
+      "renewable_total_profit": 9411.5594303525977,
+      "consumer_expected_payment": 13968.299465240643,
+      "conventional_expected_profit": 3392.1800348880433,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        92.643344183480551,
+        79.777254114885281,
+        66.03433732395176
+      ],
+      "total_bid": 238.45493562231758,
+      "day_ahead_price": 33.309012875536489,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3628.1881163872204,
+        3057.9792480750689,
+        2475.8575083480418
+      ],
+      "renewable_profit_sd": [
+        220.37137805279633,
+        191.82313367758022,
+        158.23400040081191
+      ],
+      "renewable_total_profit": 9162.0248728103325,
+      "consumer_expected_payment": 13379.605150214595,
+      "conventional_expected_profit": 3053.0202774042632,
+      "expected_generation_cost": 1164.5600000000002,
+      "welfare_excluding_fixed_consumer_utility": -1164.5600000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3516.36,
+        3129,
+        2737.1600000000003
+      ],
+      "renewable_profit_sd": [
+        512.84602601560653,
+        424.82323100320224,
+        358.93873861520507
+      ],
+      "renewable_total_profit": 9382.52,
+      "consumer_expected_payment": 14624.000000000002,
+      "conventional_expected_profit": 3883.2400000000002,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3891.3600000000006,
+        3503.9999999999995,
+        3112.16
+      ],
+      "renewable_profit_sd": [
+        651.85508082701972,
+        522.83341285728886,
+        384.69340789604735
+      ],
+      "renewable_total_profit": 10507.52,
+      "consumer_expected_payment": 20624,
+      "conventional_expected_profit": 8758.24,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        2391.3599999999997,
+        2003.9999999999998,
+        1612.16
+      ],
+      "renewable_profit_sd": [
+        544.94609494884924,
+        465.52634468953534,
+        374.83465431930728
+      ],
+      "renewable_total_profit": 6007.5199999999995,
+      "consumer_expected_payment": 8624,
+      "conventional_expected_profit": 1258.2400000000002,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3516.36,
+        3129,
+        2737.1600000000003
+      ],
+      "renewable_profit_sd": [
+        512.84602601560653,
+        424.82323100320224,
+        358.93873861520507
+      ],
+      "renewable_total_profit": 9382.52,
+      "consumer_expected_payment": 14624.000000000002,
+      "conventional_expected_profit": 3883.2400000000002,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        76.410049330545334,
+        75.158816660436869,
+        73.822312222824479
+      ],
+      "total_bid": 225.39117821380668,
+      "day_ahead_price": 35.921764357238665,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3531.5327506353797,
+        3125.5021515759422,
+        2713.7191472954864
+      ],
+      "renewable_profit_sd": [
+        507.667243247262,
+        424.61450221859349,
+        356.1477592903592
+      ],
+      "renewable_total_profit": 9370.75404950681,
+      "consumer_expected_payment": 14592.705742895465,
+      "conventional_expected_profit": 3863.7116933886577,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        83.0078227394432,
+        76.217330058819869,
+        68.964063885358513
+      ],
+      "total_bid": 228.18921668362159,
+      "day_ahead_price": 35.362156663275684,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3583.5313544613018,
+        3098.6452347613613,
+        2602.632689657672
+      ],
+      "renewable_profit_sd": [
+        488.3179146564122,
+        423.37791590276373,
+        348.76519418457923
+      ],
+      "renewable_total_profit": 9284.8092788803351,
+      "consumer_expected_payment": 14368.862665310275,
+      "conventional_expected_profit": 3725.8133864299389,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        91.195326471413964,
+        79.010606799051288,
+        65.995495939003291
+      ],
+      "total_bid": 236.20142920946856,
+      "day_ahead_price": 33.759714158106291,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3554.9862983304261,
+        3012.152758214424,
+        2454.2436639041462
+      ],
+      "renewable_profit_sd": [
+        476.49102318326953,
+        421.417933835979,
+        347.6453794959038
+      ],
+      "renewable_total_profit": 9021.3827204489971,
+      "consumer_expected_payment": 13727.885663242518,
+      "conventional_expected_profit": 3348.26294279352,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "bounded",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        93.523435821618619,
+        80.2872618552153,
+        66.149039871630137
+      ],
+      "total_bid": 239.95973754846403,
+      "day_ahead_price": 33.008052490307193,
+      "mean_real_time_price": 21.000000000000004,
+      "renewable_expected_profit": [
+        3514.3943264198729,
+        2968.0936546604635,
+        2406.4811429619576
+      ],
+      "renewable_profit_sd": [
+        475.73933645913962,
+        421.15676570319579,
+        347.63917885340908
+      ],
+      "renewable_total_profit": 8888.9691240422944,
+      "consumer_expected_payment": 13427.220996122878,
+      "conventional_expected_profit": 3180.0118720805835,
+      "expected_generation_cost": 1358.2400000000002,
+      "welfare_excluding_fixed_consumer_utility": -1358.2400000000002
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        4019.9999999999995,
+        3599.9999999999982,
+        3180
+      ],
+      "renewable_profit_sd": [
+        4.5474735088646412E-13,
+        1.8189894035458565E-12,
+        0
+      ],
+      "renewable_total_profit": 10799.999999999998,
+      "consumer_expected_payment": 20400,
+      "conventional_expected_profit": 8499.9999999999982,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2519.9999999999995,
+        2100.0000000000009,
+        1680.0000000000007
+      ],
+      "renewable_profit_sd": [
+        4.5474735088646412E-13,
+        9.0949470177292824E-13,
+        6.8212102632969618E-13
+      ],
+      "renewable_total_profit": 6300.0000000000009,
+      "consumer_expected_payment": 8400,
+      "conventional_expected_profit": 999.99999999999989,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3645,
+        3224.9999999999991,
+        2805
+      ],
+      "renewable_profit_sd": [
+        0,
+        9.0949470177292824E-13,
+        0
+      ],
+      "renewable_total_profit": 9675,
+      "consumer_expected_payment": 14399.999999999996,
+      "conventional_expected_profit": 3625,
+      "expected_generation_cost": 1100,
+      "welfare_excluding_fixed_consumer_utility": -1100
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3636.9599999999991,
+        3219.0000000000005,
+        2800.76
+      ],
+      "renewable_profit_sd": [
+        118.53631342335561,
+        94.643541776499461,
+        80.301143204813712
+      ],
+      "renewable_total_profit": 9656.72,
+      "consumer_expected_payment": 14413.999999999998,
+      "conventional_expected_profit": 3641.14,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        4011.96,
+        3593.9999999999991,
+        3175.76
+      ],
+      "renewable_profit_sd": [
+        155.46658033159414,
+        121.50061728238254,
+        87.437255217670241
+      ],
+      "renewable_total_profit": 10781.72,
+      "consumer_expected_payment": 20414,
+      "conventional_expected_profit": 8516.14,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2511.9599999999991,
+        2093.9999999999995,
+        1675.7599999999998
+      ],
+      "renewable_profit_sd": [
+        127.17333682812605,
+        105.93582963284898,
+        84.718791303936825
+      ],
+      "renewable_total_profit": 6281.7199999999993,
+      "consumer_expected_payment": 8414,
+      "conventional_expected_profit": 1016.14,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3636.9599999999991,
+        3219.0000000000005,
+        2800.76
+      ],
+      "renewable_profit_sd": [
+        118.53631342335561,
+        94.643541776499461,
+        80.301143204813712
+      ],
+      "renewable_total_profit": 9656.72,
+      "consumer_expected_payment": 14413.999999999998,
+      "conventional_expected_profit": 3641.14,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75.096020505508449,
+        75.010293956111354,
+        74.918725124488319
+      ],
+      "total_bid": 225.02503958610811,
+      "day_ahead_price": 35.994992082778381,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3638.0242329282628,
+        3218.7787639987682,
+        2799.1656900935523
+      ],
+      "renewable_profit_sd": [
+        118.43795664269045,
+        94.63969501229802,
+        80.243940094690686
+      ],
+      "renewable_total_profit": 9655.9686870205842,
+      "consumer_expected_payment": 14411.996833111352,
+      "conventional_expected_profit": 3639.8881460907696,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        75.911159179783979,
+        75.100683490297229,
+        74.234973713488031
+      ],
+      "total_bid": 225.24681638356924,
+      "day_ahead_price": 35.950636723286152,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3646.8801641404989,
+        3216.8030365339282,
+        2785.6201241530571
+      ],
+      "renewable_profit_sd": [
+        117.6200567273814,
+        94.606221013343557,
+        79.782242937945611
+      ],
+      "renewable_total_profit": 9649.3033248274842,
+      "consumer_expected_payment": 14394.254689314461,
+      "conventional_expected_profit": 3628.8113644869773,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        81.0819988348262,
+        75.838926399240378,
+        70.23853748334345
+      ],
+      "total_bid": 227.15946271741,
+      "day_ahead_price": 35.568107456518,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3693.1712718150156,
+        3198.829629171094,
+        2699.0025616460139
+      ],
+      "renewable_profit_sd": [
+        113.17930193369591,
+        94.353313283717625,
+        77.808224131064492
+      ],
+      "renewable_total_profit": 9591.003462632123,
+      "consumer_expected_payment": 14241.2429826072,
+      "conventional_expected_profit": 3534.0995199750769,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 0.5,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        90.032927682239276,
+        78.461039270222074,
+        66.100524248762852
+      ],
+      "total_bid": 234.59449120122417,
+      "day_ahead_price": 34.081101759755164,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3689.6898887400489,
+        3120.3568388699205,
+        2540.4276840712305
+      ],
+      "renewable_profit_sd": [
+        108.86426756539456,
+        93.753365305885879,
+        77.131865201767781
+      ],
+      "renewable_total_profit": 9350.4744116812,
+      "consumer_expected_payment": 13646.440703902066,
+      "conventional_expected_profit": 3179.8262922208642,
+      "expected_generation_cost": 1116.1399999999999,
+      "welfare_excluding_fixed_consumer_utility": -1116.1399999999999
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3612.84,
+        3201,
+        2788.04
+      ],
+      "renewable_profit_sd": [
+        244.47519628788521,
+        195.44410965797869,
+        165.07082601113981
+      ],
+      "renewable_total_profit": 9601.880000000001,
+      "consumer_expected_payment": 14455.999999999998,
+      "conventional_expected_profit": 3689.5599999999995,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3987.8399999999992,
+        3576,
+        3163.0399999999995
+      ],
+      "renewable_profit_sd": [
+        316.61352087363548,
+        247.82735926446856,
+        178.98708780244445
+      ],
+      "renewable_total_profit": 10726.88,
+      "consumer_expected_payment": 20456,
+      "conventional_expected_profit": 8564.56,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2487.8399999999992,
+        2076,
+        1663.0399999999997
+      ],
+      "renewable_profit_sd": [
+        261.260256449388,
+        217.38997216983128,
+        173.678949789547
+      ],
+      "renewable_total_profit": 6226.8799999999992,
+      "consumer_expected_payment": 8456,
+      "conventional_expected_profit": 1064.56,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3612.84,
+        3201,
+        2788.04
+      ],
+      "renewable_profit_sd": [
+        244.47519628788521,
+        195.44410965797869,
+        165.07082601113981
+      ],
+      "renewable_total_profit": 9601.880000000001,
+      "consumer_expected_payment": 14455.999999999998,
+      "conventional_expected_profit": 3689.5599999999995,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        75.377300113284889,
+        75.040868132750219,
+        74.681508242554628
+      ],
+      "total_bid": 225.09967648858975,
+      "day_ahead_price": 35.98006470228205,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3616.996832780339,
+        3200.1170599440129,
+        2781.7738255374784
+      ],
+      "renewable_profit_sd": [
+        243.73042231724071,
+        195.41460865595573,
+        164.64014204274682
+      ],
+      "renewable_total_profit": 9598.88771826183,
+      "consumer_expected_payment": 14448.025880912819,
+      "conventional_expected_profit": 3684.5781626509875,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        78.119308587155459,
+        75.376429645141229,
+        72.446622931000846
+      ],
+      "total_bid": 225.94236116329751,
+      "day_ahead_price": 35.8115277673405,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3644.9063083040946,
+        3192.4400806919966,
+        2736.0851671925657
+      ],
+      "renewable_profit_sd": [
+        238.71097920159002,
+        195.18056861953337,
+        162.04106196613643
+      ],
+      "renewable_total_profit": 9573.4315561886579,
+      "consumer_expected_payment": 14380.611106936198,
+      "conventional_expected_profit": 3642.6195507475427,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        86.884698335056953,
+        77.250933261363343,
+        66.96062508807168
+      ],
+      "total_bid": 231.09625668449198,
+      "day_ahead_price": 34.780748663101605,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3685.1761904248224,
+        3140.5756952648835,
+        2585.8075446628918
+      ],
+      "renewable_profit_sd": [
+        227.69852648738294,
+        194.14370495926596,
+        158.95566476445612
+      ],
+      "renewable_total_profit": 9411.5594303525977,
+      "consumer_expected_payment": 13968.299465240641,
+      "conventional_expected_profit": 3392.1800348880438,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 1,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        92.643344183480551,
+        79.777254114885267,
+        66.03433732395176
+      ],
+      "total_bid": 238.45493562231758,
+      "day_ahead_price": 33.309012875536489,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3628.1881163872204,
+        3057.9792480750693,
+        2475.8575083480418
+      ],
+      "renewable_profit_sd": [
+        225.01572270596665,
+        193.48085438587154,
+        158.91212305210374
+      ],
+      "renewable_total_profit": 9162.0248728103325,
+      "consumer_expected_payment": 13379.605150214593,
+      "conventional_expected_profit": 3053.0202774042632,
+      "expected_generation_cost": 1164.5599999999997,
+      "welfare_excluding_fixed_consumer_utility": -1164.5599999999997
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "RN",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3516.3600000000006,
+        3129.0000000000009,
+        2737.1599999999989
+      ],
+      "renewable_profit_sd": [
+        544.15764774557749,
+        436.68569933076583,
+        363.70048336508978
+      ],
+      "renewable_total_profit": 9382.52,
+      "consumer_expected_payment": 14624,
+      "conventional_expected_profit": 3883.2399999999993,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "ERS",
+      "gamma": 0,
+      "q": [
+        50,
+        50,
+        50
+      ],
+      "total_bid": 150,
+      "day_ahead_price": 51,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3891.3600000000006,
+        3504,
+        3112.16
+      ],
+      "renewable_profit_sd": [
+        676.76550266691333,
+        532.51704198081768,
+        389.14013105820879
+      ],
+      "renewable_total_profit": 10507.52,
+      "consumer_expected_payment": 20624,
+      "conventional_expected_profit": 8758.24,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "Forecast",
+      "gamma": 0,
+      "q": [
+        120,
+        100,
+        80
+      ],
+      "total_bid": 300,
+      "day_ahead_price": 21,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        2391.3599999999997,
+        2003.9999999999995,
+        1612.16
+      ],
+      "renewable_profit_sd": [
+        574.51087509289152,
+        476.3763218297064,
+        379.39694463714375
+      ],
+      "renewable_total_profit": 6007.5199999999986,
+      "consumer_expected_payment": 8624,
+      "conventional_expected_profit": 1258.2399999999998,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0,
+      "q": [
+        75,
+        75,
+        75
+      ],
+      "total_bid": 225,
+      "day_ahead_price": 36,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3516.3600000000006,
+        3129.0000000000009,
+        2737.1599999999989
+      ],
+      "renewable_profit_sd": [
+        544.15764774557749,
+        436.68569933076583,
+        363.70048336508978
+      ],
+      "renewable_total_profit": 9382.52,
+      "consumer_expected_payment": 14624,
+      "conventional_expected_profit": 3883.2399999999993,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.0001,
+      "q": [
+        76.410049330545348,
+        75.158816660436869,
+        73.822312222824465
+      ],
+      "total_bid": 225.39117821380665,
+      "day_ahead_price": 35.921764357238672,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3531.5327506353797,
+        3125.5021515759431,
+        2713.7191472954864
+      ],
+      "renewable_profit_sd": [
+        539.2796390243883,
+        436.48264329105211,
+        360.94632560654918
+      ],
+      "renewable_total_profit": 9370.75404950681,
+      "consumer_expected_payment": 14592.705742895469,
+      "conventional_expected_profit": 3863.7116933886591,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.001,
+      "q": [
+        83.007822739443171,
+        76.217330058819854,
+        68.9640638853585
+      ],
+      "total_bid": 228.18921668362151,
+      "day_ahead_price": 35.3621566632757,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3583.5313544613014,
+        3098.6452347613617,
+        2602.632689657672
+      ],
+      "renewable_profit_sd": [
+        521.1054451590262,
+        435.27977448322548,
+        353.66394245940967
+      ],
+      "renewable_total_profit": 9284.8092788803351,
+      "consumer_expected_payment": 14368.86266531028,
+      "conventional_expected_profit": 3725.8133864299416,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.01,
+      "q": [
+        91.195326471413921,
+        79.010606799051288,
+        65.995495939003263
+      ],
+      "total_bid": 236.20142920946847,
+      "day_ahead_price": 33.759714158106306,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3554.9862983304274,
+        3012.1527582144254,
+        2454.2436639041475
+      ],
+      "renewable_profit_sd": [
+        510.03940472696723,
+        433.37362328432681,
+        352.55968772135077
+      ],
+      "renewable_total_profit": 9021.382720449,
+      "consumer_expected_payment": 13727.885663242521,
+      "conventional_expected_profit": 3348.2629427935231,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    },
+    {
+      "distribution": "Gaussian",
+      "scale": 2,
+      "strategy": "MeanVariance",
+      "gamma": 0.1,
+      "q": [
+        93.5234358216186,
+        80.28726185521532,
+        66.149039871630123
+      ],
+      "total_bid": 239.95973754846403,
+      "day_ahead_price": 33.008052490307193,
+      "mean_real_time_price": 21,
+      "renewable_expected_profit": [
+        3514.3943264198724,
+        2968.0936546604644,
+        2406.4811429619576
+      ],
+      "renewable_profit_sd": [
+        509.33723156135193,
+        433.11966440878257,
+        352.5535735107473
+      ],
+      "renewable_total_profit": 8888.9691240422944,
+      "consumer_expected_payment": 13427.220996122876,
+      "conventional_expected_profit": 3180.0118720805831,
+      "expected_generation_cost": 1358.24,
+      "welfare_excluding_fixed_consumer_utility": -1358.24
+    }
+  ],
+  "max_accounting_error": 3.637978807091713E-12,
+  "max_best_response_error_MW": 9.9475983006414026E-14,
+  "source_doi": "10.1109/TPWRS.2006.882455",
+  "scope": "Mean-variance criterion adapted to endogenous prices and forecast caps; synthetic three-operator study. Fixed inelastic load and bid-independent real-time dispatch. Gaussian quadrature is exact for evaluated moments, not bounded-support feasibility evidence."
+}

@@ -1,0 +1,43 @@
+{
+  "source_commit": "7cb7150e8201bed9674957430e9e74d1c3e91bc1",
+  "source_has_local_changes": true,
+  "copied_modules": [
+    {
+      "source": "matlab/validate_market_comparison.m",
+      "sha256": "f2767374a9c95912826d9a6030d7d4e0c9d89048bd65e4c76799527cb5fc8ee0"
+    },
+    {
+      "source": "matlab/validate_risk_and_caps.m",
+      "sha256": "a338f3ce3977be84bbdd99457b622f2720702cb87cfa6fca7423ad366030b051"
+    },
+    {
+      "source": "matlab/validate_dynamic_microgrids.m",
+      "sha256": "e7830f9c6745a54efac7149acf1c497e28bc4adc9497772de6d43c9acab9c3f3"
+    },
+    {
+      "source": "matlab/audit_dynamic_microgrids.m",
+      "sha256": "1755988b8741b7a1cef7dc524dbfd1163c008635f0690a5d689fe9c34b83ea76"
+    },
+    {
+      "source": "matlab/validate_dispatch_feasibility.m",
+      "sha256": "fbb044ba2eb6cdf19968b3c89ba50317afec7b41ea50f7851369f17f3fe7b4b5"
+    },
+    {
+      "source": "matlab/render_microgrid_evidence.m",
+      "sha256": "2bdc976d4e3112b8fce9dbabbc85867389c159f9a360216948d9971fd7bfd335"
+    },
+    {
+      "source": "matlab/test_state_decomposition.m",
+      "sha256": "3ff3290a78e1f682e0d7181848cc9e37a6f899b16cec3822e3b30f9688019eee"
+    },
+    {
+      "source": "matlab/MARKET_COMPARISON.md",
+      "sha256": "54abb80961ecb3505a98b1abb9e97cd870cf1d67bb002008f6e6d6229d5fc227"
+    },
+    {
+      "source": "matlab/STATE_DECOMPOSITION.md",
+      "sha256": "e9d50e4487e76586f92ddfb359c171a2f0810621fd6173511f45e9062e0e66c8"
+    }
+  ],
+  "reference_data": "Historical microgrid replay fixture, not a new validation run"
+}
