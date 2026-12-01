@@ -145,8 +145,9 @@ assert(max(abs(delta-[6000 1125 4875 0])) < 1e-8);
 fig = figure('Visible','off','Theme','light','Color','w','Position',[100 100 850 430]);
 bar(delta);
 xticklabels({'Consumer payment','Renewable profit','Conventional profit','Generation cost'});
-ylabel('ERS minus RN ($ per one-hour interval)');
-title('Settlement impact at uncertainty scale 1');
+xtickangle(30);
+ylabel('ERS minus RN ($ over one hour)');
+title('Settlement impact under baseline forecast uncertainty');
 grid on;
 print_style(fig);
 exportgraphics(fig,fullfile(out,'consumer_impact.png'),'Resolution',180);
@@ -163,7 +164,7 @@ for name = ["RN","ERS","MeanVariance"]
     end
     plot([chosen.scale],[chosen.total_bid],'-o','DisplayName',char(name));
 end
-xlabel('Uncertainty scale');
+xlabel('Forecast-error amplitude relative to baseline');xticks([0 .5 1 2]);xticklabels({'None','0.5x','1x','2x'});
 ylabel('Total day-ahead bid (MW)');
 legend('Location','best');
 title('Mean-variance coefficient = 0.01 per dollar');
@@ -177,7 +178,7 @@ scatter(mean(rn.renewable_profit_sd),rn.renewable_total_profit,65,'filled','Disp
 scatter(mean(ers.renewable_profit_sd),ers.renewable_total_profit,65,'filled','DisplayName','ERS');
 xlabel('Mean individual profit standard deviation ($)');
 ylabel('Aggregate expected renewable profit ($)');
-title('Uncertainty scale 1; bounded distribution');
+title('Baseline forecast uncertainty; bounded distribution');
 legend('Location','best');
 grid on;
 print_style(fig);

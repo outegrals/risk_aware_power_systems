@@ -2,7 +2,7 @@ function render_microgrid_evidence(out)
 T=readtable(fullfile(out,'representative_trajectory.csv'));
 f=figure('Visible','off','Color','w','Position',[0 0 1200 450]);tiledlayout(1,2);
 nexttile;plot(T.hour_end,[T.min_soc T.mean_soc T.max_soc]);ylim([0 1]);xlabel('Hours');ylabel('State of charge');legend('Min','Mean','Max');grid on;
-nexttile;plot(T.hour_end,[T.mean_forecast_MW T.mean_cap_MW T.RN_mean_bid_MW T.retuned_mean_bid_MW]);xlabel('Hours');ylabel('Mean power (MW)');legend('Forecast','Cap','RN','Retuned');grid on;
+nexttile;plot(T.hour_end,[T.mean_forecast_MW T.mean_cap_MW T.RN_mean_bid_MW T.retuned_mean_bid_MW]);xlabel('Hours');ylabel('Mean power (MW)');legend('Forecast','Cap','RN','Retuned ERS with bid limits');grid on;
 set(findall(f,'Type','axes'),'Color','w','XColor','k','YColor','k');set(findall(f,'Type','text'),'Color','k');set(findall(f,'Type','legend'),'Color','w','TextColor','k');
 exportgraphics(f,fullfile(out,'microgrid_trajectory.png'));close(f);
 % Native TikZ export for manuscript inclusion; no source document is edited.

@@ -15,6 +15,7 @@ validate_dynamic_microgrids(out,mode);
 audit_dynamic_microgrids(out);
 validate_dispatch_feasibility(out);
 render_microgrid_evidence(out);
+validate_state_communication(out,mode);
 if strcmp(mode,'full'),render_results_gallery(out);end
 summary.status='passed'; summary.elapsed_seconds=toc(started);
 rap.save_report(out,'validation_summary',summary);
