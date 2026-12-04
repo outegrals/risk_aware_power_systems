@@ -34,6 +34,20 @@
 \begin{document}
 
 \maketitle
+% Compact spacing without changing IEEE fonts or page margins.
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\jot}{1pt}
+\makeatletter
+\g@addto@macro\@listi{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}
+\makeatother
+\interdisplaylinepenalty=2500
+
 
 \begin{abstract}
 In this paper, optimal bidding strategies are developed for renewable operators and their microgrid aggregators to participate in day-ahead and real-time markets. The well-known coalition bidding strategy offers optimal total payoff and equal per-unit payoff but requires full information sharing. Nash bidding strategy would be preferred for privacy, but its total payoff becomes lower. It is shown that, if each of the renewable operators adopts a risk aware Nash bidding strategy with respect to price uncertainty, their risk level parameters can be optimized to close the payoff gap and achieve Pareto optimality. Specifically, Pareto optimality is established for risk aware strategies if the sum of their risk level parameters equals to a constant and is risk seeking. It is shown further that, among the family of Pareto-optimal Nash strategies, the equal risk seeking (ERS) strategy would be the best in balancing the individual payoffs. Furthermore, a fully distributed algorithm of the ERS Nash strategy is developed. Performance of these strategies is demonstrated and compared using illustrative case studies. 
@@ -66,12 +80,12 @@ The remainder of the paper is organized as follows. Section~II formulates the da
 
 In this paper, we consider the simple case that all traditional generation assets are owned by a single utility company\footnote{The proposed results apply to the general case of multiple utility companies, each with individual cost functions, but this generalization is omitted here for notational simplicity.} while renewable generation is operated by individual entities (one of which could be the utility company). And the utility company and the renewable generation operators are the participants in both day-ahead and real-time electricity markets for profit. 
 
-For a microgrid aggregator, the proposed strategy determines the day-ahead bid from forecast net generation available for exchange with the grid. It operates at the supervisory market level, while local controllers manage storage and electrical dynamics. The present analysis concerns bidding and settlement; these underlying dynamics are not explicitly modeled.
+For microgrid aggregators, the strategy determines supervisory bids from forecast net exports; storage and electrical dynamics are managed locally and are not modeled here.
 
 \begin{figure}[hbt!]
 \centering
 \begin{tikzpicture}[
-  scale=0.88,
+  scale=0.70,
   mkt/.style={draw, rectangle, rounded corners=2pt, fill=blue!10,
               minimum width=3.4cm, minimum height=0.7cm,
               font=\small, align=center},
@@ -272,7 +286,7 @@ where the identity $\mathbb{E}[x_ix_j]=x_i^ox_j^o+\sigma_{ij}$ is used. On the o
 && \left.+ \left(\sum_{j\in\Omega} (1-\alpha_j) x_j^o\right)^2 \right]
 , \label{eq:sigma_lambda}
 \end{eqnarray}
-The metric combines price variance and squared expected price spread. Since the uncertainty terms in \mbox{\eqref{eq:Pi_j_exp}}--\mbox{\eqref{eq:sigma_lambda}} are bid-independent, changing uncertainty alone does not change the optimal bids.
+The metric combines price variance and squared expected spread; the uncertainty terms in \mbox{\eqref{eq:Pi_j_exp}}--\mbox{\eqref{eq:sigma_lambda}} are bid-independent.
 
 The expression of $J_i$ defined in \eqref{eq:J_i} becomes explicit in terms of $\alpha_i$ by combining \eqref{eq:Pi_j_exp} and \eqref{eq:sigma_lambda}. Taking the partial derivatives of $J_i$ with respect to $\alpha_i$ yields
 \begin{subequations}
@@ -500,7 +514,8 @@ All operators gain equally from adopting the risk seeking strategy and moving fr
 In what follows, the Pareto-optimal bidding strategy is cast into a distributed optimization algorithm so that {\it minimum} information sharing is needed and privacy is protected.   
 
 \subsection{\texorpdfstring{Bidding Limits and Saturation}{Bidding Limits and Saturation}}
-When overbidding is prohibited, \mbox{$0\le\alpha_i\le1$}. RN and ERS bids satisfy this constraint if all \mbox{$\eta_i\ge1/(n+1)$} and \mbox{$\eta_i\ge1/(2n)$}, respectively. Otherwise, the no-overbidding profit-optimal allocation is
+Without caps, RN and ERS allocate equal quantities of \mbox{$x_r^o/(n+1)$} and \mbox{$x_r^o/(2n)$}, respectively. Thus an operator overbids precisely when its forecast share \mbox{$\eta_i$} falls below \mbox{$1/(n+1)$} for RN or \mbox{$1/(2n)$} for ERS.
+Under forecast caps \mbox{$0\le\alpha_i\le1$}, the profit-optimal allocation is
 \begin{equation}
 \mbox{$\displaystyle
 \alpha_i^*=\begin{cases}
@@ -510,7 +525,7 @@ When overbidding is prohibited, \mbox{$0\le\alpha_i\le1$}. RN and ERS bids satis
 \end{cases}$}
 \label{eq:cap_level}
 \end{equation}
-Start with \mbox{$\Omega_{\rm ERS}=\varnothing$}; add operators whose computed bids exceed one and repeat until all bids are feasible. The total bid remains \mbox{$x_r^o/2$}, maximizing aggregate expected profit. Choosing \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$} supports these bids as a Nash equilibrium. Without saturation, this recovers ERS.
+Starting with \mbox{$\Omega_{\rm ERS}=\varnothing$}, repeatedly saturate bids exceeding one. The total bid \mbox{$x_r^o/2$} maximizes aggregate profit, and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$} supports the resulting Nash equilibrium.
 
 
 \section{Distributed Risk Aware Solutions}
@@ -564,7 +579,7 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \end{algorithmic}
 \end{algorithm}
 
-The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}, which is the standard consensus algorithm blended with the state decomposition technique \mbox{\cite{wang2019state}} for the purpose of privacy. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols \eqref{eq:xi} and \eqref{eq:psi}. 
+The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}, which incorporates state decomposition \mbox{\cite{wang2019state}} for privacy. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols \eqref{eq:xi} and \eqref{eq:psi}. 
 
 Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction and requires no additional peer-to-peer links. 
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
@@ -596,7 +611,7 @@ Real-time realizations are $x_i \sim \mathcal{N}(x_i^o,\sigma_i^2)$, with standa
 
 \begin{figure}[hbt!]
     \centering
-    \includegraphics[width=1\linewidth]{figures/risk_seek_sol.png}
+    \includegraphics[width=0.70\linewidth]{figures/risk_seek_sol.png}
     \caption{Feasible risk seeking Pareto allocations (with $n=3$).}
     \label{fig:beta_rs}
 \end{figure}
@@ -614,6 +629,10 @@ adopt the coalition strategy, their bids are $\alpha^*=\frac{1}{2}$ (with $\beta
 
 It follows from \eqref{eq:alpha_i_0} with $\beta_i=0$ that the risk neutral Nash bidding strategies are $\boldsymbol{\alpha}^* =(\alpha_1^*, \alpha_2^*, \alpha_3^*) = (0.625, 0.75, 0.9375)$, which results in $f(\boldsymbol{\alpha}^*)=0.75$, $g(\boldsymbol{\alpha}^*)=16{,}875$\,MW$^2$, and the total profit $\Pi^{RN} = 9{,}675$\,\$/hr. In this case, the collective profit is $10.42\%$ below that under the coalition solution. On the other hand risk seeking Pareto-optimal Nash bidding strategies allow different choices of risk seeking levels $\beta_i$ by different operators as long as constraint \eqref{eq:beta_sum_condition} is satisfied. Admissible choices of $\beta_i$ form the region shown in Figure~\ref{fig:beta_rs}. Should all renewable operators agree to choose the same risk level, we know from \eqref{eq:beta_sum_condition} that $\beta_i^* = -\frac{5}{3} $ (equivalently $\beta_i^{\prime *} = a_2\beta_i^* = -\frac{1}{6}$), which yields $\boldsymbol{\alpha}^*=(0.4167, 0.5000, 0.6250)$, resulting in $f(\boldsymbol{\alpha}^*)=0.5$, $g(\boldsymbol{\alpha}^*)=22{,}500$\,MW$^2$, and the total profit $\Pi^{ERS} = 10{,}800$\,\$/hr. This risk seeking Pareto-optimal Nash solution fully recovers the total profit under the coalition strategy.
  
+In the three-operator example, moving from RN to ERS raises the day-ahead price from 36 to 51 \$/MWh. With forecast demand purchased day ahead and deviations settled in real time, wholesale load payments rise by 6,000 \$/h, renewable profits by 1,125 \$/h and conventional profits by 4,875 \$/h. Demand and production cost are unchanged. Pareto efficiency here concerns renewable profits.
+
+Under bounded baseline forecast uncertainty, ERS yields 10,727 dollars in aggregate expected profit over one hour, compared with 9,602 for RN and 9,412 for a mean--variance bidding objective with coefficient 0.01 per dollar. The corresponding mean individual profit standard deviations are 246, 199 and 191 dollars.
+
 \begin{table}[hbt!]
 \centering
 \caption{Bidding Strategy Performance: Scenario 1 \\($n=3$, $x^o=(120,100,80)$\,MW, with ERS yielding $|\Omega_{\rm ERS}|=0$)}
@@ -632,9 +651,9 @@ Algorithm~1 & $(0.42,\;0.50,\;0.63)$ & $0.50$ & $22{,}500$ & $10{,}800$ \\
 \end{table}
 
 
-\begin{figure}[H]
+\begin{figure}[!tb]
     \centering
-    \includegraphics[width=1\linewidth]{figures/algorithm1_comp_profit_perunit_s1.png}
+    \includegraphics[width=0.85\linewidth]{figures/algorithm1_comp_profit_perunit_s1.png}
     \caption{Per-unit profit $\Pi_i/x_i^o$ (\$/hr/MW) for all four strategies)}
     \label{fig:algo1_comp_profit_perunit_s1}
 \end{figure}
@@ -674,7 +693,7 @@ URS S1-D           & $(0.292,\,0.350,\,1.000)$ & $(29.8,\,31.5,\,51.0)$ & $10{,}
 
 While $\Pi$ is optimized, there are substantial disparities among the values of $\Pi_i$ under URS S1-A and URS S1-B. This is because different risk seeking levels adopted by the operators push some of their bidding values substantially away from coalition bidding values or ERS bidding values. Clearly, some of the operators would feel unfair as a result of different risk seeking levels, which further justifies the use of the proposed ERS strategy.
 
-URS strategy S1-B also pushes operator 3's bid above \mbox{$1$}, which is an overbidding case. Capping \mbox{$\alpha_3^*$} at \mbox{$1$} renders URS strategy S1-C, which, while simple for operator 3 to implement, is no longer Pareto optimal. URS strategy S1-D restores Pareto optimality by re-calculating \mbox{$\alpha_i^*$}. Detailed analysis on achieving Pareto optimality while disallowing overbid is not included in this paper due to page limitation.
+URS strategy S1-B also pushes operator 3's bid above \mbox{$1$}, which is an overbidding case. Capping \mbox{$\alpha_3^*$} at \mbox{$1$} renders URS strategy S1-C, which, while simple for operator 3 to implement, is no longer Pareto optimal. URS strategy S1-D restores Pareto optimality by re-calculating \mbox{$\alpha_i^*$}. Clipping alone reduces the total bid below 150 MW in S1-C, whereas reallocating the bids restores this target in S1-D.
 
 Several general observations can be seen from the case study:
 \begin{itemize}
@@ -686,19 +705,17 @@ Several general observations can be seen from the case study:
 \subsection{Distributed Implementation and Its Scalability}
 
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. 
-As more operators join the star network, the state-decomposition algorithm requires smaller update steps and more rounds to converge, while the utility exchanges more messages per round.
-For a unit-weight star with \mbox{$n\ge2$}, synchronous updates and common step size \mbox{$\epsilon=1/[2(n+1)]$} give the worst-case convergence factor
+More operators require smaller update steps, more rounds, and more utility messages.
+For synchronous updates on a unit-weight star, \mbox{$n\ge2$} and \mbox{$\epsilon=1/[2(n+1)]$} give
 \begin{equation}
 \mbox{$\displaystyle\rho_n=1-\frac{3-\sqrt5}{4(n+1)}.$}
 \label{eq:sd_star_rate}
 \end{equation}
-To reduce the combined \mbox{$(\psi,h)$} state error in Euclidean norm by a factor \mbox{$0<\delta<1$}, it suffices to run
-\begin{equation}
-\mbox{$\displaystyle k_\delta=\left\lceil\frac{\log(1/\delta)}{-\log\rho_n}\right\rceil=O\!\left(n\log\frac1\delta\right)$}
-\label{eq:sd_star_rounds}
-\end{equation}
-rounds.
+Reducing the \mbox{$(\psi,h)$} Euclidean error by \mbox{$0<\sigma<1$} takes \mbox{$O(n\log(1/\sigma))$} rounds.
 
+To test scalability, we simulated systems of 10, 50 and 100 microgrid operators over 48 hours with 15-minute battery updates, using 30 trajectories at each of four disturbance amplitudes (zero, half, baseline and double). At double amplitude, retuning the capped bids increased mean cash returns over RN by 57--78 dollars per operator. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
+
+For 100 operators, the star update reached relative state error below \mbox{$10^{-6}$} in 7,109 rounds. With parallel links, 1 ms slots and reliable retries, modeled completion time increased from 7.1 s without loss to 29.5 s at 20 percent independent packet loss.
 
 \section{Conclusion}
 
