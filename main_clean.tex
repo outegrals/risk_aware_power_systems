@@ -514,8 +514,10 @@ All operators gain equally from adopting the risk seeking strategy and moving fr
 In what follows, the Pareto-optimal bidding strategy is cast into a distributed optimization algorithm so that {\it minimum} information sharing is needed and privacy is protected.   
 
 \subsection{\texorpdfstring{Bidding Limits and Saturation}{Bidding Limits and Saturation}}
-Without caps, RN and ERS allocate equal quantities of \mbox{$x_r^o/(n+1)$} and \mbox{$x_r^o/(2n)$}, respectively. Thus an operator overbids precisely when its forecast share \mbox{$\eta_i$} falls below \mbox{$1/(n+1)$} for RN or \mbox{$1/(2n)$} for ERS.
-Under forecast caps \mbox{$0\le\alpha_i\le1$}, the profit-optimal allocation is
+Without caps, operator \mbox{$i$} overbids when its forecast share \mbox{$\eta_i$} is below \mbox{$1/(n+1)$} under RN or \mbox{$1/(2n)$} under ERS.
+
+\noindent\textbf{Corollary 5:} Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is
+
 \begin{equation}
 \mbox{$\displaystyle
 \alpha_i^*=\begin{cases}
@@ -525,8 +527,14 @@ Under forecast caps \mbox{$0\le\alpha_i\le1$}, the profit-optimal allocation is
 \end{cases}$}
 \label{eq:cap_level}
 \end{equation}
-Starting with \mbox{$\Omega_{\rm ERS}=\varnothing$}, repeatedly saturate bids exceeding one. The total bid \mbox{$x_r^o/2$} maximizes aggregate profit, and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$} supports the resulting Nash equilibrium.
 
+where \mbox{$\Omega_{\rm ERS}$} is the set of saturated operators and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$}.
+
+\noindent\textbf{Proof:} (a) With \mbox{$\beta_i=0$}, the sign of the derivative in \mbox{\eqref{eq:p1_Ji}} is the sign of \mbox{$x_r^o-Q-\alpha_i x_i^o$}. Strict concavity gives the stated interior or capped bid. Summing yields \mbox{$Q=\sum_i\min\{x_i^o,x_r^o-Q\}$}. The right side is continuous and nonincreasing from \mbox{$x_r^o$} to zero on \mbox{$[0,x_r^o]$}, so exactly one total, and hence one bid vector, solves this equation.
+
+(b) By \mbox{\eqref{eq:Pi_exp}}, aggregate expected profit is maximized at \mbox{$Q=x_r^o/2$}. Divide this target equally, fix any bids exceeding their forecasts at their caps, and divide the remaining target equally among the remaining operators. Each such step increases their common quantity and fixes at least one more bid. Since the caps sum to \mbox{$x_r^o>Q$}, the procedure terminates with a feasible allocation. Dividing the remaining quantity by each operator's forecast gives \mbox{\eqref{eq:cap_level}}.
+
+At this total, \mbox{\eqref{eq:p1_Ji}} vanishes precisely when \mbox{$1+4a_2\beta_i=2\eta_i\alpha_i^*$}. The stated coefficients satisfy this condition and \mbox{$\beta_i\geq-1/(4a_2)$}. By \mbox{\eqref{eq:p2_Ji}}, each bid therefore maximizes its prescribed objective on \mbox{$[0,1]$}. This proves Nash optimality, and aggregate expected-profit maximization gives Pareto optimality in expected profits.\hfill$\square$
 
 \section{Distributed Risk Aware Solutions}
 
@@ -705,31 +713,42 @@ Several general observations can be seen from the case study:
 \subsection{Distributed Implementation and Its Scalability}
 
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. 
-More operators require smaller update steps, more rounds, and more utility messages.
-For synchronous updates on a unit-weight star, \mbox{$n\ge2$} and \mbox{$\epsilon=1/[2(n+1)]$} give
-\begin{equation}
-\mbox{$\displaystyle\rho_n=1-\frac{3-\sqrt5}{4(n+1)}.$}
-\label{eq:sd_star_rate}
-\end{equation}
-Reducing the \mbox{$(\psi,h)$} Euclidean error by \mbox{$0<\sigma<1$} takes \mbox{$O(n\log(1/\sigma))$} rounds.
+As the number \mbox{$n$} of renewable operators increases, the consensus updates in Algorithm~1 continue to converge geometrically, but the utility exchanges more messages per round.
+For synchronous updates on the unit-weight star with \mbox{$n\ge2$} and step size \mbox{$\epsilon=1/[2(n+1)]$}, the number of rounds to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state is \mbox{$O(n\log(1/\delta))$}.
 
-To test scalability, we simulated systems of 10, 50 and 100 microgrid operators over 48 hours with 15-minute battery updates, using 30 trajectories at each of four disturbance amplitudes (zero, half, baseline and double). Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Its stored energy carries over to the next interval, where the operator updates its forecast net export and bid. Figures~\ref{fig:mgtrace} and~\ref{fig:mgbids} show a 50-operator trajectory under baseline uncertainty. At double amplitude, retuning the capped bids increased mean cash returns over RN by 57--78 dollars per operator. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
+We simulated 100 microgrid operators over 48 hours with 15-minute battery updates and 30 trajectories per forecast-error range. The percentages in the table give maximum deviations from forecast. Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Operators update their forecast net exports and bids each interval. Table~\mbox{\ref{tab:mg100_returns}} compares ERS and RN under the same bid limits. ERS earned more at every range, although its advantage decreased as forecast errors increased. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
 
-\begin{figure}[!htbp]
+\begin{table}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{extended_validation/results/full/microgrid_soc.png}
-\caption{Battery state of charge across 50 operators over 48 hours.}
-\label{fig:mgtrace}
-\end{figure}
+\caption{Mean 48-hour return per operator (\$)}
+\label{tab:mg100_returns}
+\small
+\begin{tabular}{rr|rrr}
+\hline
+Generation & Local demand & ERS & RN & ERS gain\\ \hline
+$0\%$ & $0\%$ & 1690.26 & 1549.35 & 140.91\\
+$\pm15\%$ & $\pm4\%$ & 1687.39 & 1558.32 & 129.06\\
+$\pm30\%$ & $\pm8\%$ & 1680.37 & 1565.08 & 115.29\\
+$\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
+\end{tabular}
+\end{table}
 
-\begin{figure}[!htbp]
+On the 100-operator star, Algorithm~1 reached relative state error below \mbox{$10^{-6}$} in 7,109 lossless rounds. Table~\mbox{\ref{tab:mg100_time}} gives modeled mean completion times with parallel links and 1~ms slots. Each round waits for all messages to arrive, so retransmissions increase elapsed time while preserving the consensus updates.
+
+\begin{table}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{extended_validation/results/full/microgrid_bids.png}
-\caption{Mean forecast export, bid limit and bids for the same 50 operators.}
-\label{fig:mgbids}
-\end{figure}
-
-For 100 operators, the star update reached relative state error below \mbox{$10^{-6}$} in 7,109 rounds. With parallel links, 1 ms slots and reliable retries, modeled completion time increased from 7.1 s without loss to 29.5 s at 20 percent independent packet loss.
+\caption{Consensus time under packet loss}
+\label{tab:mg100_time}
+\small
+\begin{tabular}{rrr}
+\hline
+Loss per attempt & Completed rounds & Mean time (s)\\ \hline
+0\% & 7,109 & 7.1\\
+10\% & 7,109 & 21.8\\
+20\% & 7,109 & 29.5\\
+40\% & 7,109 & 49.2\\ \hline
+\end{tabular}
+\end{table}
 
 \section{Conclusion}
 
