@@ -24,7 +24,9 @@ R2.5 / R3.5: Bounded baseline dispatch and observed battery state-of-charge rang
 
 R3.5 / R4.6: A representative battery and exchange trajectory with 15-minute updates.
 
-![Dynamic trajectory](results/full/microgrid_trajectory.png)
+![Battery state of charge](results/full/microgrid_soc.png)
+
+![Forecast export, bid limits and bids](results/full/microgrid_bids.png)
 
 ## Bidding comparison
 

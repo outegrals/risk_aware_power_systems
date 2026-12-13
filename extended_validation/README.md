@@ -1,8 +1,8 @@
 # Extended validation of risk-aware bidding
 
-**View results:** open [the figure gallery](results.html) or [the illustrated results summary](RESULTS.md).
+[View the figures and numerical findings](RESULTS.md).
 
-A standalone MATLAB experiment package for the additional reviewer studies. It can be copied into its own repository; it does not read or edit the manuscript. No remote repository has been created.
+Supplementary MATLAB experiments for risk-aware bidding in two-settlement electricity markets. The archived full study used MATLAB R2025b.
 
 ## Run
 
@@ -17,7 +17,7 @@ main
 
 Full mode uses 30 paired trajectory replicates for each of 10, 50 and 100 operators and uncertainty scales 0, 0.5, 1 and 2. Smoke mode uses one replicate per setting and is a functional check, not a statistical study. Figures are PNG; numerical results are JSON/CSV. `validation_summary.json` records the completed run status and MATLAB version.
 
-## Reviewer issues and experiments
+## Experiments
 
 | Reviewer issue | Experiment | Main outputs |
 |---|---|---|
@@ -30,19 +30,6 @@ Full mode uses 30 paired trajectory replicates for each of 10, 50 and 100 operat
 ## What these experiments establish
 
 The dynamic model tracks battery energy and grid exchange with 15-minute updates. Export limits and aggregate dispatch checks do not constitute an electrical network power-flow model. The benchmark adapts an established mean–variance objective to the same market; it is not a reproduction of a complete published algorithm. See `matlab/MARKET_COMPARISON.md` for the criterion and settlement assumptions.
-
-## Additional studies needed for a fuller system model
-
-1. AC or DC network constraints: line loading, congestion, nodal balance and prices, with a feasible constrained benchmark.
-2. Physical microgrid dynamics: inverter/frequency/voltage response if claiming fast electrical performance; supervisory battery trajectories alone do not establish stability.
-3. Hardware communication and disconnection recovery: the current study executes consensus but models link timing and independent packet losses; it is not a hardware network test.
-4. Physically bounded dispatch: binding limits require re-solving prices and bids, not clipping the unconstrained closed form.
-
-These are separate extensions, not completed results. Existing scripts and reference fixtures were copied into this package; reported new results must come from `results/`. Source provenance is recorded in `provenance.json`. The frozen file in `reference/` is used only for replay checks.
-
-## Presenting results
-
-For each issue, report the question, assumptions, numerical result, and one PNG figure or table. Keep the manuscript summary short and use this package for full data and reproduction commands. Add a GitHub URL after publication; do not cite a nonexistent repository.
 
 ## Communication-loss and timing study
 

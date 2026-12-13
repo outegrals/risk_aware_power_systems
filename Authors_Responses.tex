@@ -9,6 +9,8 @@
 \usepackage{enumerate}
 \usepackage{comment}
 \usepackage{soul}
+\definecolor{responseLink}{HTML}{0057B8}
+\usepackage[colorlinks=true,urlcolor=responseLink,linkcolor=black,citecolor=black]{hyperref}
 
 \begin{document}
 \begin{tabbing}
@@ -113,7 +115,7 @@ The design-coefficient interpretation is clarified in Section II with \hl{highli
 
 \item {\it Resolve the inconsistency regarding $\alpha_i>1$ and formally incorporate practical bidding limits into the Nash/Pareto analysis.}
 
-\textbf{Response:} The unconstrained solutions permit $\alpha_i>1$, whereas forecast-capped bids satisfy $0\le\alpha_i\le1$. The added saturation rule reallocates the remaining bids to preserve the profit-maximizing total $x_r^o/2$. Choosing $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$ supports the feasible allocation as a Nash equilibrium for the prescribed objectives.
+\textbf{Response:} The unconstrained solutions permit $\alpha_i>1$, whereas forecast-capped bids satisfy $0\le\alpha_i\le1$. The added saturation rule reallocates the remaining bids to preserve the profit-maximizing total $x_r^o/2$. Choosing $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$ supports the feasible allocation as a Nash equilibrium for the prescribed objectives. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.
 \\\textbf{Manuscript revision:}
 The bidding range and saturation rule are added in Sections II and IV with \hl{highlighted texts}.
 
@@ -128,20 +130,20 @@ Reducing the combined $(\psi,h)$ state error in Euclidean norm by a factor $0<\d
 k_\delta=\left\lceil\frac{\log(1/\delta)}{-\log\rho_n}\right\rceil
 =O\!\left(n\log\frac1\delta\right)
 \]
-rounds. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. We have corrected the size-independent convergence claim.
+rounds. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. We have corrected the size-independent convergence claim. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{communication and timing results}.
 
 \textbf{Manuscript revision:}
 The scalability statement, convergence factor, and iteration count are given in Section VI with \hl{highlighted text}.
 
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
 
-\textbf{Response:} The proposed bidding strategy applies to microgrid aggregators at the supervisory market level, using forecast net generation available for grid exchange. Local controllers manage storage and electrical dynamics, which are not explicitly modeled in the present analysis. We have clarified this application and the scope of the results.
+\textbf{Response:} The proposed bidding strategy applies to microgrid aggregators at the supervisory market level, using forecast net generation available for grid exchange. The simulations track battery state of charge at 15-minute intervals and omit fast electrical dynamics. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#dynamic-trajectory}{battery and bidding trajectories}.
 \\\textbf{Manuscript revision:}
 The microgrid application and modeling scope are clarified in Section II with \hl{highlighted text}.
 
 \item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
 
-\textbf{Response:} The added studies cover 10--100 operators in 360 simulated 48-hour trajectories with 15-minute updates. At twice the baseline disturbance amplitude, retuned bidding improves mean cash returns over RN by approximately \$57--78 per operator over 48 hours. Larger uncertainty reduces gains and increases shortfalls. Communication tests cover 3--200 operators and 0--40\% packet loss: at 100 operators, 7,109 rounds reduce relative state error below $10^{-6}$; modeled completion time increases from 7.1 s without loss to 29.5 s at 20\% loss with parallel links, 1 ms slots and reliable retries.
+\textbf{Response:} The added studies cover 10--100 operators in 360 simulated 48-hour trajectories with 15-minute updates. At twice the baseline disturbance amplitude, retuned bidding improves mean cash returns over RN by approximately \$57--78 per operator over 48 hours. Larger uncertainty reduces gains and increases shortfalls. Communication tests cover 3--200 operators and 0--40\% packet loss: at 100 operators, 7,109 rounds reduce relative state error below $10^{-6}$; modeled completion time increases from 7.1 s without loss to 29.5 s at 20\% loss with parallel links, 1 ms slots and reliable retries. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md}{full numerical results}.
 \\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the large-system and communication results.
 
 \end{enumerate}
@@ -184,7 +186,7 @@ The sign and coefficient in the price-deviation expansion in Section III have be
 
 \item[5.] {\it The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.}
 
-\textbf{Response:} Bounded-support checks passed at every 15-minute update across 360 simulated 48-hour trajectories. These results establish feasibility at the tested states, not for unbounded Gaussian realizations. Gaussian comparisons use 81-node quadrature to evaluate profit moments, rather than random trajectory sampling. The closed-form prices require inactive dispatch limits; binding limits require constrained market clearing.
+\textbf{Response:} Bounded-support checks passed at every 15-minute update across 360 simulated 48-hour trajectories. These results establish feasibility at the tested states, not for unbounded Gaussian realizations. Gaussian comparisons use 81-node quadrature to evaluate profit moments, rather than random trajectory sampling. The closed-form prices require inactive dispatch limits; binding limits require constrained market clearing. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#physical-feasibility}{dispatch feasibility checks}.
 \\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the dispatch checks.
 
 \end{enumerate}
@@ -215,18 +217,18 @@ The metric and uncertainty dependence are clarified in Sections II and III with 
 
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
-\textbf{Response:} Under two-settlement wholesale accounting, ERS raises load payments by \$6,000/h relative to RN in the example: renewable profits rise by \$1,125/h and conventional-generator profits by \$4,875/h. Physical dispatch and cost remain unchanged. Thus the profit gain redistributes surplus; Pareto optimality applies to renewable operators, not all market participants.
+\textbf{Response:} Under two-settlement wholesale accounting, ERS raises load payments by \$6,000/h relative to RN in the example: renewable profits rise by \$1,125/h and conventional-generator profits by \$4,875/h. Physical dispatch and cost remain unchanged. Thus the profit gain redistributes surplus; Pareto optimality applies to renewable operators, not all market participants. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#consumer-impact}{consumer payment and profit comparison}.
 \\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the wholesale settlement comparison.
 
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} The revised algorithm uses a common gain for arithmetic averaging, with synchronous updates on a fixed connected undirected graph. Random initialization and the private state remove direct forecast disclosure through the first message, although they do not alone prevent inference by the utility from later messages. We have also corrected the scalability claim: with $\epsilon=1/[2(n+1)]$, the state-decomposition convergence factor is $\rho_n=1-(3-\sqrt5)/[4(n+1)]$, giving $O(n\log(1/\delta))$ rounds for a relative state-error reduction by $\delta$. The utility exchanges $2n$ directed messages per round when the transmitted variables are bundled.
+\textbf{Response:} The revised algorithm uses a common gain for arithmetic averaging, with synchronous updates on a fixed connected undirected graph. Random initialization and the private state remove direct forecast disclosure through the first message, although they do not alone prevent inference by the utility from later messages. We have also corrected the scalability claim: with $\epsilon=1/[2(n+1)]$, the state-decomposition convergence factor is $\rho_n=1-(3-\sqrt5)/[4(n+1)]$, giving $O(n\log(1/\delta))$ rounds for a relative state-error reduction by $\delta$. The utility exchanges $2n$ directed messages per round when the transmitted variables are bundled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{consensus timing results}.
 \\\textbf{Manuscript revision:}
 Lemma 2 and Algorithm 1 in Section V, and the convergence analysis in Section VI, have been revised with \hl{highlighted texts}.
 
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
 
-\textbf{Response:} The added studies cover battery-state and grid-exchange trajectories for 10--100 operators, export and dispatch limits, and an adapted mean--variance bidding benchmark. In the bounded example under baseline forecast uncertainty, ERS raises expected profit from \$9,601.88 to \$10,726.88 but also raises mean individual profit standard deviation from \$199.48 to \$246.08. The mean--variance benchmark gives \$9,411.56 and \$191.29. These are supervisory studies; network power flow and fast electrical dynamics are not modeled.
+\textbf{Response:} The added studies cover battery-state and grid-exchange trajectories for 10--100 operators, export and dispatch limits, and an adapted mean--variance bidding benchmark. In the bounded example under baseline forecast uncertainty, ERS raises expected profit from \$9,601.88 to \$10,726.88 but also raises mean individual profit standard deviation from \$199.48 to \$246.08. The mean--variance benchmark gives \$9,411.56 and \$191.29. These are supervisory studies; network power flow and fast electrical dynamics are not modeled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#bidding-comparison}{mean--variance benchmark}.
 \\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the bidding benchmark and microgrid results.
 
 \end{enumerate}
@@ -257,7 +259,7 @@ The meaning of the metric is clarified in Sections II and III with \hl{highlight
 
 \item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
 
-\textbf{Response:} The entries above unity in Table III correspond to unconstrained bids. With forecast caps, $0\le\alpha_i\le1$, the added saturation rule redistributes bids and adjusts the coefficients to preserve the profit-optimal total and Nash optimality. This extension addresses forecast caps, not network or conventional-generation limits.
+\textbf{Response:} The entries above unity in Table III correspond to unconstrained bids. With forecast caps, $0\le\alpha_i\le1$, the added saturation rule redistributes bids and adjusts the coefficients to preserve the profit-optimal total and Nash optimality. This extension addresses forecast caps, not network or conventional-generation limits. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.
 \\\textbf{Manuscript revision:}
 The bidding range and saturation rule are added in Sections II and IV with \hl{highlighted texts}.
 
@@ -275,7 +277,7 @@ Algorithm 1 and its related discussion in Section V have been revised with \hl{h
 
 \item[Issue 6.] The numerical studies are limited to a three-operator system, and explicit dynamic microgrid models are absent. The authors should strengthen the numerical validation and clarify the relevance to dynamic microgrid applications.
 
-\textbf{Response:} The added studies cover 10, 50 and 100 operators with no uncertainty and 0.5, 1 and 2 times the baseline disturbance amplitude. Thirty repetitions per setting give 360 simulated 48-hour trajectories with 15-minute updates. Retuned bidding improves mean cash returns over RN, but increasing uncertainty reduces the gains and raises shortfalls. Its improvement over fixed ERS is small, with greater shortfall at the highest uncertainty.
+\textbf{Response:} The added studies cover 10, 50 and 100 operators with no uncertainty and 0.5, 1 and 2 times the baseline disturbance amplitude. Thirty repetitions per setting give 360 simulated 48-hour trajectories with 15-minute updates. Retuned bidding improves mean cash returns over RN, but increasing uncertainty reduces the gains and raises shortfalls. Its improvement over fixed ERS is small, with greater shortfall at the highest uncertainty. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#larger-systems}{48-hour simulation results}.
 \\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the 48-hour microgrid simulations.
 
 \end{enumerate}

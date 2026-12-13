@@ -80,7 +80,7 @@ The remainder of the paper is organized as follows. Section~II formulates the da
 
 In this paper, we consider the simple case that all traditional generation assets are owned by a single utility company\footnote{The proposed results apply to the general case of multiple utility companies, each with individual cost functions, but this generalization is omitted here for notational simplicity.} while renewable generation is operated by individual entities (one of which could be the utility company). And the utility company and the renewable generation operators are the participants in both day-ahead and real-time electricity markets for profit. 
 
-For microgrid aggregators, the strategy determines supervisory bids from forecast net exports; storage and electrical dynamics are managed locally and are not modeled here.
+For microgrid aggregators, the strategy determines supervisory bids from forecast net exports. The microgrid simulations track battery state of charge at 15-minute intervals and omit fast electrical dynamics.
 
 \begin{figure}[hbt!]
 \centering
@@ -713,7 +713,21 @@ For synchronous updates on a unit-weight star, \mbox{$n\ge2$} and \mbox{$\epsilo
 \end{equation}
 Reducing the \mbox{$(\psi,h)$} Euclidean error by \mbox{$0<\sigma<1$} takes \mbox{$O(n\log(1/\sigma))$} rounds.
 
-To test scalability, we simulated systems of 10, 50 and 100 microgrid operators over 48 hours with 15-minute battery updates, using 30 trajectories at each of four disturbance amplitudes (zero, half, baseline and double). At double amplitude, retuning the capped bids increased mean cash returns over RN by 57--78 dollars per operator. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
+To test scalability, we simulated systems of 10, 50 and 100 microgrid operators over 48 hours with 15-minute battery updates, using 30 trajectories at each of four disturbance amplitudes (zero, half, baseline and double). Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Its stored energy carries over to the next interval, where the operator updates its forecast net export and bid. Figures~\ref{fig:mgtrace} and~\ref{fig:mgbids} show a 50-operator trajectory under baseline uncertainty. At double amplitude, retuning the capped bids increased mean cash returns over RN by 57--78 dollars per operator. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{extended_validation/results/full/microgrid_soc.png}
+\caption{Battery state of charge across 50 operators over 48 hours.}
+\label{fig:mgtrace}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{extended_validation/results/full/microgrid_bids.png}
+\caption{Mean forecast export, bid limit and bids for the same 50 operators.}
+\label{fig:mgbids}
+\end{figure}
 
 For 100 operators, the star update reached relative state error below \mbox{$10^{-6}$} in 7,109 rounds. With parallel links, 1 ms slots and reliable retries, modeled completion time increased from 7.1 s without loss to 29.5 s at 20 percent independent packet loss.
 
