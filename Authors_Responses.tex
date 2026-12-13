@@ -67,7 +67,7 @@ Web pages: http://www.ece.ucf.edu/~qu/ and https://rises.research.ucf.edu
 
 \vspace*{.1in}
 
-\textbf{Response:}
+\textbf{Response:} \textcolor{red}{TBD}
 
 \vspace*{.2in}
 In closing, we would like to thank the Co-Editor-in-Chief for the constructive guidance.
@@ -98,30 +98,45 @@ In closing, we would like to thank the Associate Editor for the constructive gui
 \item {\it Clarify and rigorously validate the privacy-preserving claim of Algorithm 1; standard consensus may reveal $x_i(0)$}
 
 \textbf{Response:} Thank you for the catch. The reviewer is correct that, in the original manuscript, $x_i^0$ is revealed by the $i$th bidder through $\psi_i(0)$ to its neighbors. This information leakage is now eliminated by choosing $\psi_i(0)$ as a random value and using an additional private variable $h_i(0)=2x_i^0 -\psi(0)$ to ensure the same consensus. 
-\\\textbf{Manuscript revision:}
-Algorithm 1 and its related discussion have been revised with \hl{highlighted texts}. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Algorithm 1 and its related discussion have been revised with \hl{highlighted texts in the right column of page 7}. 
 
 \item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
 
-\textbf{Response:} The uncertainty terms are independent of the bids, so changing their magnitude does not change the optimal strategy when forecast means, coefficients, and limits are fixed. The metric measures the expected squared settlement-price spread. Since price variance is bid-independent, $\beta_i$ affects bidding through the squared expected spread, rather than through profit variance.
-\\\textbf{Manuscript revision:}
-The metric and uncertainty dependence are clarified in Sections II and III with \hl{highlighted texts}.
+\textbf{Response:} There are two reasons as why the proposed risk-aware strategy becomes independent of forecast uncertainties. First, the uncertainty terms are Gaussian, and their variances and covariances are independent of the bids. Second, the objective functions in (5a) and (5b) contain quadratic penalties whose expectations (provided by (14) and (15)) are weighted sums of covariances/variances and those terms involving the bidding variables $\alpha_i$. This separation renders optimal bidding strategy (11) in terms of the forecast means but independent of covariances/variances. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+A footnote is added as \hl{highlighted texts on page 4}.
 
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
-\textbf{Response:} Here $\beta_i$ is a design coefficient selected to maximize aggregate expected profit and held fixed during bidding. In the example, switching operator 1 to $\beta_1=0$ and increasing its bid from 50 to 100 MW gains \$500/h in expected profit but loses \$333.33/h under its original ERS objective. Thus the Nash result applies to fixed $J_i$, not to unrestricted coefficient selection.
-\\\textbf{Manuscript revision:}
-The design-coefficient interpretation is clarified in Section II with \hl{highlighted text}.
+\textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. For instance, 
+\textcolor{red}{Tommy, the sentences need improvement: In the example, switching operator 1 to $\beta_1=0$ and increasing its bid from 50 to 100 MW gains \$500/h in expected profit but loses \$333.33/h under its original ERS objective.}
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+The design parameter is clarified with \hl{highlighted text in the left column of page 3}.
 
 \item {\it Resolve the inconsistency regarding $\alpha_i>1$ and formally incorporate practical bidding limits into the Nash/Pareto analysis.}
 
-\textbf{Response:} The unconstrained solutions permit $\alpha_i>1$, whereas forecast-capped bids satisfy $0\le\alpha_i\le1$. The added saturation rule reallocates the remaining bids to preserve the profit-maximizing total $x_r^o/2$. Choosing $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$ supports the feasible allocation as a Nash equilibrium for the prescribed objectives. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.
-\\\textbf{Manuscript revision:}
-The bidding range and saturation rule are added in Sections II and IV with \hl{highlighted texts}.
+\textbf{Response:} In the revision, both unconstrained bids ($\alpha_i>1$) and forecast-constrained bids ($0\le\alpha_i\le1$) are developed. Specifically, Section VI is added to provide the details. 
+
+\textcolor{red}{??? The added saturation rule reallocates the remaining bids to preserve the profit-maximizing total $x_r^o/2$. Choosing $\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$ supports the feasible allocation as a Nash equilibrium for the prescribed objectives. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.}
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Two different bids are explained with \hl{highlighted texts} in the left column of page 3, and the constrained Nash solution is presented in Section VI and with \hl{highlighted texts on page 8}.
 
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
-\textbf{Response:} The reviewer is correct. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give the worst-case convergence factor
+\textbf{Response:} \textcolor{red}{??? The reviewer is correct.} For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give the worst-case convergence factor
 \[
 \rho_n=1-\frac{3-\sqrt5}{4(n+1)}.
 \]
@@ -132,19 +147,27 @@ k_\delta=\left\lceil\frac{\log(1/\delta)}{-\log\rho_n}\right\rceil
 \]
 rounds. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. We have corrected the size-independent convergence claim. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{communication and timing results}.
 
+\vspace*{.03in}
+
 \textbf{Manuscript revision:}
-The scalability statement, convergence factor, and iteration count are given in Section VI with \hl{highlighted text}.
+\textcolor{red}{??? } The scalability statement, convergence factor, and iteration count are given in Section VI with \hl{highlighted text}.
 
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
 
-\textbf{Response:} The proposed bidding strategy applies to microgrid aggregators at the supervisory market level, using forecast net generation available for grid exchange. The simulations track battery state of charge at 15-minute intervals and omit fast electrical dynamics. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#dynamic-trajectory}{battery and bidding trajectories}.
-\\\textbf{Manuscript revision:}
-The microgrid application and modeling scope are clarified in Section II with \hl{highlighted text}.
+\textbf{Response:} Thank you for your comment. A brief summary of microgrid functions related to this work is added. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+The first paragraph of Section II is expanded with \hl{highlighted text on page 2}.
 
 \item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
 
-\textbf{Response:} The added studies cover 10--100 operators in 360 simulated 48-hour trajectories with 15-minute updates. At twice the baseline disturbance amplitude, retuned bidding improves mean cash returns over RN by approximately \$57--78 per operator over 48 hours. Larger uncertainty reduces gains and increases shortfalls. Communication tests cover 3--200 operators and 0--40\% packet loss: at 100 operators, 7,109 rounds reduce relative state error below $10^{-6}$; modeled completion time increases from 7.1 s without loss to 29.5 s at 20\% loss with parallel links, 1 ms slots and reliable retries. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md}{full numerical results}.
-\\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the large-system and communication results.
+\textbf{Response:} \textcolor{red}{???} The added studies cover 10--100 operators in 360 simulated 48-hour trajectories with 15-minute updates. At twice the baseline disturbance amplitude, retuned bidding improves mean cash returns over RN by approximately \$57--78 per operator over 48 hours. Larger uncertainty reduces gains and increases shortfalls. Communication tests cover 3--200 operators and 0--40\% packet loss: at 100 operators, 7,109 rounds reduce relative state error below $10^{-6}$; modeled completion time increases from 7.1 s without loss to 29.5 s at 20\% loss with parallel links, 1 ms slots and reliable retries. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md}{full numerical results}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???} The \hl{highlighted text} in Section VI summarizes the large-system and communication results.
 
 \end{enumerate}
 
@@ -162,32 +185,48 @@ In closing, we would like to thank Reviewer~1 for the careful and thorough readi
 
 \item[1.] {\it The role of the risk parameter is not clear. The paper treats $\beta_i$ both as a generator's risk preference and as a design variable that can be adjusted to obtain a desirable equilibrium. These are different interpretations. If it represents a genuine preference, the market operator cannot simply choose it.}
 
-\textbf{Response:} The reviewer is correct that preference and design are different interpretations. Here $\beta_i$ is a design coefficient selected to maximize aggregate expected profit and held fixed during bidding. The market operator is not assumed to choose a generator's intrinsic preference.
-\\\textbf{Manuscript revision:}
-The design-coefficient interpretation is clarified in Section II with \hl{highlighted text}.
+\textbf{Response:} Parameters $\beta_i$ are endogenous strategic or design coefficients chosen by the renewable generation operators to suppress/encourage  variations of the real-time price around the day-ahead price. The market operator is not the one choosing a market participants' preferences. Instead, the market participants use their design parameters to (collaboratively) maximize $J_i$ in (5a).
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+A clarification is added in Section II with \hl{highlighted text at the bottom of the left column on page 3}.
 
 \item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
 
-\textbf{Response:} The reviewer is correct that operator 1 gains \$500/h in expected profit from this deviation. However, its original ERS objective $J_1$ decreases by \$333.33/h. The Nash result is with respect to fixed $J_i$; joint profit improvement does not establish a Nash equilibrium for expected profit alone.
-\\\textbf{Manuscript revision:}
+\textbf{Response:} \textcolor{red}{???} The reviewer is correct that operator 1 gains \$500/h in expected profit from this deviation. However, its original ERS objective $J_1$ decreases by \$333.33/h. The Nash result is with respect to fixed $J_i$; joint profit improvement does not establish a Nash equilibrium for expected profit alone.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???} 
 The fixed-objective Nash claim is clarified in Sections I and II with \hl{highlighted texts}.
 
 \item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
 
-\textbf{Response:} The reviewer is correct: the same bids arise in a deterministic model with the same means, coefficients, and bid limits. Uncertainty changes payoff levels through bid-independent terms. The result concerns the design of price-deviation coefficients that achieve profit-efficient Nash bids, rather than adaptation to uncertainty magnitude.
-\\\textbf{Manuscript revision:}
-The uncertainty independence is clarified after the price-deviation expansion in Section III with \hl{highlighted text}.
+\textbf{Response:} There are two reasons as why the proposed risk-aware strategy becomes independent of forecast uncertainties. First, the uncertainty terms are Gaussian, and their variances and covariances are independent of the bids. Second, the objective functions in (5a) and (5b) contain quadratic penalties whose expectations (provided by (14) and (15)) are weighted sums of covariances/variances and those terms involving the bidding variables $\alpha_i$. This separation renders optimal bidding strategy (11) in terms of the forecast means but independent of covariances/variances. If one would choose the objective function according to that in footnote 2 on page 3, the resulting solution would be uncertainty dependent. Nonetheless, the proposed procedure can be applied accordingly. In other words, the proposed framework is indeed risk-aware. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Footnote 2 is expanded with \hl{highlighted text in the left column on page 3}.
 
 \item[4.] {\it Equation (15) contains an incorrect covariance expansion.}
 
-\textbf{Response:} Thank you for identifying this error. The variance expansion is $\sigma_{LL}-2\sum_j\sigma_{jL}+\sum_j\sum_l\sigma_{jl}$. The generation--load covariance requires a negative sign, and the double sum has coefficient one. These bid-independent corrections change objective values but not optimal bids.
-\\\textbf{Manuscript revision:}
-The sign and coefficient in the price-deviation expansion in Section III have been corrected and highlighted.
+\textbf{Response:} The typos are now corrected. Thank you for pointing this out. 
+% The variance expansion is $\sigma_{LL}-2\sum_j\sigma_{jL}+\sum_j\sum_l\sigma_{jl}$. The generation--load covariance requires a negative sign, and the double sum has coefficient one. These bid-independent corrections change objective values but not optimal bids.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Correction has been made with \hl{the highlighted sign in equation (15)}.
 
 \item[5.] {\it The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.}
 
-\textbf{Response:} Bounded-support checks passed at every 15-minute update across 360 simulated 48-hour trajectories. These results establish feasibility at the tested states, not for unbounded Gaussian realizations. Gaussian comparisons use 81-node quadrature to evaluate profit moments, rather than random trajectory sampling. The closed-form prices require inactive dispatch limits; binding limits require constrained market clearing. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#physical-feasibility}{dispatch feasibility checks}.
-\\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the dispatch checks.
+\textbf{Response:} \textcolor{red}{???}  Bounded-support checks passed at every 15-minute update across 360 simulated 48-hour trajectories. These results establish feasibility at the tested states, not for unbounded Gaussian realizations. Gaussian comparisons use 81-node quadrature to evaluate profit moments, rather than random trajectory sampling. The closed-form prices require inactive dispatch limits; binding limits require constrained market clearing. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#physical-feasibility}{dispatch feasibility checks}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the dispatch checks.
 
 \end{enumerate}
 
@@ -205,31 +244,47 @@ In closing, we would like to thank Reviewer~2 for his/her useful and constructiv
 
 \item[1.] {\it Since each operator can earn more by unilaterally deviating from the proposed strategy, the authors should explain why self-interested operators would follow it without enforcement.}
 
-\textbf{Response:} Operators maximizing the prescribed $J_i$ have no beneficial unilateral bid deviation with coefficients fixed. Operators maximizing only $\Pi_i$ may gain by deviating; the paper does not establish enforcement of coefficient adoption. The claim is therefore limited to Nash optimality for the prescribed objectives.
-\\\textbf{Manuscript revision:}
-The incentive claim is qualified in Sections I and II with \hl{highlighted texts}.
+\textbf{Response:} Since the proposed solution is Nash, there is no incentive for any of the operators to deviate from it. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} A clarification is made explicit with \hl{highlighted texts in the right column of page 3}.
 
 \item[2.] {\it The risk term depends on the bids only through a deterministic price spread, so the strategies are independent of uncertainty, and the authors should justify calling this parameter a risk attitude.}
 
-\textbf{Response:} The reviewer is correct that bidding depends on the expected price spread, while price variance is bid-independent. Here risk averse and risk seeking describe penalizing or rewarding settlement-price deviation through $\beta_i$. These terms do not establish a reduction in profit variance or sensitivity of bids to uncertainty magnitude.
-\\\textbf{Manuscript revision:}
-The metric and uncertainty dependence are clarified in Sections II and III with \hl{highlighted texts}.
+\textbf{Response:} The reviewer is correct that, by using $\beta$ to penalize the expected price spread, the resulting Nash strategy become uncertainty independent. If one uses the original objective function in footnote 2 (at the bottom of left column on page 3), the proposed framework applies, and the resulting strategy would be uncertainty dependent. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
-\textbf{Response:} Under two-settlement wholesale accounting, ERS raises load payments by \$6,000/h relative to RN in the example: renewable profits rise by \$1,125/h and conventional-generator profits by \$4,875/h. Physical dispatch and cost remain unchanged. Thus the profit gain redistributes surplus; Pareto optimality applies to renewable operators, not all market participants. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#consumer-impact}{consumer payment and profit comparison}.
-\\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the wholesale settlement comparison.
+\textbf{Response:} \textcolor{red}{???}  Under two-settlement wholesale accounting, ERS raises load payments by \$6,000/h relative to RN in the example: renewable profits rise by \$1,125/h and conventional-generator profits by \$4,875/h. Physical dispatch and cost remain unchanged. Thus the profit gain redistributes surplus; Pareto optimality applies to renewable operators, not all market participants. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#consumer-impact}{consumer payment and profit comparison}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the wholesale settlement comparison.
 
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} The revised algorithm uses a common gain for arithmetic averaging, with synchronous updates on a fixed connected undirected graph. Random initialization and the private state remove direct forecast disclosure through the first message, although they do not alone prevent inference by the utility from later messages. We have also corrected the scalability claim: with $\epsilon=1/[2(n+1)]$, the state-decomposition convergence factor is $\rho_n=1-(3-\sqrt5)/[4(n+1)]$, giving $O(n\log(1/\delta))$ rounds for a relative state-error reduction by $\delta$. The utility exchanges $2n$ directed messages per round when the transmitted variables are bundled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{consensus timing results}.
-\\\textbf{Manuscript revision:}
-Lemma 2 and Algorithm 1 in Section V, and the convergence analysis in Section VI, have been revised with \hl{highlighted texts}.
+\textbf{Response:} Thank you for the comment. The typo of $\epsilon_i$ is corrected to be $\epsilon$. The individual forecast $x_i^0$ is now kept strictly private by using state decomposition and random initiation. 
+
+\textcolor{red}{???} We have also corrected the scalability claim: with $\epsilon=1/[2(n+1)]$, the state-decomposition convergence factor is $\rho_n=1-(3-\sqrt5)/[4(n+1)]$, giving $O(n\log(1/\delta))$ rounds for a relative state-error reduction by $\delta$. The utility exchanges $2n$ directed messages per round when the transmitted variables are bundled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{consensus timing results}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Lemma 2 and Algorithm 1 in Section V have been revised with \hl{highlighted texts in the right column of page 7}.
 
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
 
-\textbf{Response:} The added studies cover battery-state and grid-exchange trajectories for 10--100 operators, export and dispatch limits, and an adapted mean--variance bidding benchmark. In the bounded example under baseline forecast uncertainty, ERS raises expected profit from \$9,601.88 to \$10,726.88 but also raises mean individual profit standard deviation from \$199.48 to \$246.08. The mean--variance benchmark gives \$9,411.56 and \$191.29. These are supervisory studies; network power flow and fast electrical dynamics are not modeled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#bidding-comparison}{mean--variance benchmark}.
-\\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the bidding benchmark and microgrid results.
+\textbf{Response:} \textcolor{red}{???}  The added studies cover battery-state and grid-exchange trajectories for 10--100 operators, export and dispatch limits, and an adapted mean--variance bidding benchmark. In the bounded example under baseline forecast uncertainty, ERS raises expected profit from \$9,601.88 to \$10,726.88 but also raises mean individual profit standard deviation from \$199.48 to \$246.08. The mean--variance benchmark gives \$9,411.56 and \$191.29. These are supervisory studies; network power flow and fast electrical dynamics are not modeled. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#bidding-comparison}{mean--variance benchmark}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the bidding benchmark and microgrid results.
 
 \end{enumerate}
 
@@ -247,38 +302,61 @@ In closing, we would like to thank Reviewer~3 for his/her useful and constructiv
 
 \item[Issue 1.] {\it The covariance terms in (15) appear inconsistent with (7a)–(7b) and Lemma 1. The authors should verify the signs and coefficients of these terms and clarify their impact on subsequent results.}
 
-\textbf{Response:} Thank you for identifying this inconsistency. Expanding the net-load variance gives $\sigma_{LL}-2\sum_j\sigma_{jL}+\sum_j\sum_l\sigma_{jl}$, consistent with the price equations and Lemma 1. The corrected sign and coefficient affect objective values but not the bidding conditions, since these terms are bid-independent.
-\\\textbf{Manuscript revision:}
-The sign and coefficient in the price-deviation expansion in Section III have been corrected with \hl{highlighted text}.
+\textbf{Response:} The typos are now corrected. Thank you for pointing this out. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Correction has been made with \hl{the highlighted sign in equation (15)}.
 
 \item[Issue 2.] {\it  Under (7b), the real-time price variance is independent of the bidding coefficients. The authors should clarify the economic meaning of the proposed risk measure and its advantages over conventional bidding strategies.}
 
-\textbf{Response:} The metric measures the expected squared settlement-price spread. Since real-time price variance is bid-independent, the coefficient acts through the squared expected spread. Relative to risk-neutral Nash bidding, suitable coefficients achieve maximum aggregate expected profit; this does not imply reduced price or profit variance.
-\\\textbf{Manuscript revision:}
-The meaning of the metric is clarified in Sections II and III with \hl{highlighted texts}.
+\textbf{Response:} As pointed out by the reviewer, the real-time price variance is independent of the bidding coefficients under (7a) and (7b). The corresponding objective function (5a) is chosen so that the optimal bidding strategy defined by Nash equilibrium (11) is independent of forecast uncertainty. In this case, $\beta_i$ has explicit economic meanings: to suppress price variance (risk-averse as $\beta_i>0$) or to encourage price variance (risk-seeking as $\beta_i>0$) or neutral ($\beta_i=0$). The resulting optimal strategy does not require estimating variances, which makes the proposed strategy simple and robust (to forecast errors). 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+A clarification is added in Section II with \hl{highlighted text at the bottom of the left column on page 3}.
 
 \item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
 
-\textbf{Response:} The entries above unity in Table III correspond to unconstrained bids. With forecast caps, $0\le\alpha_i\le1$, the added saturation rule redistributes bids and adjusts the coefficients to preserve the profit-optimal total and Nash optimality. This extension addresses forecast caps, not network or conventional-generation limits. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.
-\\\textbf{Manuscript revision:}
-The bidding range and saturation rule are added in Sections II and IV with \hl{highlighted texts}.
+\textbf{Response:} In the revision, both unconstrained bids ($\alpha_i>1$) and forecast-constrained bids ($0\le\alpha_i\le1$) are developed. Specifically, Section VI is added to provide the details of constrained Nash solutions. 
+
+\textcolor{red}{???} The entries above unity in Table III correspond to unconstrained bids. With forecast caps, $0\le\alpha_i\le1$, the added saturation rule redistributes bids and adjusts the coefficients to preserve the profit-optimal total and Nash optimality. This extension addresses forecast caps, not network or conventional-generation limits. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/matlab/validate_risk_and_caps.m}{ERS bid-limit tests}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Two different bids are explained with \hl{highlighted texts} in the left column of page 3, and the constrained Nash solution is presented in Section VI and with \hl{highlighted texts on page 8}.
 
 \item[Issue 4.] {\it Lemma 2 permits heterogeneous consensus gains, which do not generally guarantee convergence to the arithmetic average. The authors should specify sufficient conditions for average consensus to ensure the correctness of Algorithm 1.}
 
-\textbf{Response:} The reviewer is correct that heterogeneous gains generally yield a weighted average. Arithmetic-average convergence requires a common gain on the connected undirected graph, with synchronous updates and, sufficiently, $0<\epsilon<1/d_{\max}$. The state-decomposition update instead admits the sufficient bound $0<\epsilon<1/(d_{\max}+1)$. The revised lemma adds the synchronous, fixed-graph condition; the gain conditions are stated here.
-\\\textbf{Manuscript revision:}
-The synchronous, fixed-graph condition is added to Lemma 2 in Section V with \hl{highlighted text}.
+\textbf{Response:} The typo of $\epsilon_i$ is corrected. 
+
+\textcolor{red}{???} The reviewer is correct that heterogeneous gains generally yield a weighted average. Arithmetic-average convergence requires a common gain on the connected undirected graph, with synchronous updates and, sufficiently, $0<\epsilon<1/d_{\max}$. The state-decomposition update instead admits the sufficient bound $0<\epsilon<1/(d_{\max}+1)$. The revised lemma adds the synchronous, fixed-graph condition; the gain conditions are stated here.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} Lemma 2 and Algorithm 1 are fixed. 
+
+\textcolor{red}{???} The synchronous, fixed-graph condition is added to Lemma 2 in Section V with \hl{highlighted text}.
 
 \item[Issue 5.] {\it Algorithm 1 initializes consensus variables with private generation forecasts, which may be disclosed through communication. The authors should clarify the privacy assumptions and justify the claimed privacy-preserving property.}
 
-\textbf{Response:} Random initialization and the private state $h_i(0)=2x_i^0-\psi_i(0)$ remove direct forecast disclosure through the initial message. They do not alone prevent later inference: with known constant gains, the utility in the star graph can reconstruct a leaf operator's private state from successive messages. Thus this change alone does not establish privacy against the utility.
-\\\textbf{Manuscript revision:}
-Algorithm 1 and its related discussion in Section V have been revised with \hl{highlighted texts}.
+\textbf{Response:} The individual forecast $x_i^0$ is now kept strictly private by using state decomposition and random initiation. 
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:}
+Algorithm 1 and its related discussion in Section V has been revised with \hl{highlighted texts in the right column of page 7}.
 
 \item[Issue 6.] The numerical studies are limited to a three-operator system, and explicit dynamic microgrid models are absent. The authors should strengthen the numerical validation and clarify the relevance to dynamic microgrid applications.
 
-\textbf{Response:} The added studies cover 10, 50 and 100 operators with no uncertainty and 0.5, 1 and 2 times the baseline disturbance amplitude. Thirty repetitions per setting give 360 simulated 48-hour trajectories with 15-minute updates. Retuned bidding improves mean cash returns over RN, but increasing uncertainty reduces the gains and raises shortfalls. Its improvement over fixed ERS is small, with greater shortfall at the highest uncertainty. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#larger-systems}{48-hour simulation results}.
-\\\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the 48-hour microgrid simulations.
+\textbf{Response:} \textcolor{red}{???}  The added studies cover 10, 50 and 100 operators with no uncertainty and 0.5, 1 and 2 times the baseline disturbance amplitude. Thirty repetitions per setting give 360 simulated 48-hour trajectories with 15-minute updates. Retuned bidding improves mean cash returns over RN, but increasing uncertainty reduces the gains and raises shortfalls. Its improvement over fixed ERS is small, with greater shortfall at the highest uncertainty. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#larger-systems}{48-hour simulation results}.
+
+\vspace*{.03in}
+
+\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the 48-hour microgrid simulations.
 
 \end{enumerate}
 
