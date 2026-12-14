@@ -733,20 +733,19 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 \end{tabular}
 \end{table}
 
-On the 100-operator star, Algorithm~1 reached relative state error below \mbox{$10^{-6}$} in 7,109 lossless rounds. Table~\mbox{\ref{tab:mg100_time}} gives modeled mean completion times with parallel links and 1~ms slots. Each round waits for all messages to arrive, so retransmissions increase elapsed time while preserving the consensus updates.
+Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds.
 
 \begin{table}[!htbp]
 \centering
-\caption{Consensus time under packet loss}
-\label{tab:mg100_time}
+\caption{Consensus rounds by step size}
+\label{tab:mg100_gain}
 \small
-\begin{tabular}{rrr}
+\begin{tabular}{rr}
 \hline
-Loss per attempt & Completed rounds & Mean time (s)\\ \hline
-0\% & 7,109 & 7.1\\
-10\% & 7,109 & 21.8\\
-20\% & 7,109 & 29.5\\
-40\% & 7,109 & 49.2\\ \hline
+Step size & Consensus rounds\\ \hline
+$1/808$ & 28,456\\
+$1/404$ & 14,225\\
+$1/202$ & 7,109\\ \hline
 \end{tabular}
 \end{table}
 

@@ -141,7 +141,7 @@ Two different bids are explained with \hl{highlighted texts} in the left column 
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
 \textbf{Response:} 
-We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. 
+We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. On the 100-operator star, reducing the step size from $1/202$ to $1/404$ increased the observed rounds from 7,109 to 14,225 at relative accuracy $10^{-6}$. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. 
 
 \vspace*{.03in}
 
@@ -174,15 +174,14 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56
 \end{tabular}
 \end{center}
 
-On the 100-operator star, Algorithm~1 reached relative state error below $10^{-6}$ in 7,109 lossless rounds. The timing model uses parallel links and 1~ms transmission slots. Each round waits for all messages to arrive, so retries increase elapsed time while preserving the same sequence of consensus updates.
+For the communication study, we ran Algorithm~1 on a 100-operator star from identical initial states at three common step sizes. The table reports completed communication rounds to relative state error below $10^{-6}$.
 
 \begin{center}
-\begin{tabular}{rcr}
-Packet loss per attempt & Completed consensus rounds & Modeled mean time (s)\\ \hline
-0\% & 7,109 & 7.1\\
-10\% & 7,109 & 21.8\\
-20\% & 7,109 & 29.5\\
-40\% & 7,109 & 49.2
+\begin{tabular}{rr}
+Step size & Consensus rounds\\ \hline
+$1/808$ & 28,456\\
+$1/404$ & 14,225\\
+$1/202$ & 7,109
 \end{tabular}
 \end{center}
 
@@ -301,7 +300,7 @@ Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 % ===== R3 Issue 4 =====
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. See the \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#communication-loss-and-timing}{communication results}.
+\textbf{Response:} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. See the \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#step-size-and-convergence}{communication results}.
 
 \vspace*{.03in}
 
