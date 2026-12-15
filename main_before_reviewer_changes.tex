@@ -283,7 +283,7 @@ where the identity $\mathbb{E}[x_ix_j]=x_i^ox_j^o+\sigma_{ij}$ is used. On the o
 && \mathbb{E}[(\lambda - \lambda^o)^2] \nonumber \\
 & = & 
 4a_2^2  \mathbb{E}\left[\left(x_{n+1}-x_{n+1}^o -\sum_{j\in\Omega} (x_j-\alpha_j x_j^o)\right)^2\right] \nonumber \\
-& = & 4a_2^2\left[\sigma_{LL} \mathbin{\text{\colorbox{yellow!45}{$-$}}} 2\sum_{j\in\Omega} \sigma_{jL} + \sum_{j\in\Omega} \sum_{l\in\Omega} \sigma_{jl} \right. \nonumber \\
+& = & 4a_2^2\left[\sigma_{LL} \mathbin{\text{\colorbox{yellow}{$-$}}} 2\sum_{j\in\Omega} \sigma_{jL} + \sum_{j\in\Omega} \sum_{l\in\Omega} \sigma_{jl} \right. \nonumber \\
 && \left.+ \left(\sum_{j\in\Omega} (1-\alpha_j) x_j^o\right)^2 \right]
 . \label{eq:sigma_lambda}
 \end{eqnarray}
@@ -548,13 +548,13 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \Ensure $\alpha_i^*$ for each operator $i$
 \State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi}, \hl{while keeping \mbox{$h_i(k)$} private}, until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}:
 \begin{equation}
-    \xi_i(k+1) = \xi_i(k) + \colorbox{yellow!45}{$\epsilon$} \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)], \label{eq:xi}
+    \xi_i(k+1) = \xi_i(k) + \colorbox{yellow}{$\epsilon$} \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)], \label{eq:xi}
 \end{equation}
 \begin{equation}
 \begin{aligned}
 \psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}(\psi_j(k)-\psi_i(k))\\
-&\quad\colorbox{yellow!45}{$+\epsilon(h_i(k)-\psi_i(k))$},\\
-\colorbox{yellow!45}{$h_i(k+1)$}&\colorbox{yellow!45}{$=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
+&\quad\colorbox{yellow}{$+\epsilon(h_i(k)-\psi_i(k))$},\\
+\colorbox{yellow}{$h_i(k+1)$}&\colorbox{yellow}{$=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
 \end{aligned}
 \label{eq:psi}
 \end{equation}
@@ -574,7 +574,7 @@ Algorithm~1 operates over an \emph{undirected, static} communication graph in wh
 \noindent\textbf{\hl{Corollary 5:}} \hl{Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is}
 
 \begin{equation}
-\colorbox{yellow!45}{$\displaystyle
+\colorbox{yellow}{$\displaystyle
 \alpha_i^*=\begin{cases}
 1,&i\in\Omega_{\rm ERS},\\[3pt]
 \dfrac{1/2-\sum_{j\in\Omega_{\rm ERS}}\eta_j}
@@ -722,7 +722,7 @@ As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as
 \caption{\hl{Mean 48-hour return per operator (\$)}}
 \label{tab:mg100_returns}
 \small
-\colorbox{yellow!45}{\begin{tabular}{rr|rrr}
+\colorbox{yellow}{\begin{tabular}{rr|rrr}
 \hline
 Generation & Local demand & ERS & RN & ERS gain\\ \hline
 $0\%$ & $0\%$ & 1690.26 & 1549.35 & 140.91\\
@@ -739,7 +739,7 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 \caption{\hl{Consensus rounds by step size}}
 \label{tab:mg100_gain}
 \small
-\colorbox{yellow!45}{\begin{tabular}{rr}
+\colorbox{yellow}{\begin{tabular}{rr}
 \hline
 Step size & Consensus rounds\\ \hline
 $1/808$ & 28,456\\

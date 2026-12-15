@@ -102,8 +102,7 @@ Thank you for coordinating the review of our manuscript. We have revised the man
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-Algorithm 1 and its related discussion have been revised with \hl{highlighted texts in the right column of page 7}. 
+\textbf{Manuscript revision:} Algorithm 1 and its related discussion have been revised with \hl{highlighted texts on pages 7 and 8}.
 
 % ===== R1 Issue 2 =====
 \item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
@@ -112,14 +111,13 @@ Algorithm 1 and its related discussion have been revised with \hl{highlighted te
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-A footnote is added as \hl{highlighted texts on page 4}.
+\textbf{Manuscript revision:} A footnote is added as \hl{highlighted texts on page 5}.
 
 % ===== R1 Issue 3 =====
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
 \textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. For instance, 
-in Scenario~1 (Table~I of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
+in Scenario~1 (Table~II of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
 
 
 \vspace*{.03in}
@@ -134,19 +132,17 @@ The design parameter is clarified with \hl{highlighted text in the left column o
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-Two different bids are explained with \hl{highlighted texts} in the left column of page 3, and the constrained Nash solution is presented in Section VI and with \hl{highlighted texts on page 8}.
+\textbf{Manuscript revision:} Two different bids are explained with \hl{highlighted texts} in the left column of page 8, and the constrained Nash solution is presented in Section VI and with \hl{highlighted texts on page 8}.
 
 % ===== R1 Issue 5 =====
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
 \textbf{Response:} 
-We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. On the 100-operator star, reducing the step size from $1/202$ to $1/404$ increased the observed rounds from 7,109 to 14,225 at relative accuracy $10^{-6}$. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. 
+We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. 
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
- The scalability statement, convergence factor, and iteration count are given in Section VI with \hl{highlighted text}.
+\textbf{Manuscript revision:} The scalability statement, convergence factor, and iteration count are given in Section VII-D with \hl{highlighted text}.
 
 % ===== R1 Issue 6 =====
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
@@ -189,7 +185,7 @@ $1/202$ & 7,109
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section VI summarizes the large-system and communication results.
+\textbf{Manuscript revision:} The \hl{highlighted text} in Section VII-D summarizes the large-system and communication results.
 
 \end{enumerate}
 
@@ -218,12 +214,11 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 % ===== R2 Issue 2 =====
 \item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
 
-\textbf{Response:} \textcolor{red}{???} The reviewer is correct that operator 1 gains \$500/h in expected profit from this deviation. However, its original ERS objective $J_1$ decreases by \$333.33/h. The Nash result is with respect to fixed $J_i$; joint profit improvement does not establish a Nash equilibrium for expected profit alone.
+\textbf{Response:} We agree with the reviewer's calculation. In Table~II, if operators~2 and~3 each keep their 50~MW bid, increasing operator~1's bid from 50 to 100~MW raises its expected profit $\Pi_1$ by \$500/h. Evaluated at the agreed ERS coefficient, the same bid change lowers its price-deviation contribution to $J_1$ by \$833.33/h, so $J_1$ falls by \$333.33/h. The 50~MW bid is therefore a best response for the ERS objective. The \$500/h gain assumes that the other two operators retain their ERS bids. If all three instead maximize expected profit, their risk-neutral equilibrium bids are 75~MW each, and each operator earns less than under ERS.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} \textcolor{red}{???} 
-The fixed-objective Nash claim is clarified in Sections I and II with \hl{highlighted texts}.
+\textbf{Manuscript revision:} The \hl{highlighted text} in Section~II clarifies that operators hold their chosen coefficients fixed during bidding.
 
 % ===== R2 Issue 3 =====
 \item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
@@ -232,8 +227,7 @@ The fixed-objective Nash claim is clarified in Sections I and II with \hl{highli
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-Footnote 2 is expanded with \hl{highlighted text in the left column on page 3}.
+\textbf{Manuscript revision:} Footnote 3 is expanded with \hl{highlighted text in the left column on page 5}.
 
 % ===== R2 Issue 4 =====
 \item[4.] {\it Equation (15) contains an incorrect covariance expansion.}
@@ -249,11 +243,11 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 % ===== R2 Issue 5 =====
 \item[5.] {\it The dispatch equations impose no conventional generation bounds, and Gaussian generation and demand can produce physically infeasible realizations. The closed-form price expressions rely on this unconstrained setting, which is not realistic.}
 
-\textbf{Response:} \textcolor{red}{???}  Bounded-support checks passed at every 15-minute update across 360 simulated 48-hour trajectories. These results establish feasibility at the tested states, not for unbounded Gaussian realizations. Gaussian comparisons use 81-node quadrature to evaluate profit moments, rather than random trajectory sampling. The closed-form prices require inactive dispatch limits; binding limits require constrained market clearing. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#physical-feasibility}{dispatch feasibility checks}.
+\textbf{Response:} Section VI is added to address generation limits for the renewables. Since conventional generations are managed and dispatched by the utility, their limits are not of concern in this paper. The reviewer is correct in pointing out the limitations of the Gaussian distribution assumption. This is one of the reasons we chose to make the Nash solution independent of variances/covariances. And, with the addition of Section VI, the proposed framework solves the bidding problem under standard assumption and with enhanced performance. 
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the dispatch checks.
+\textbf{Manuscript revision:} Section VII-D is added and \hl{highlighted starting on page 10}.
 
 \end{enumerate}
 
@@ -276,7 +270,7 @@ In closing, we would like to thank Reviewer~2 for his/her useful and constructiv
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} A clarification is made explicit with \hl{highlighted texts in the right column of page 3}.
+\textbf{Manuscript revision:} A clarification is made explicit with \hl{highlighted texts in the left column of page 3}.
 
 % ===== R3 Issue 2 =====
 \item[2.] {\it The risk term depends on the bids only through a deterministic price spread, so the strategies are independent of uncertainty, and the authors should justify calling this parameter a risk attitude.}
@@ -291,16 +285,18 @@ Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 % ===== R3 Issue 3 =====
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
-\textbf{Response:} \textcolor{red}{???}  Under two-settlement wholesale accounting, ERS raises load payments by \$6,000/h relative to RN in the example: renewable profits rise by \$1,125/h and conventional-generator profits by \$4,875/h. Physical dispatch and cost remain unchanged. Thus the profit gain redistributes surplus; Pareto optimality applies to renewable operators, not all market participants. See the supplementary \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#consumer-impact}{consumer payment and profit comparison}.
+\textbf{Response:} In the three-operator example, each renewable operator bids 50~MW under ERS instead of 75~MW under risk-neutral bidding. The total day-ahead renewable bid falls from 225 to 150~MW, so more conventional generation is scheduled day ahead and the day-ahead price rises from \$36 to \$51/MWh. The load buys its 400~MW forecast day ahead. Its expected real-time settlement is unchanged, so the \$15/MWh price increase raises its wholesale payment by \$6,000/h. Of that increase, \$1,125/h goes to renewable operators and \$4,875/h to conventional generators as additional expected profit.
+
+Demand and actual renewable output are fixed for each realization, so changing the bids changes neither the energy served nor the cost of producing it. Total welfare is therefore unchanged in this model. The allocation is Pareto optimal for renewable operators' expected profits; wholesale buyers pay more.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} \textcolor{red}{???}  The \hl{highlighted text} in Section VI summarizes the wholesale settlement comparison.
+\textbf{Manuscript revision:} The \hl{highlighted text} in Section~VII-B compares wholesale payments, generator profits, and production cost under RN and ERS.
 
 % ===== R3 Issue 4 =====
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. See the \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#step-size-and-convergence}{communication results}.
+\textbf{Response:} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. 
 
 \vspace*{.03in}
 
@@ -309,7 +305,7 @@ Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 % ===== R3 Issue 5 =====
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
 
-\textbf{Response:} We simulated 100 microgrid operators over 48 hours, updating battery charge, net exports and bids every 15 minutes. The study enforces battery and export limits and checks conventional dispatch bounds. Network congestion, line flows and fast electrical dynamics remain outside the model. In the separate three-operator benchmark, aggregate expected hourly profit was \$10,727 for ERS, \$9,602 for RN and \$9,412 for mean--variance bidding. The corresponding mean individual profit standard deviations were \$246, \$199 and \$191. See the \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#bidding-comparison}{bidding comparison}.
+\textbf{Response:} We simulated 100 microgrid operators over 48 hours, updating battery charge, net exports and bids every 15 minutes. The study enforces battery and export limits and checks conventional dispatch bounds. Network congestion, line flows and fast electrical dynamics remain outside the model. In the separate three-operator benchmark, aggregate expected hourly profit was \$10,727 for ERS, \$9,602 for RN and \$9,412 for mean--variance bidding. The corresponding mean individual profit standard deviations were \$246, \$199 and \$191. 
 
 \vspace*{.03in}
 
@@ -346,8 +342,7 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-A clarification is added in Section II with \hl{highlighted text at the bottom of the left column on page 3}.
+\textbf{Manuscript revision:} A clarification is added in Section II with \hl{highlighted text at the bottom of the left column on page 3}.
 
 % ===== R4 Issue 3 =====
 \item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
@@ -361,15 +356,11 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 % ===== R4 Issue 4 =====
 \item[Issue 4.] {\it Lemma 2 permits heterogeneous consensus gains, which do not generally guarantee convergence to the arithmetic average. The authors should specify sufficient conditions for average consensus to ensure the correctness of Algorithm 1.}
 
-\textbf{Response:} The typo of $\epsilon_i$ is corrected. 
-
-\textcolor{red}{???} The reviewer is correct that heterogeneous gains generally yield a weighted average. Arithmetic-average convergence requires a common gain on the connected undirected graph, with synchronous updates and, sufficiently, $0<\epsilon<1/d_{\max}$. The state-decomposition update instead admits the sufficient bound $0<\epsilon<1/(d_{\max}+1)$. The revised lemma adds the synchronous, fixed-graph condition; the gain conditions are stated here.
+\textbf{Response:} The typo of $\epsilon_i$ is corrected. All nodes use the same gain $\epsilon$. For synchronous updates on a fixed, connected, undirected graph, $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|}$ is sufficient in Lemma~2. The update matrix is then symmetric with unit row sums and positive diagonal entries, so the states converge to their initial arithmetic average. In Algorithm~1, each transmitted forecast state has one additional neighbor, its private state. Thus $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|+1}$ suffices for both updates. Since each forecast pair starts with sum $2x_i^o$ and the utility pair starts at zero, the forecast states converge to $x_r^o/(n+1)$.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} Lemma 2 and Algorithm 1 are fixed. 
-
-\textcolor{red}{???} The synchronous, fixed-graph condition is added to Lemma 2 in Section V with \hl{highlighted text}.
+\textbf{Manuscript revision:} The \hl{highlighted text} in Section~V specifies synchronous updates on a fixed undirected graph in Lemma~2 and shows the common gain in Algorithm~1.
 
 % ===== R4 Issue 5 =====
 \item[Issue 5.] {\it Algorithm 1 initializes consensus variables with private generation forecasts, which may be disclosed through communication. The authors should clarify the privacy assumptions and justify the claimed privacy-preserving property.}
@@ -378,13 +369,12 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:}
-Algorithm 1 and its related discussion in Section V has been revised with \hl{highlighted texts in the right column of page 7}.
+\textbf{Manuscript revision:} Algorithm 1 and its related discussion in Section V has been revised with \hl{highlighted texts on pages 7 and 8}.
 
 % ===== R4 Issue 6 =====
 \item[Issue 6.] The numerical studies are limited to a three-operator system, and explicit dynamic microgrid models are absent. The authors should strengthen the numerical validation and clarify the relevance to dynamic microgrid applications.
 
-\textbf{Response:} We extended the three-operator example to 100 microgrid operators over 48 hours. Every 15 minutes, each battery carries its stored energy into the next interval, affecting the operator's available net export and bid. Across 30 trajectories per setting, ERS earned \$115 more than RN per operator when generation and local demand varied by up to $\pm30\%$ and $\pm8\%$ from forecast. Doubling those bounds reduced the gain to \$78. See the \href{https://github.com/outegrals/risk-aware-bidding-validation/blob/main/RESULTS.md#larger-systems}{48-hour simulation results}.
+\textbf{Response:} We extended the three-operator example to 100 microgrid operators over 48 hours. Every 15 minutes, each battery carries its stored energy into the next interval, affecting the operator's available net export and bid. Across 30 trajectories per setting, ERS earned \$115 more than RN per operator when generation and local demand varied by up to $\pm30\%$ and $\pm8\%$ from forecast. Doubling those bounds reduced the gain to \$78. 
 
 \vspace*{.03in}
 

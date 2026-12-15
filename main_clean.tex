@@ -555,9 +555,9 @@ In what follows, $\eta_i$ is determined distributively and iteratively, based on
 
 \noindent \textbf{Lemma 2:} {\it Consider $n$ agents and their average consensus protocol:
 \begin{eqnarray*}
-z_i(k+1) & = & z_i(k) + \epsilon_i \sum_{j \in \mathcal{N}_i} [z_j(k) - z_i(k)], \label{eq:consensus} 
+z_i(k+1) & = & z_i(k) + \epsilon \sum_{j \in \mathcal{N}_i} [z_j(k) - z_i(k)], \label{eq:consensus} 
 \end{eqnarray*}
-where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\epsilon_i > 0$ is the consensus gain satisfying $\epsilon_i < \tfrac{1}{\max_i |\mathcal{N}_i|}$. Updates are synchronous on a fixed undirected graph. Then, as long as the communication topology is connected, the average consensus is reached in the sense that  
+where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\epsilon > 0$ is the consensus gain satisfying $\epsilon < \tfrac{1}{\max_i |\mathcal{N}_i|}$. Updates are synchronous on a fixed undirected graph. Then, as long as the communication topology is connected, the average consensus is reached in the sense that  
 \begin{eqnarray*}
 \lim_{k \to \infty} z_i(k) & = & \frac{1}{n}\sum_{j=1}^n z_j(0), \quad \forall i.
 \end{eqnarray*}
