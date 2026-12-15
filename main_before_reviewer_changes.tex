@@ -71,7 +71,7 @@ Under these assumptions, the equilibrium is determined once risk preferences are
 
 In parallel, stochastic and robust optimization models have been developed for microgrids and their aggregators to bid into day-ahead and real-time balancing markets \cite{7273948, 7393823, 8554122}, bi-level and tri-level formulations have been used to co-design retailer decisions and market operation \cite{9018247, 10908096}, and distributed schemes have been proposed for the energy management of multiple microgrids in real-time markets \cite{8141420}. However, in all of these formulations, each participant optimizes its own bid against exogenous prices or a fixed market design; moreover, their distributed bid coordination has not been studied, nor have Nash and Pareto properties been analyzed. 
 
-In the paper, day-ahead and real-time electricity markets with renewable operators as market participants are analyzed systematically and analytically through the risk aware optimization framework. In this framework, the risk level of renewable operators is parameterized in terms of the penalty on price variations. Optimization of risk level parameters provides the means of moving the Nash equilibrium to the Pareto frontier. In this sense, individual risk level is not merely a preference parameter but a methodology through which self-interested agents can distributively move toward Pareto optimality while maintaining their own incentive and Nash strategy. This is analogous to the so-called mechanism design literature~\cite{hurwicz1960optimality,myerson1979incentive} in the sense that,  rather than redesigning the market structure, the risk parameters act as a voluntary coordination instrument, inducing Pareto-optimal Nash behavior without coercive means or centralized enforcement. This risk aware optimization methodology is analytically formulated and rigorously analyzed, and it is also shown that the equal risk seeking (ERS) Nash strategy is best at avoiding disparity among the individual payoffs. The proposed distributed algorithm of implementing the ERS Nash strategy exchanges only privacy-preserving information through neighboring communication, in line with standard distributed algorithms \cite{qu, molzahn2017survey, yang2019survey}. This two-layer structure, in which the physical dispatch of renewable generation and microgrids is coordinated through an overlaid communication network, reflects the cyber-physical character of modern microgrids: the cyber layer carries only the consensus \hl{value while all market-sensitive data remain totally private to each operator}.
+In the paper, day-ahead and real-time electricity markets with renewable operators as market participants are analyzed systematically and analytically through the risk aware optimization framework. In this framework, the risk level of renewable operators is parameterized in terms of the penalty on price variations. Optimization of risk level parameters provides the means of moving the Nash equilibrium to the Pareto frontier. In this sense, individual risk level is not merely a preference parameter but a methodology through which self-interested agents can distributively move toward Pareto optimality while maintaining their own incentive and Nash strategy. This is analogous to the so-called mechanism design literature~\cite{hurwicz1960optimality,myerson1979incentive} in the sense that,  rather than redesigning the market structure, the risk parameters act as a voluntary coordination instrument, inducing Pareto-optimal Nash behavior without coercive means or centralized enforcement. This risk aware optimization methodology is analytically formulated and rigorously analyzed, and it is also shown that the equal risk seeking (ERS) Nash strategy is best at avoiding disparity among the individual payoffs. The proposed distributed algorithm of implementing the ERS Nash strategy exchanges only privacy-preserving information through neighboring communication, in line with standard distributed algorithms \cite{qu, molzahn2017survey, yang2019survey}. This two-layer structure, in which the physical dispatch of renewable generation and microgrids is coordinated through an overlaid communication network, reflects the cyber-physical character of modern microgrids: the cyber layer carries only the consensus \hl{value while all market-sensitive data remain totally private to each operator or utility}.
 
 
 The remainder of the paper is organized as follows. Section~II formulates the day-ahead and real-time electricity markets in a stochastic setting and introduces risk aware objectives for renewable operators to perform cooperative and noncooperative optimization. In Section~III, coalition bidding strategy and Nash bidding strategy under fixed risk level parameters are derived. In Section~IV, Pareto-optimal condition is obtained for risk level parameters, equal risk seeking (ERS) strategy is synthesized to achieve Pareto optimality. Section~V presents a distributed algorithm for renewable operators to implement their ERS strategies. Illustrative case studies are provided in Section~VI, followed by the concluding remarks in Section~VII.
@@ -147,9 +147,7 @@ P_g + \sum_{j\in\Omega} x_j   = x_{n+1}. \label{eq:RT_power}
 \end{equation}
 It is well known that, with global information, day-ahead price $\lambda^o$ and real-time $\lambda$ are the dual variables associated with constraints \eqref{eq:DA_power} and \eqref{eq:RT_power}, respectively. 
 
-X) 
-
-The renewable generation operators aim to maximize the following objectives\footnote{Strictly speaking, we should use $J_i^{\prime} = \Pi_i - \beta_i \operatorname{Var}[\lambda (P_i - \alpha_i P_i^o)]$ which also yields a second-order polynomial in $\alpha_i$ as does \eqref{eq:J_i} but \hl{$\alpha_i$ become coupled with second-order moments}. Accordingly, \eqref{eq:J_i} is adopted instead. \hl{If not, the proposed framework can be applied accordingly, and in general it is indeed risk-aware}.} individually:
+The renewable generation operators aim to maximize the following objectives\footnote{Alternatively, we could use $J_i^{\prime} = \Pi_i - \beta_i \operatorname{Var}[\lambda (P_i - \alpha_i P_i^o)]$ which also yields a second-order polynomial in $\alpha_i$ as does \eqref{eq:J_i} but \hl{$\alpha_i$ become coupled with second-order moments}. Accordingly, \eqref{eq:J_i} is adopted instead. \hl{If not, the proposed framework can be applied accordingly, and in general it is indeed risk-aware}.} individually:
 \begin{subequations}
 \begin{equation} 
 J_i = \Pi_i - \beta_i \mathbb{E}[(\lambda - \lambda^o)^2], \label{eq:J_i}
@@ -543,17 +541,22 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \caption{Distributed Risk-Aware Nash Optimization}
 \label{alg:dist_risk_aware}
 \begin{algorithmic}[1]
-\Require \mbox{$c>0$}; $\xi_{n+1}(0)=1$; $\xi_i(0)=0$
-\State \mbox{$\psi_{n+1}(0)=0$}; \hl{\mbox{$h_{n+1}(0)=0$}}; for $i=1,\cdots,n$, \hl{choose a random value for  \mbox{$\psi_i(0)$}, and set \mbox{$h_i(0)=2x_i^o-\psi_i(0)$}}. 
+\Require \mbox{$c>0$}; \hl{\mbox{$\Omega=\{1,\cdots,n\}$; ${\cal N}_i \subset \Omega$}}, $\xi_i(0)=1$ for $i\in\Omega$; \hl{\mbox{and $\xi_{n+1}(k)=1$ for all $k$}}.
+\State \mbox{$\psi_{n+1}(0)=0$}; for $i=1,\cdots,n$, \hl{choose a random value for  \mbox{$\psi_i(0)$}, and set \mbox{$h_i(0)=2x_i^o-\psi_i(0)$}}. 
 \Ensure $\alpha_i^*$ for each operator $i$
-\State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi}, \hl{while keeping \mbox{$h_i(k)$} private}, until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}:
+\State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi}, \hl{while keeping \mbox{$h_i(k)$} private}, until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}: for $i \in\Omega$,
 \begin{equation}
-    \xi_i(k+1) = \xi_i(k) + \colorbox{yellow}{$\epsilon$} \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)], \label{eq:xi}
+\begin{aligned}
+    \xi_i(k+1)  = & \; \xi_i(k) + \colorbox{yellow}{$\epsilon$} \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)]  \\
+    & + \colorbox{yellow}{$\epsilon[\xi_{n+1}(k) - \xi_i(k)]$},
+\end{aligned}
+\label{eq:xi}
 \end{equation}
 \begin{equation}
 \begin{aligned}
-\psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}(\psi_j(k)-\psi_i(k))\\
-&\quad\colorbox{yellow}{$+\epsilon(h_i(k)-\psi_i(k))$},\\
+\psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}[\psi_j(k)-\psi_i(k)]\\
+&\quad\colorbox{yellow}{$+\epsilon[\psi_{n+1}(k)-\psi_i(k)]$}\\
+&\quad\colorbox{yellow}{$+\epsilon[h_i(k)-\psi_i(k)]$},\\
 \colorbox{yellow}{$h_i(k+1)$}&\colorbox{yellow}{$=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
 \end{aligned}
 \label{eq:psi}
@@ -569,27 +572,152 @@ Algorithm~1 operates over an \emph{undirected, static} communication graph in wh
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
 
 \section{\texorpdfstring{\protect\hl{Constrained Nash Solutions}}{Constrained Nash Solutions}}
-\hl{Without caps, operator \mbox{$i$} overbids when its forecast share \mbox{$\eta_i$} is below \mbox{$1/(n+1)$} under RN or \mbox{$1/(2n)$} under ERS.}
 
-\noindent\textbf{\hl{Corollary 5:}} \hl{Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is}
+In Corollary~3, Nash strategy \eqref{eq:alpha_i_0} may render overbidding (that is, $\alpha_i^* > 1$ for some $i$, which exposes the operator to shortfall real-time), and it produces no overbidding if and only if 
+\begin{equation*}
+    \eta_i \geq \frac{1}{n+1} \;\;\; \forall i. 
+\end{equation*}
+Should overbidding be forbidden, the risk neutral (RN) bidding strategy is given by the following corollary, where set $\Omega_{RN}$ prescribes the set of renewable operators whose bids are saturated, and the set is defined through recursion \eqref{eq:Omega_RN_iter} and with initial set value \eqref{eq:Omega_RN_1}. This ensures that $\alpha_i^*\leq 1$ for all $i$.  
 
+\noindent  \textbf{Corollary 5:} {\it In the case that overbidding is prohibited, the optimal risk neutral bidding strategy is
 \begin{equation}
-\colorbox{yellow}{$\displaystyle
-\alpha_i^*=\begin{cases}
-1,&i\in\Omega_{\rm ERS},\\[3pt]
-\dfrac{1/2-\sum_{j\in\Omega_{\rm ERS}}\eta_j}
-{(n-|\Omega_{\rm ERS}|)\eta_i},&i\notin\Omega_{\rm ERS}.
-\end{cases}$}
-\label{eq:cap_level}
+ \hspace*{-0.2in}    \alpha_i^* = \left\{ \begin{array}{ll} \displaystyle \frac{\sum_{l\not\in\Omega_{\rm RN}} \eta_l}{n+1-|\Omega_{\rm RN}|}\,\eta_i^{-1}  & i\not \in\Omega_{\rm RN}, \\[8pt]
+    1 & i\in\Omega_{\rm RN},
+    \end{array} \right. \label{eq:alpha_i_1}
 \end{equation}
+where $\Omega_{\rm RN}$ is the bid-saturated set defined by $\Omega_{\rm RN}^{(n)}$, with initial value 
+\begin{equation}
+    \Omega_{\rm RN}^{(1)} = \Bigl\{j\in\Omega:\eta_j<\tfrac{1}{n+1}\Bigr\}, \label{eq:Omega_RN_1}
+\end{equation}
+and the $k$th recursion
+\begin{equation}
+    \Omega_{\rm RN}^{(k+1)} = \Omega_{\rm RN}^{(k)} 
+    \cup\left\{j\notin\Omega_{\rm RN}^{(k)}:\eta_j<\frac{\sum_{l\notin\Omega_{\rm RN}^{(k)}}\eta_l}{n+1-|\Omega_{\rm RN}^{(k)}|}\right\}.
+    \label{eq:Omega_RN_iter}
+\end{equation}
+Furthermore, the total profit $\Pi$ in \eqref{eq:Pi_exp} is optimized with}
+\[
+    g^{RN}(\boldsymbol{\alpha}^*) =  \frac{\sum_{j\not\in\Omega_{\rm RN}} \eta_j}{(n+1-|\Omega_{\rm RN}|)^2}
+    \Biggl[ n-|\Omega_{\rm RN}| +\sum_{j\in\Omega_{\rm RN}} \eta_j \Biggr]
+    (x_r^o)^2.
+\]
 
-\hl{where \mbox{$\Omega_{\rm ERS}$} is the set of saturated operators and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$}.}
+\noindent \textbf{Proof:} It follows from \eqref{eq:p1Ji=0} with $\beta_i=0$ and from $\sum_i\eta_i=1$ that, for all $i$,
+\begin{equation*}
+  \sum_{j\in\Omega} \alpha_j\eta_j + \alpha_i \eta_i=1.
+\end{equation*}
+Since $\alpha_j=1$ for $j\in\Omega_{\rm RN}$, the above equation becomes
+\[ \sum_{j\not\in\Omega_{\rm RN}} \alpha_j \eta_j + \alpha_i \eta_i
+   = \sum_{l\not\in\Omega_{\rm RN}} \eta_l, \qquad \forall\, i\notin\Omega_{\rm RN},  \]
+which implies $\alpha_i \eta_i$ is invariant for $i\notin\Omega_{\rm RN}$. Summing up the above equation for all $i\notin\Omega_{\rm RN}$, we have 
+\[  \sum_{j\not\in\Omega_{\rm RN}} \alpha_j \eta_j = \frac{n - |\Omega_{\rm RN}|}{n+1 - |\Omega_{\rm RN}|} \sum_{l\not\in\Omega_{\rm RN}} \eta_l. \]
+Combining the above two equations yield solution \eqref{eq:alpha_i_1}.
 
-\noindent\textbf{\hl{Proof:}} \hl{(a) With \mbox{$\beta_i=0$}, the sign of the derivative in \mbox{\eqref{eq:p1_Ji}} is the sign of \mbox{$x_r^o-Q-\alpha_i x_i^o$}. Strict concavity gives the stated interior or capped bid. Summing yields \mbox{$Q=\sum_i\min\{x_i^o,x_r^o-Q\}$}. The right side is continuous and nonincreasing from \mbox{$x_r^o$} to zero on \mbox{$[0,x_r^o]$}, so exactly one total, and hence one bid vector, solves this equation.}
+It follows from \eqref{eq:F} that
+\begin{eqnarray}
+f(\boldsymbol{\alpha}^*) & = & \sum_{i\not\in\Omega_{\rm RN}} \alpha_i \eta_i + \sum_{j\in\Omega_{\rm RN}} \eta_j \nonumber \\
+& = & \frac{n-|\Omega_{\rm RN}|}{n+1-|\Omega_{\rm RN}|} +\frac{\sum_{j\in\Omega_{\rm RN}} \eta_j}{n+1-|\Omega_{\rm RN}|},
+\label{eq:f_RN_1}
+\end{eqnarray}
+and $g(\boldsymbol{\alpha}^*)=f(\boldsymbol{\alpha}^*)\bigl[1-f(\boldsymbol{\alpha}^*)\bigr](x_r^o)^2$, which gives the result in the statement.\hfill $\Box$
 
-\hl{(b) By \mbox{\eqref{eq:Pi_exp}}, aggregate expected profit is maximized at \mbox{$Q=x_r^o/2$}. Divide this target equally, fix any bids exceeding their forecasts at their caps, and divide the remaining target equally among the remaining operators. Each such step increases their common quantity and fixes at least one more bid. Since the caps sum to \mbox{$x_r^o>Q$}, the procedure terminates with a feasible allocation. Dividing the remaining quantity by each operator's forecast gives \mbox{\eqref{eq:cap_level}}.}
+It follows from \eqref{eq:f_RN_0} and 
+\eqref{eq:f_RN_1} that 
+\[
+   f_{\rm clamped}^{RN} - f_{\rm unclamped}^{RN}
+   = \frac{\bigl(\sum_{j\in\Omega_{\rm RN}}\eta_j\bigr)(n+1) - |\Omega_{\rm RN}|}
+          {\bigl(n+1-|\Omega_{\rm RN}|\bigr)(n+1)} < 0,
+\]
+because every saturated operator satisfies $\eta_j<\frac{1}{n+1}$, hence $\sum_{j\in\Omega_{\rm RN}}\eta_j<|\Omega_{\rm RN}|/(n+1)$. Therefore, whenever overbidding occurs ($\Omega_{\rm RN}\neq\varnothing$), clamped strategy \eqref{eq:alpha_i_1} strictly lowers the value of function $f(\boldsymbol{\alpha}^*)$ from $\tfrac{n}{n+1}$ under unclamped strategy \eqref{eq:alpha_i_0} toward the value $\tfrac12$ under coalition strategy. In other words, the clamped RN total profit strictly exceeds the unclamped RN total profit, but both remain strictly below the Pareto-optimal value (as $f^{RN}(\boldsymbol{\alpha}^*)>\tfrac12=f^{C}(\alpha^*)$ in both cases).
 
-\hl{At this total, \mbox{\eqref{eq:p1_Ji}} vanishes precisely when \mbox{$1+4a_2\beta_i=2\eta_i\alpha_i^*$}. The stated coefficients satisfy this condition and \mbox{$\beta_i\geq-1/(4a_2)$}. By \mbox{\eqref{eq:p2_Ji}}, each bid therefore maximizes its prescribed objective on \mbox{$[0,1]$}. This proves Nash optimality, and aggregate expected-profit maximization gives Pareto optimality in expected profits.}\hfill$\square$
+Similarly, in order to avoid overbidding, an equal risk seeking (ERS) bidding strategy can be developed by replacing Corollary 4 with the following result. 
+
+\noindent \textbf{Corollary 6:} {\it If set
+\begin{equation}
+    \Omega_{\rm ERS}^0 = \Bigl\{j\in\Omega : \eta_j < \tfrac{1}{2n}\Bigr\}
+    \label{eq:overbid_bound}
+\end{equation}
+is not empty, then the constrained ERS and Pareto-optimal bidding strategy is
+\begin{equation}
+    \alpha_i^* \;=\; \begin{cases}
+        1, & i\in\Omega_{\rm ERS},\\[6pt]
+        \displaystyle
+        \frac{\sum_{j\not\in \Omega_{\rm ERS}}\eta_j-\sum_{l\in\Omega_{\rm ERS}}\eta_l}{2\,(n-|\Omega_{\rm ERS}|)\,\eta_i}, & i\not\in\Omega_{\rm ERS},
+    \end{cases}
+    \label{eq:alpha_hetero}
+\end{equation}
+where 
+\begin{equation}
+    \Omega_{\rm ERS}\triangleq\left\{i\in\Omega: \;\; \eta_i < \tfrac{1}{2}\bigl(\max_{l\in\Omega}\eta_l+\min_{j\in\Omega}\eta_j\bigr)\right\}.  
+    \label{eq:partition_Omega}
+\end{equation}
+Under strategy \eqref{eq:alpha_hetero}, 
+$\alpha_i^*\leq 1$ for all $i$, and the total profit $\Pi$ in \eqref{eq:Pi_exp} is maximized with $f(\boldsymbol{\alpha}^*)=\tfrac12$ and $g^{ERS}(\boldsymbol{\alpha}^*)=\tfrac{1}{4}(x_r^o)^2 =g^{\max}$.}
+
+\noindent\textbf{Proof:} When set $\Omega_{\rm ERS}^0$ is not empty, $\beta_i^*$ can no longer be chosen according to \eqref{eq:final_beta}. Instead, $\beta_i^*$ is chosen to be equal within each of the two subgroups and as 
+\begin{equation}
+    \beta_i^* \;=\; \begin{cases}
+        \frac{2\eta_i-1}{4a_2} & i\in\Omega_{\rm ERS}, \\[3pt]
+        \displaystyle\frac{\sum_{j\not\in\Omega_{\rm ERS}}\eta_j-\sum_{l\in\Omega_{\rm ERS}}\eta_j}{4a_2(n-|\Omega_{\rm ERS}|)}-\frac{1}{4a_2}, & i\not\in\Omega_{\rm ERS}
+    \end{cases}.
+    \label{eq:beta_hetero}
+\end{equation}
+It follows that 
+\[
+\begin{aligned}
+    & \sum_i 4a_2\beta_i^* \\
+    =\; & \sum_{i\in\Omega_{\rm ERS}}(2\eta_i-1)  + \sum_{i\not\in\Omega_{\rm ERS}} \left(\tfrac{\sum_{j\not\in\Omega_{\rm ERS}}\eta_j-\sum_{l\in\Omega_{\rm ERS}}\eta_j}{n-|\Omega_{\rm ERS}|}-1\right) \\
+    = & \; 1 - n,
+\end{aligned}
+\]
+which meets condition \eqref{eq:beta_sum_condition} in Theorem 2. We also know from \eqref{eq:alpha_equation} in the proof of Theorem 2 that, in order to achieve Pareto-optimal solution of 
+$f(\boldsymbol{\alpha}^*)=\tfrac{1}{2}$ and
+$g^{ERS}(\boldsymbol{\alpha}^*)=\frac{1}{4}(x_r^o)^2=g^{\max}$, condition 
+\[ \eta_i\alpha_i^*=\tfrac12(1+4a_2\beta_i^*) \] 
+has to hold for every operator. Substituting \eqref{eq:beta_hetero} into the above yields optimal bidding strategy \eqref{eq:alpha_hetero}.
+
+To establish $\alpha_i^*\le1$ for all $i\in\Omega$, it suffices to show that, for $i\not\in\Omega_{\rm ERS}$,
+\begin{equation}
+    \sum_{j\not\in\Omega_{\rm ERS}}\eta_j-\sum_{l\in\Omega_{\rm ERS}}\eta_j
+    \leq 2(n-|\Omega_{\rm ERS}|)\min_{i\not\in\Omega_{\rm ERS}}\eta_i.
+    \label{eq:feas_star}
+\end{equation}
+It follows from the definition of $\Omega_{\rm ERS}$ that
+\[
+\begin{aligned}
+    & \; \sum_{j\not\in\Omega_{\rm ERS}}\eta_j-\sum_{l\in\Omega_{\rm ERS}}\eta_j \\
+    \;\le\; & \; (n-|\Omega_{\rm ERS}|)\max_{j\not\in\Omega_{\rm ERS}}\eta_j -|\Omega_{\rm ERS}|\min_{l\in \Omega_{\rm ERS}}\eta_l\\
+    \;=\; & \; (n-|\Omega_{\rm ERS}|)\left(\max_{j\not\in\Omega_{\rm ERS}}\eta_j+\min_{l\in\Omega_{\rm ERS}}\eta_l\right) -n\min_{l\in \Omega_{\rm ERS}}\eta_l\\
+    \;=\; & \; (n-|\Omega_{\rm ERS}|)\left(\max_{j\not\in\Omega}\eta_j+\min_{l\in\Omega}\eta_l\right) -n\min_{l\in \Omega_{\rm ERS}}\eta_l\\
+     \;\leq \; & \; 2(n-|\Omega_{\rm ERS}|)\left[\tfrac12 \left(\max_{j\not\in\Omega}\eta_j+\min_{l\in\Omega}\eta_l\right) \right]\\
+     \;\leq \; & 2(n-|\Omega_{\rm ERS}|)\min_{i\not\in\Omega_{\rm ERS}}\eta_i,
+\end{aligned}
+\]
+which validates inequality~\eqref{eq:feas_star}. This concludes the overall proof. \hfill $\Box$
+
+Since set $\Omega_{\rm ERS}$ can be generated using the maximal and minimum protocols, distributed algorithm \ref{alg:dist_risk_aware} can be adapted to implemented strategy \eqref{eq:alpha_hetero} as follows. 
+
+\begin{algorithm}[hbt]
+\caption{Distributed and Constrained Nash Solution}
+\label{alg:dist_constrained}
+\begin{algorithmic}[1]
+\State \textbf{Phase 1.} Use the distributed max/min consensus protocols to compute max/min values and midrange as: $\eta_{\max}=\max_{i\in\Omega}\eta_i$, $\eta_{\min}=\min_{i\in\Omega}\eta_i$, and $\eta_c = (\eta_{\max}+\eta_{\min})/2$.
+\State \textbf{Phase 2.} Apply Algorithm \ref{alg:dist_risk_aware}. 
+\If{$\eta_{\min}\geq 1/(2\hat{n}_i)$} 
+    \State $\alpha_i^* = 1/(2\hat{n}_i\eta_i)$
+\Else 
+    \State $i\in \Omega_{\rm ERS}$ if $\eta_i<\eta_c$; otherwise $i\not\in \Omega_{\rm ERS}$
+    \State \textbf{Phase 3.} For $i\not\in \Omega_{\rm ERS}$, use a version of \eqref{eq:xi} to calculate cardinality $(n-|\Omega_{\rm ERS}|)$, and use a version of \eqref{eq:psi} to compute $\sum_{j\not\in \Omega_{\rm ERS}}\eta_j$. 
+    \If{$i\in \Omega_{\rm ERS}$}
+        \State $\alpha_i^* = 1$
+    \Else
+        \State $\alpha_i^*=\dfrac{2\bigl(\sum_{j\not\in \Omega_{\rm ERS}}\eta_j\bigr)-1}{2\,(n-|\Omega_{\rm ERS}|)\,\eta_i}$
+    \EndIf
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+
 
 \section{Illustrative Example \label{sec:examples}}
 
@@ -711,6 +839,9 @@ Several general observations can be seen from the case study:
 
 \subsection{Distributed Implementation and Its Scalability}
 
+\textcolor{red}{Tommy: please re-write and address the following aspects: (1) stability condition when $n$ is unknown, that is, how to choose $\epsilon \in (0,1/\max_i|{\cal N}_i|$ where $\max_i|{\cal N}_i|$ can be found distributively by using a maximum protocol. Optimal choice is $\epsilon =1/(2\max_i|{\cal N}_i|)$. (2) Convergence rate, and tradeoffs on choices of $\epsilon$. (3) Scalability: As $n$ increases, the algorithms are scalable as long as $\max_i|{\cal N}_i|$ does not increase. In the star graph, the utility node does not directly contribute to any consensus value so it can compute the current average directly and $\max_i|{\cal N}_i|$ would not increase for the proposed algorithms. (4) Use a larger system to illustrate the results.}
+
+
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. \st{As the number \mbox{$n$} of renewable operators increases,  Algorithm~1 is fully scalable, specifically, consensus protocols~\mbox{\eqref{eq:xi}}--\mbox{\eqref{eq:psi}} converge geometrically at a rate determined by the algebraic connectivity \mbox{$\lambda_2(L)$}, the second-smallest eigenvalue of graph Laplacian \mbox{$L$}. By Theorem~3.3 of~\mbox{\cite{qu}}, the convergence error satisfies \mbox{$\|z(k) - z_{ss}\one\| \leq (1-\varepsilon\lambda_2)^k \|z(0) - z_{ss}\one\|$} for consensus value \mbox{$z_{ss}$}, so the number of iterations to reach \mbox{$\varepsilon$}-accuracy scales as \mbox{$O\!\left(\log(1/\varepsilon)/\lambda_2\right)$}. For the star graph \mbox{$K_{1,n}$}, the Laplacian eigenvalues are \mbox{$0$}, \mbox{$1$} (with multiplicity \mbox{$n-1$}), and \mbox{$n+1$} (with multiplicity \mbox{$1$}), giving \mbox{$\lambda_2 = 1$} which is independently of \mbox{$n$}. In short, Algorithm~1 converges at a rate that does not degrade as \mbox{$n$} increases, making it well-suited for  participation of numerous renewable operators in electricity markets.}
 \hl{As the number \mbox{$n$} of renewable operators increases, the consensus updates in Algorithm~1 continue to converge geometrically, but the utility exchanges more messages per round.}
 \hl{For synchronous updates on the unit-weight star with \mbox{$n\ge2$} and step size \mbox{$\epsilon=1/[2(n+1)]$}, the number of rounds to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state is \mbox{$O(n\log(1/\delta))$}.}
@@ -757,3 +888,25 @@ The proposed risk aware bidding framework is developed in three steps. First, th
 \bibliography{references}
 
 \end{document}
+
+\hl{Without caps, operator \mbox{$i$} overbids when its forecast share \mbox{$\eta_i$} is below \mbox{$1/(n+1)$} under RN or \mbox{$1/(2n)$} under ERS.}
+
+\noindent\textbf{\hl{Corollary 5:}} \hl{Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is}
+
+\begin{equation}
+\colorbox{yellow}{$\displaystyle
+\alpha_i^*=\begin{cases}
+1,&i\in\Omega_{\rm ERS},\\[3pt]
+\dfrac{1/2-\sum_{j\in\Omega_{\rm ERS}}\eta_j}
+{(n-|\Omega_{\rm ERS}|)\eta_i},&i\notin\Omega_{\rm ERS}.
+\end{cases}$}
+\label{eq:cap_level}
+\end{equation}
+
+\hl{where \mbox{$\Omega_{\rm ERS}$} is the set of saturated operators and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$}.}
+
+\noindent\textbf{\hl{Proof:}} \hl{(a) With \mbox{$\beta_i=0$}, the sign of the derivative in \mbox{\eqref{eq:p1_Ji}} is the sign of \mbox{$x_r^o-Q-\alpha_i x_i^o$}. Strict concavity gives the stated interior or capped bid. Summing yields \mbox{$Q=\sum_i\min\{x_i^o,x_r^o-Q\}$}. The right side is continuous and nonincreasing from \mbox{$x_r^o$} to zero on \mbox{$[0,x_r^o]$}, so exactly one total, and hence one bid vector, solves this equation.}
+
+\hl{(b) By \mbox{\eqref{eq:Pi_exp}}, aggregate expected profit is maximized at \mbox{$Q=x_r^o/2$}. Divide this target equally, fix any bids exceeding their forecasts at their caps, and divide the remaining target equally among the remaining operators. Each such step increases their common quantity and fixes at least one more bid. Since the caps sum to \mbox{$x_r^o>Q$}, the procedure terminates with a feasible allocation. Dividing the remaining quantity by each operator's forecast gives \mbox{\eqref{eq:cap_level}}.}
+
+\hl{At this total, \mbox{\eqref{eq:p1_Ji}} vanishes precisely when \mbox{$1+4a_2\beta_i=2\eta_i\alpha_i^*$}. The stated coefficients satisfy this condition and \mbox{$\beta_i\geq-1/(4a_2)$}. By \mbox{\eqref{eq:p2_Ji}}, each bid therefore maximizes its prescribed objective on \mbox{$[0,1]$}. This proves Nash optimality, and aggregate expected-profit maximization gives Pareto optimality in expected profits.}\hfill$\square$

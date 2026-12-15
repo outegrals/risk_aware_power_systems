@@ -39,7 +39,7 @@ Editor-in-Chief \\
 
 \vspace*{.2in}
 
-\noindent In this revision, we have thoroughly addressed all comments provided by the Associate Editor and Reviewers. An accompanying response letter offers point-by-point explanations of how each comment is addressed, and all changes in the final manuscript are highlighted for clarity. Also, a clean copy is also attached. 
+\noindent In this revision, we have thoroughly addressed all comments provided by the Associate Editor and Reviewers. An accompanying response offers point-by-point explanations of how each comment is addressed, and all changes in the final manuscript are highlighted for clarity. Also, a clean copy is also attached. 
 
 \vspace*{.2in}
 
@@ -68,9 +68,7 @@ Web pages: http://www.ece.ucf.edu/~qu/ and https://rises.research.ucf.edu
 \vspace*{.1in}
 
 \textbf{Response:} 
-
-\vspace*{.2in}
-Thank you for your guidance and for the opportunity to revise our manuscript. We have addressed the reviewers’ comments in the revised manuscript and provide a point-by-point response below.
+Thank you for your guidance and for the opportunity to revise our manuscript. We have addressed all of the reviewers’ comments, explained the advantages of making risk-aware strategies become dependent of forecast mean but not forecast variances, and resolved the privacy leak issue raised as well as all other comments. Attached are our point-by-point responses to the reviewers' comments.
 
 \newpage
 \begin{center}
@@ -81,10 +79,7 @@ Thank you for your guidance and for the opportunity to revise our manuscript. We
 
 \vspace*{.1in}
 
-\textbf{Response:}
-
-\vspace*{.2in}
-Thank you for coordinating the review of our manuscript. We have revised the manuscript in response to the reviewers’ comments and address each comment below.
+\textbf{Response:} Thank you for coordinating the review of our manuscript. We have revised the manuscript in response to the reviewers’ comments and address each of the comments in the subsequent responses.
 
 \newpage
 \begin{center}
@@ -98,26 +93,26 @@ Thank you for coordinating the review of our manuscript. We have revised the man
 % ===== R1 Issue 1 =====
 \item {\it Clarify and rigorously validate the privacy-preserving claim of Algorithm 1; standard consensus may reveal $x_i(0)$}
 
-\textbf{Response:} Thank you for the catch. The reviewer is correct that, in the original manuscript, $x_i^0$ is revealed by the $i$th bidder through $\psi_i(0)$ to its neighbors. This information leakage is now eliminated by choosing $\psi_i(0)$ as a random value and using an additional private variable $h_i(0)=2x_i^0 -\psi(0)$ to ensure the same consensus. 
+\textbf{Response:} Thank you for the catch. The reviewer is correct that, in the original manuscript, $x_i^0$ is revealed by the $i$th bidder through $\psi_i(0)$ to its neighbors. This information leakage is now eliminated by choosing $\psi_i(0)$ as a random value and using an additional private variable $h_i(0)=2x_i^0 -\psi(0)$ to achieve the same consensus of $\tfrac1n\sum_i x_i^o=\tfrac1n x_r^o$ for $\psi_i$. 
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} Algorithm 1 and its related discussion have been revised with \hl{highlighted texts on pages 7 and 8}.
+\textbf{Manuscript revision:} Algorithm 1 and its related discussion have been revised with \hl{highlighted texts on page 7}.
 
 % ===== R1 Issue 2 =====
 \item {\it Explain why the proposed “risk-aware” strategy is largely independent of uncertainty magnitude, and justify the price-deviation risk metric.}
 
-\textbf{Response:} There are two reasons as why the proposed risk-aware strategy becomes independent of forecast uncertainties. First, the uncertainty terms are Gaussian, and their variances and covariances are independent of the bids. Second, the objective functions in (5a) and (5b) contain quadratic penalties whose expectations (provided by (14) and (15)) are weighted sums of covariances/variances and those terms involving the bidding variables $\alpha_i$. This separation renders optimal bidding strategy (11) in terms of the forecast means but independent of covariances/variances. 
+\textbf{Response:} There are two reasons as why the proposed risk-aware strategy becomes independent of forecast uncertainties. First, the uncertainty terms are Gaussian, and their variances and covariances are independent of the bids. Second, the objective functions in (5a) and (5b) contain quadratic penalties on the expectations of price variations whose values (provided by (14) and (15)) are weighted sums of covariances/variances and those terms involving the bidding variables $\alpha_i$. This separation renders optimal bidding strategy (11) in terms of the forecast means but independent of covariances/variances. On the other hand, the alternative choice of objective functions given in Footnote 2 would produce coupled terms of both bidding variables and variances/covariances. Hence, the proposed framework is indeed risk-aware. In comparison, the objective functions in (5a) provide not only economically meaningful solutions but also robustness against forecast errors (as renewable generations exhibit strong spatio-temporal dependencies and their covariances are more complex to determine computationally).  
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} A footnote is added as \hl{highlighted texts on page 5}.
+\textbf{Manuscript revision:} Footnote 2 is expanded with \hl{highlighted texts at the bottom of the left column on page 3}.
 
 % ===== R1 Issue 3 =====
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
-\textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. For instance, 
-in Scenario~1 (Table~II of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
+\textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. \textcolor{red}{Tommy: the following needs to be clarified further. That is, what is the original $\beta_i$ value? If $\beta_1$ is changed to zero, how do $J_i$ change? If you want to talk about $\Pi_i$, then we have to see what happen to the overall system. }
+For instance, in Scenario~1 (Table~II of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
 
 
 \vspace*{.03in}
@@ -132,17 +127,17 @@ The design parameter is clarified with \hl{highlighted text in the left column o
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} Two different bids are explained with \hl{highlighted texts} in the left column of page 8, and the constrained Nash solution is presented in Section VI and with \hl{highlighted texts on page 8}.
+\textbf{Manuscript revision:} Two different bids are explained with \hl{highlighted texts} in the left column of page 3, and the constrained Nash solution is presented in Section VI (with \hl{highlighted section title on page 8} but, for readability, the contents of new Section VI are not highlighted).
 
 % ===== R1 Issue 5 =====
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
-\textbf{Response:} 
+\textbf{Response:} \textcolor{red}{Tommy: This needs further improvement. Scalability and convergence rate are two different issues.}
 We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. 
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The scalability statement, convergence factor, and iteration count are given in Section VII-D with \hl{highlighted text}.
+\textbf{Manuscript revision:} The scalability statement, convergence factor, and iteration count are given in Section VII-D with \hl{highlighted text}. \textcolor{red}{where?}
 
 % ===== R1 Issue 6 =====
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
@@ -159,29 +154,7 @@ The first paragraph of Section II is expanded with \hl{highlighted text on page 
 
 \textbf{Response:} We extended the three-operator example to 100 microgrid operators. For each forecast-error range, we simulated 30 trajectories of 48 hours each. With bid limits applied to both strategies, ERS earned more than risk-neutral bidding (RN) at every range tested. Its advantage narrowed as the maximum deviations from forecast increased.
 
-\begin{center}
-\begin{tabular}{rr|rrr}
-\multicolumn{2}{c|}{Maximum deviation from forecast} & \multicolumn{3}{c}{Mean 48-hour return (\$ per operator)}\\
-Generation & Local demand & ERS & RN & ERS gain\\ \hline
-$0\%$ & $0\%$ & 1690.26 & 1549.35 & 140.91\\
-$\pm15\%$ & $\pm4\%$ & 1687.39 & 1558.32 & 129.06\\
-$\pm30\%$ & $\pm8\%$ & 1680.37 & 1565.08 & 115.29\\
-$\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56
-\end{tabular}
-\end{center}
-
-For the communication study, we ran Algorithm~1 on a 100-operator star from identical initial states at three common step sizes. The table reports completed communication rounds to relative state error below $10^{-6}$.
-
-\begin{center}
-\begin{tabular}{rr}
-Step size & Consensus rounds\\ \hline
-$1/808$ & 28,456\\
-$1/404$ & 14,225\\
-$1/202$ & 7,109
-\end{tabular}
-\end{center}
-
-
+For the communication study, we ran Algorithm~1 on a 100-operator star from identical initial states at three common step sizes. Increasing step sizes increases the amount of rounds needed to reach relative state error below $10^{-6}$
 
 \vspace*{.03in}
 
