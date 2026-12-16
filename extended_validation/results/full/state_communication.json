@@ -18,6 +18,11 @@
       "denominator": 202,
       "rounds": 7109,
       "relative_error": 9.997320994897858E-7
+    },
+    {
+      "denominator": 101,
+      "rounds": 3552,
+      "relative_error": 9.9645326603274375E-7
     }
   ]
 }

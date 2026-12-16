@@ -713,8 +713,8 @@ Several general observations can be seen from the case study:
 \subsection{Distributed Implementation and Its Scalability}
 
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. 
-As the number \mbox{$n$} of renewable operators increases, the consensus updates in Algorithm~1 continue to converge geometrically, but the utility exchanges more messages per round.
-For synchronous updates on the unit-weight star with \mbox{$n\ge2$} and step size \mbox{$\epsilon=1/[2(n+1)]$}, the number of rounds to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state is \mbox{$O(n\log(1/\delta))$}.
+On a fixed undirected graph, the nodes can determine \mbox{$\max_i|\mathcal N_i|$} by exchanging the largest degree seen so far. On the star, the utility already knows this maximum from its own neighbor count and can broadcast it. Each transmitted state has one additional private-state connection, so \mbox{$\epsilon=1/[2(1+\max_i|\mathcal N_i|)]$} is a sufficient common step size without prior knowledge of the operator count.
+Each operator exchanges one message in each direction with the utility per round when the transmitted states are bundled. Thus the work per operator per round is constant, while the utility handles \mbox{$2n$} directed messages. A bounded maximum degree would bound per-node traffic; on the star the utility has degree \mbox{$n$} even though its initial forecast is zero. For this star, with \mbox{$n\ge2$} and synchronous updates, convergence is geometric and \mbox{$O(n\log(1/\delta))$} rounds suffice to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state.
 
 We simulated 100 microgrid operators over 48 hours with 15-minute battery updates and 30 trajectories per forecast-error range. The percentages in the table give maximum deviations from forecast. Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Operators update their forecast net exports and bids each interval. Table~\mbox{\ref{tab:mg100_returns}} compares ERS and RN under the same bid limits. ERS earned more at every range, although its advantage decreased as forecast errors increased. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.
 
@@ -733,7 +733,7 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 \end{tabular}
 \end{table}
 
-Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds.
+Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds. At \mbox{$1/101$}, the augmented update still converges: it is connected and stochastic with positive self-weights at the private states.
 
 \begin{table}[!htbp]
 \centering
@@ -745,7 +745,8 @@ Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative stat
 Step size & Consensus rounds\\ \hline
 $1/808$ & 28,456\\
 $1/404$ & 14,225\\
-$1/202$ & 7,109\\ \hline
+$1/202$ & 7,109\\
+$1/101$ & 3,552\\ \hline
 \end{tabular}
 \end{table}
 

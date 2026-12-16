@@ -7,7 +7,7 @@ n=size(initial,1)-1;
 target=mean(initial(:,1));
 assert(n==100 && max(abs(initial(:,2)+initial(:,3)-2*initial(:,1)))<1e-10);
 tol=1e-6;
-denominators=[808 404 202];
+denominators=[808 404 202 101];
 records=struct([]);
 for denominator=denominators
     gain=1/denominator;
@@ -28,11 +28,11 @@ for denominator=denominators
     assert(relativeError<=tol && abs(sum(shared+hidden)-2*sum(initial(:,1)))<1e-7);
     records=rap.append(records,struct('denominator',denominator,'rounds',rounds,'relative_error',relativeError));
 end
-assert(records(end).rounds==7109);
+assert(records(3).rounds==7109 && records(4).rounds==3552);
 report=struct('status','passed','mode',mode,'operators',n,'tolerance',tol,'records',records);
 rap.save_report(out,'state_communication',report);
 f=figure('Visible','off','Color','w');
-bar([records.rounds]); xticks(1:3); xticklabels({'1/808','1/404','1/202'});
+bar([records.rounds]); xticks(1:4); xticklabels({'1/808','1/404','1/202','1/101'});
 xlabel('Consensus step size'); ylabel('Rounds to relative error 10^{-6}'); grid on
 exportgraphics(f,fullfile(out,'state_communication.png'),'Resolution',180);close(f);
 end
