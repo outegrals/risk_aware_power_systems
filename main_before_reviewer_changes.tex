@@ -557,6 +557,7 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}[\psi_j(k)-\psi_i(k)]\\
 &\quad\colorbox{yellow}{$+\epsilon[\psi_{n+1}(k)-\psi_i(k)]$}\\
 &\quad\colorbox{yellow}{$+\epsilon[h_i(k)-\psi_i(k)]$},\\
+\colorbox{yellow}{$\psi_{n+1}(k+1)$}&\colorbox{yellow}{$=\tfrac1n\sum_{i\in\Omega} \psi_i(k),$} \\
 \colorbox{yellow}{$h_i(k+1)$}&\colorbox{yellow}{$=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
 \end{aligned}
 \label{eq:psi}
@@ -839,11 +840,12 @@ Several general observations can be seen from the case study:
 
 \subsection{Distributed Implementation and Its Scalability}
 
+\textcolor{red}{Tommy: please re-write and address the following aspects after verifying (33) and (34) work:} \textcolor{blue}{ (1) stability condition when $n$ is unknown to the operators but known to the utility, that is, choose $\epsilon \in (0,1/(\max_i|{\cal N}_i|+1)$ where $\max_i|{\cal N}_i|$ can be found distributively by using a maximum protocol. Optimal choice is $\epsilon =1/(2+2\max_i|{\cal N}_i|)$. (2) Convergence rate, and tradeoffs on choices of $\epsilon$. (3) Scalability: As $n$ increases, the algorithms are scalable from the renewable generation operators' perspective as long as $\max_i|{\cal N}_i|$ does not increase. In the star graph, the utility node acts as the node summing all the information and sharing the result with all the operator nodes so that $\max_i|{\cal N}_i|$ would not increase for the proposed algorithms. Utility also ensures convergence to the desired consensus even if the graph among the operators become disconnected. (4) Use a larger system to illustrate the results.}
 
 
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. \st{As the number \mbox{$n$} of renewable operators increases,  Algorithm~1 is fully scalable, specifically, consensus protocols~\mbox{\eqref{eq:xi}}--\mbox{\eqref{eq:psi}} converge geometrically at a rate determined by the algebraic connectivity \mbox{$\lambda_2(L)$}, the second-smallest eigenvalue of graph Laplacian \mbox{$L$}. By Theorem~3.3 of~\mbox{\cite{qu}}, the convergence error satisfies \mbox{$\|z(k) - z_{ss}\one\| \leq (1-\varepsilon\lambda_2)^k \|z(0) - z_{ss}\one\|$} for consensus value \mbox{$z_{ss}$}, so the number of iterations to reach \mbox{$\varepsilon$}-accuracy scales as \mbox{$O\!\left(\log(1/\varepsilon)/\lambda_2\right)$}. For the star graph \mbox{$K_{1,n}$}, the Laplacian eigenvalues are \mbox{$0$}, \mbox{$1$} (with multiplicity \mbox{$n-1$}), and \mbox{$n+1$} (with multiplicity \mbox{$1$}), giving \mbox{$\lambda_2 = 1$} which is independently of \mbox{$n$}. In short, Algorithm~1 converges at a rate that does not degrade as \mbox{$n$} increases, making it well-suited for  participation of numerous renewable operators in electricity markets.}
-\hl{On a fixed undirected graph, the nodes can determine \mbox{$\max_i|\mathcal N_i|$} by exchanging the largest degree seen so far. On the star, the utility already knows this maximum from its own neighbor count and can broadcast it. Each transmitted state has one additional private-state connection, so \mbox{$\epsilon=1/[2(1+\max_i|\mathcal N_i|)]$} is a sufficient common step size without prior knowledge of the operator count.}
-\hl{Each operator exchanges one message in each direction with the utility per round when the transmitted states are bundled. Thus the work per operator per round is constant, while the utility handles \mbox{$2n$} directed messages. A bounded maximum degree would bound per-node traffic; on the star the utility has degree \mbox{$n$} even though its initial forecast is zero. For this star, with \mbox{$n\ge2$} and synchronous updates, convergence is geometric and \mbox{$O(n\log(1/\delta))$} rounds suffice to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state.}
+\hl{As the number \mbox{$n$} of renewable operators increases, the consensus updates in Algorithm~1 continue to converge geometrically, but the utility exchanges more messages per round.}
+\hl{For synchronous updates on the unit-weight star with \mbox{$n\ge2$} and step size \mbox{$\epsilon=1/[2(n+1)]$}, the number of rounds to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state is \mbox{$O(n\log(1/\delta))$}.}
 
 \hl{We simulated 100 microgrid operators over 48 hours with 15-minute battery updates and 30 trajectories per forecast-error range. The percentages in the table give maximum deviations from forecast. Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Operators update their forecast net exports and bids each interval. Table~\mbox{\ref{tab:mg100_returns}} compares ERS and RN under the same bid limits. ERS earned more at every range, although its advantage decreased as forecast errors increased. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.}
 
@@ -862,7 +864,7 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 \end{tabular}}
 \end{table}
 
-\hl{Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds. At \mbox{$1/101$}, the augmented update still converges: it is connected and stochastic with positive self-weights at the private states.}
+\hl{Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds.}
 
 \begin{table}[!htbp]
 \centering
@@ -874,8 +876,7 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 Step size & Consensus rounds\\ \hline
 $1/808$ & 28,456\\
 $1/404$ & 14,225\\
-$1/202$ & 7,109\\
-$1/101$ & 3,552\\ \hline
+$1/202$ & 7,109\\ \hline
 \end{tabular}}
 \end{table}
 
@@ -888,25 +889,3 @@ The proposed risk aware bidding framework is developed in three steps. First, th
 \bibliography{references}
 
 \end{document}
-
-\hl{Without caps, operator \mbox{$i$} overbids when its forecast share \mbox{$\eta_i$} is below \mbox{$1/(n+1)$} under RN or \mbox{$1/(2n)$} under ERS.}
-
-\noindent\textbf{\hl{Corollary 5:}} \hl{Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is}
-
-\begin{equation}
-\colorbox{yellow}{$\displaystyle
-\alpha_i^*=\begin{cases}
-1,&i\in\Omega_{\rm ERS},\\[3pt]
-\dfrac{1/2-\sum_{j\in\Omega_{\rm ERS}}\eta_j}
-{(n-|\Omega_{\rm ERS}|)\eta_i},&i\notin\Omega_{\rm ERS}.
-\end{cases}$}
-\label{eq:cap_level}
-\end{equation}
-
-\hl{where \mbox{$\Omega_{\rm ERS}$} is the set of saturated operators and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$}.}
-
-\noindent\textbf{\hl{Proof:}} \hl{(a) With \mbox{$\beta_i=0$}, the sign of the derivative in \mbox{\eqref{eq:p1_Ji}} is the sign of \mbox{$x_r^o-Q-\alpha_i x_i^o$}. Strict concavity gives the stated interior or capped bid. Summing yields \mbox{$Q=\sum_i\min\{x_i^o,x_r^o-Q\}$}. The right side is continuous and nonincreasing from \mbox{$x_r^o$} to zero on \mbox{$[0,x_r^o]$}, so exactly one total, and hence one bid vector, solves this equation.}
-
-\hl{(b) By \mbox{\eqref{eq:Pi_exp}}, aggregate expected profit is maximized at \mbox{$Q=x_r^o/2$}. Divide this target equally, fix any bids exceeding their forecasts at their caps, and divide the remaining target equally among the remaining operators. Each such step increases their common quantity and fixes at least one more bid. Since the caps sum to \mbox{$x_r^o>Q$}, the procedure terminates with a feasible allocation. Dividing the remaining quantity by each operator's forecast gives \mbox{\eqref{eq:cap_level}}.}
-
-\hl{At this total, \mbox{\eqref{eq:p1_Ji}} vanishes precisely when \mbox{$1+4a_2\beta_i=2\eta_i\alpha_i^*$}. The stated coefficients satisfy this condition and \mbox{$\beta_i\geq-1/(4a_2)$}. By \mbox{\eqref{eq:p2_Ji}}, each bid therefore maximizes its prescribed objective on \mbox{$[0,1]$}. This proves Nash optimality, and aggregate expected-profit maximization gives Pareto optimality in expected profits.}\hfill$\square$

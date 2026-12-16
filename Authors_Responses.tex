@@ -111,9 +111,9 @@ Thank you for your guidance and for the opportunity to revise our manuscript. We
 % ===== R1 Issue 3 =====
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
-\textbf{Response:} The operators jointly choose the design coefficients $\beta_i$ before bidding. The Nash result concerns their bids with these coefficients held fixed. In Scenario~1 (Table~II), all three operators use $\beta_i=-5/3$ ($a_2\beta_i=-1/6$) and bid 50~MW each. If operator~1 switches to $\beta_1=0$, its new objective is $J_1=\Pi_1$. With the other two bids held at 50~MW, its best response under that objective is 100~MW.
+\textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. \textcolor{red}{Tommy: the following needs to be clarified further. That is, what is the original $\beta_i$ value? If $\beta_1$ is changed to zero, how do $J_i$ change? If you want to talk about $\Pi_i$, then we have to see what happen to the overall system. }
+For instance, in Scenario~1 (Table~II of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
 
-Moving from $(50,50,50)$ to $(100,50,50)$~MW raises operator~1's expected profit by \$500/h and lowers each other operator's expected profit by \$500/h. Aggregate renewable profit therefore falls from \$10,800/h to \$10,300/h on the basis used in Table~II. To assess the deviation in the original Nash game, evaluate both bid profiles at the agreed ERS coefficients: the expected squared price spread falls by 500~(\$/MWh)$^2$, so each operator's price-spread contribution falls by \$833.33/h. Thus $J_1$ falls by \$333.33/h and $J_2$ and $J_3$ each fall by \$1,333.33/h. The private profit gain is consistent with a loss under the originally agreed objective.
 
 \vspace*{.03in}
 
@@ -132,13 +132,12 @@ The design parameter is clarified with \hl{highlighted text in the left column o
 % ===== R1 Issue 5 =====
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
-\textbf{Response:} We have corrected the scalability claim. The original statement that the convergence rate is independent of system size overlooked the dependence of the step size on the utility's degree. Each operator communicates with one neighbor per round regardless of system size. The utility, however, has $n$ neighbors and handles $2n$ directed messages per round when the states are bundled. On the star, the utility knows $\max_i|\mathcal N_i|=n$ from its neighbor count and broadcasts the common step size $\epsilon=1/[2(1+\max_i|\mathcal N_i|)]$. The additional unit accounts for each transmitted state's connection to its private state. On a general fixed, connected graph, a maximum-consensus exchange of local degrees supplies the corresponding maximum degree.
-
-For this step size on the star, the state error decays geometrically at fixed $n$, and $O(n\log(1/\delta))$ rounds suffice for relative accuracy $\delta$. In the 100-operator test, reducing the step size from $1/202$ to $1/808$ increased the rounds to relative error $10^{-6}$ from 7,109 to 28,456. At $1/101$, the same initial states reached the tolerance in 3,552 rounds.
+\textbf{Response:} \textcolor{red}{Tommy: This needs further improvements. Scalability and convergence rate are two different issues. See the specific suggestions in the manuscript.}
+\st{We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. }
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section VII-D (page~11) gives the per-round message count and iteration bound. Table~V on the same page reports the step-size comparison.
+\textbf{Manuscript revision:} The scalability statement, convergence factor, and iteration count are given in Section VII-D with \hl{highlighted text}. \textcolor{red}{Add where}
 
 % ===== R1 Issue 6 =====
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
@@ -153,13 +152,15 @@ The first paragraph of Section II is expanded with \hl{highlighted text on page 
 % ===== R1 Issue 7 =====
 \item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
 
-\textbf{Response:} We extended the three-operator example to 100 microgrid operators. For each forecast-error range, we simulated 30 trajectories of 48 hours each. With bid limits applied to both strategies, ERS earned more than risk-neutral bidding (RN) at every range tested. Its advantage narrowed as the maximum deviations from forecast increased.
+\textbf{Response:} \textcolor{red}{Tommy: please direct the answers to the issues raised: 100 microgrid operators, ERS versus RN strategies, convergence comparison (versus 3 operators), and communication, etc.}. 
 
-For the communication study, we ran Algorithm~1 on a 100-operator star from identical initial states at three common step sizes. Increasing step sizes increases the amount of rounds needed to reach relative state error below $10^{-6}$
+\st{We extended the three-operator example to 100 microgrid operators. For each forecast-error range, we simulated 30 trajectories of 48 hours each. With bid limits applied to both strategies, ERS earned more than risk-neutral bidding (RN) at every range tested. Its advantage narrowed as the maximum deviations from forecast increased.
+
+For the communication study, we ran Algorithm~1 on a 100-operator star from identical initial states at three common step sizes. Increasing step sizes increases the amount of rounds needed to reach relative state error below $10^{-6}$}
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section VII-D summarizes the large-system and communication results.
+\textbf{Manuscript revision:} The \hl{highlighted text} in Section VII-D \textcolor{red}{add where} summarizes the large-system and communication results.
 
 \end{enumerate}
 
@@ -188,7 +189,7 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 % ===== R2 Issue 2 =====
 \item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
 
-\textbf{Response:} We agree with the reviewer's calculation. In Table~II, if operators~2 and~3 each keep their 50~MW bid, increasing operator~1's bid from 50 to 100~MW raises its expected profit $\Pi_1$ by \$500/h. Evaluated at the agreed ERS coefficient, the same bid change lowers its price-deviation contribution to $J_1$ by \$833.33/h, so $J_1$ falls by \$333.33/h. The 50~MW bid is therefore a best response for the ERS objective. The \$500/h gain assumes that the other two operators retain their ERS bids. If all three instead maximize expected profit, their risk-neutral equilibrium bids are 75~MW each, and each operator earns less than under ERS.
+\textbf{Response:} \textcolor{red}{This needs to be rewritten} We agree with the reviewer's calculation. In Table~II, if operators~2 and~3 each keep their 50~MW bid, increasing operator~1's bid from 50 to 100~MW raises its expected profit $\Pi_1$ by \$500/h. Evaluated at the agreed ERS coefficient, the same bid change lowers its price-deviation contribution to $J_1$ by \$833.33/h, so $J_1$ falls by \$333.33/h. The 50~MW bid is therefore a best response for the ERS objective. The \$500/h gain assumes that the other two operators retain their ERS bids. If all three instead maximize expected profit, their risk-neutral equilibrium bids are 75~MW each, and each operator earns less than under ERS. \textcolor{red}{What happens to the overall system?} 
 
 \vspace*{.03in}
 
@@ -259,7 +260,7 @@ Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 % ===== R3 Issue 3 =====
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
-\textbf{Response:} In the three-operator example, each renewable operator bids 50~MW under ERS instead of 75~MW under risk-neutral bidding. The total day-ahead renewable bid falls from 225 to 150~MW, so more conventional generation is scheduled day ahead and the day-ahead price rises from \$36 to \$51/MWh. The load buys its 400~MW forecast day ahead. Its expected real-time settlement is unchanged, so the \$15/MWh price increase raises its wholesale payment by \$6,000/h. Of that increase, \$1,125/h goes to renewable operators and \$4,875/h to conventional generators as additional expected profit.
+\textbf{Response:} \textcolor{red}{what happens to the utility and consumers?} In the three-operator example, each renewable operator bids 50~MW under ERS instead of 75~MW under risk-neutral bidding. The total day-ahead renewable bid falls from 225 to 150~MW, so more conventional generation is scheduled day ahead and the day-ahead price rises from \$36 to \$51/MWh. The load buys its 400~MW forecast day ahead. Its expected real-time settlement is unchanged, so the \$15/MWh price increase raises its wholesale payment by \$6,000/h. Of that increase, \$1,125/h goes to renewable operators and \$4,875/h to conventional generators as additional expected profit.
 
 Demand and actual renewable output are fixed for each realization, so changing the bids changes neither the energy served nor the cost of producing it. Total welfare is therefore unchanged in this model. The allocation is Pareto optimal for renewable operators' expected profits; wholesale buyers pay more.
 
@@ -270,7 +271,7 @@ Demand and actual renewable output are fixed for each realization, so changing t
 % ===== R3 Issue 4 =====
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. On the star with $\max_i|\mathcal N_i|=n$ and $\epsilon=1/[2(1+\max_i|\mathcal N_i|)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. 
+\textbf{Response:} \textcolor{red}{This needs to be rewritten} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. 
 
 \vspace*{.03in}
 
@@ -279,7 +280,7 @@ Demand and actual renewable output are fixed for each realization, so changing t
 % ===== R3 Issue 5 =====
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
 
-\textbf{Response:} We simulated 100 microgrid operators over 48 hours, updating battery charge, net exports and bids every 15 minutes. The study enforces battery and export limits and checks conventional dispatch bounds. Network congestion, line flows and fast electrical dynamics remain outside the model. In the separate three-operator benchmark, aggregate expected hourly profit was \$10,727 for ERS, \$9,602 for RN and \$9,412 for mean--variance bidding. The corresponding mean individual profit standard deviations were \$246, \$199 and \$191. 
+\textbf{Response:} \textcolor{red}{The reviewer asks for a lot. We need to think about how to respond.} We simulated 100 microgrid operators over 48 hours, updating battery charge, net exports and bids every 15 minutes. The study enforces battery and export limits and checks conventional dispatch bounds. Network congestion, line flows and fast electrical dynamics remain outside the model. In the separate three-operator benchmark, aggregate expected hourly profit was \$10,727 for ERS, \$9,602 for RN and \$9,412 for mean--variance bidding. The corresponding mean individual profit standard deviations were \$246, \$199 and \$191. 
 
 \vspace*{.03in}
 
@@ -321,7 +322,7 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 % ===== R4 Issue 3 =====
 \item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
 
-\textbf{Response:} In strategy S1-B of Table~III, operator~3 bids 90~MW against an 80~MW forecast, giving $\alpha_3=90/80=1.125$. This strategy permits overbidding. When bids are limited to forecast, $0\leq\alpha_i\leq1$. Corollary~5 gives the constrained risk-neutral Nash equilibrium and shows how to reallocate bids when a forecast cap binds while retaining Pareto optimality in expected profits.
+\textbf{Response:} \textcolor{red}{This needs to be rewritten} In strategy S1-B of Table~III, operator~3 bids 90~MW against an 80~MW forecast, giving $\alpha_3=90/80=1.125$. This strategy permits overbidding. When bids are limited to forecast, $0\leq\alpha_i\leq1$. Corollary~5 gives the constrained risk-neutral Nash equilibrium and shows how to reallocate bids when a forecast cap binds while retaining Pareto optimality in expected profits.
 
 \vspace*{.03in}
 
@@ -330,7 +331,7 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 % ===== R4 Issue 4 =====
 \item[Issue 4.] {\it Lemma 2 permits heterogeneous consensus gains, which do not generally guarantee convergence to the arithmetic average. The authors should specify sufficient conditions for average consensus to ensure the correctness of Algorithm 1.}
 
-\textbf{Response:} The typo of $\epsilon_i$ is corrected. All nodes use the same gain $\epsilon$. For synchronous updates on a fixed, connected, undirected graph, $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|}$ is sufficient in Lemma~2. The update matrix is then symmetric with unit row sums and positive diagonal entries, so the states converge to their initial arithmetic average. In Algorithm~1, each transmitted forecast state has one additional neighbor, its private state. Thus $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|+1}$ suffices for both updates. Since each forecast pair starts with sum $2x_i^o$ and the utility pair starts at zero, the forecast states converge to $x_r^o/(n+1)$.
+\textbf{Response:} \textcolor{red}{This needs to be rewritten}  The typo of $\epsilon_i$ is corrected. All nodes use the same gain $\epsilon$. For synchronous updates on a fixed, connected, undirected graph, $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|}$ is sufficient in Lemma~2. The update matrix is then symmetric with unit row sums and positive diagonal entries, so the states converge to their initial arithmetic average. In Algorithm~1, each transmitted forecast state has one additional neighbor, its private state. Thus $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|+1}$ suffices for both updates. Since each forecast pair starts with sum $2x_i^o$ and the utility pair starts at zero, the forecast states converge to $x_r^o/(n+1)$.
 
 \vspace*{.03in}
 
@@ -348,7 +349,7 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 % ===== R4 Issue 6 =====
 \item[Issue 6.] The numerical studies are limited to a three-operator system, and explicit dynamic microgrid models are absent. The authors should strengthen the numerical validation and clarify the relevance to dynamic microgrid applications.
 
-\textbf{Response:} We extended the three-operator example to 100 microgrid operators over 48 hours. Every 15 minutes, each battery carries its stored energy into the next interval, affecting the operator's available net export and bid. Across 30 trajectories per setting, ERS earned \$115 more than RN per operator when generation and local demand varied by up to $\pm30\%$ and $\pm8\%$ from forecast. Doubling those bounds reduced the gain to \$78. 
+\textbf{Response:} \textcolor{red}{This needs to be rewritten} We extended the three-operator example to 100 microgrid operators over 48 hours. Every 15 minutes, each battery carries its stored energy into the next interval, affecting the operator's available net export and bid. Across 30 trajectories per setting, ERS earned \$115 more than RN per operator when generation and local demand varied by up to $\pm30\%$ and $\pm8\%$ from forecast. Doubling those bounds reduced the gain to \$78. 
 
 \vspace*{.03in}
 
