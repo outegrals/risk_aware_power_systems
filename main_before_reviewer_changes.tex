@@ -541,33 +541,20 @@ where $\mathcal{N}_i$ denotes the set of neighbors of the $i$th agent, and $\eps
 \caption{Distributed Risk-Aware Nash Optimization}
 \label{alg:dist_risk_aware}
 \begin{algorithmic}[1]
-\Require \mbox{$c>0$}; \hl{\mbox{$\Omega=\{1,\cdots,n\}$; ${\cal N}_i \subset \Omega$}}, $\xi_i(0)=1$ for $i\in\Omega$; \hl{\mbox{and $\xi_{n+1}(k)=1$ for all $k$}}.
-\State \mbox{$\psi_{n+1}(0)=0$}; for $i=1,\cdots,n$, \hl{choose a random value for  \mbox{$\psi_i(0)$}, and set \mbox{$h_i(0)=2x_i^o-\psi_i(0)$}}. 
-\Ensure $\alpha_i^*$ for each operator $i$
-\State Run average consensus~\eqref{eq:xi}--\eqref{eq:psi}, \hl{while keeping \mbox{$h_i(k)$} private}, until \mbox{$|\xi_i(k)-\xi_i(k-1)|\leq c$}: for $i \in\Omega$,
-\begin{equation}
-\begin{aligned}
-    \xi_i(k+1)  = & \; \xi_i(k) + \colorbox{yellow}{$\epsilon$} \sum_{j \in \mathcal{N}_i} [\xi_j(k) - \xi_i(k)]  \\
-    & + \colorbox{yellow}{$\epsilon[\xi_{n+1}(k) - \xi_i(k)]$},
-\end{aligned}
-\label{eq:xi}
-\end{equation}
-\begin{equation}
-\begin{aligned}
-\psi_i(k+1)&=\psi_i(k)+\epsilon\sum_{j\in\mathcal N_i}[\psi_j(k)-\psi_i(k)]\\
-&\quad\colorbox{yellow}{$+\epsilon[\psi_{n+1}(k)-\psi_i(k)]$}\\
-&\quad\colorbox{yellow}{$+\epsilon[h_i(k)-\psi_i(k)]$},\\
-\colorbox{yellow}{$\psi_{n+1}(k+1)$}&\colorbox{yellow}{$=\tfrac1n\sum_{i\in\Omega} \psi_i(k),$} \\
-\colorbox{yellow}{$h_i(k+1)$}&\colorbox{yellow}{$=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
-\end{aligned}
-\label{eq:psi}
-\end{equation}
-\State Compute individually $\hat{n}_i = 1/\xi_i - 1$, $\eta_i = x_i^o\xi_i/\psi_i$, and $\beta_i' \triangleq a_2\beta_i = (1-\hat{n}_i)/(4\hat{n}_i)$
-\State Choose $\alpha_i^* = 1/(2\hat{n}_i\eta_i)$.
+\Require \hl{The utility knows \mbox{$n$}; \mbox{$\mathcal N_i$} contains the operator neighbors of \mbox{$i$}. Set \mbox{$\xi_i(0)=1$} and broadcast \mbox{$\xi_{n+1}=1/(n+1)$}.}
+\State \hl{Each operator chooses a random \mbox{$\psi_i(0)$} and sets \mbox{$h_i(0)=2x_i^o-\psi_i(0)$}.}
+\State \hl{For each of the prescribed rounds, the utility collects the current transmitted states and broadcasts \mbox{$\psi_{n+1}(k)=\sum_i\psi_i(k)/n$}. Each operator updates synchronously:}
+\begin{equation}\begin{aligned}
+\colorbox{yellow}{$\xi_i(k+1)=\xi_i(k)+\epsilon\!\sum_{j\in\mathcal N_i}(\xi_j(k)-\xi_i(k))$}\\\colorbox{yellow}{${}+\epsilon(\xi_{n+1}-\xi_i(k)).$}
+\end{aligned}\label{eq:xi}\end{equation}
+\begin{equation}\begin{aligned}
+\colorbox{yellow}{$\psi_i(k+1)=\psi_i(k)+\epsilon\!\sum_{j\in\mathcal N_i}(\psi_j(k)-\psi_i(k))$}\\\colorbox{yellow}{${}+\epsilon(\psi_{n+1}(k)-\psi_i(k))+\epsilon(h_i(k)-\psi_i(k)),$}\\\colorbox{yellow}{$h_i(k+1)=h_i(k)+\epsilon(\psi_i(k)-h_i(k)).$}
+\end{aligned}\label{eq:psi}\end{equation}
+\State \hl{Compute \mbox{$\hat n_i=1/\xi_i-1$}, \mbox{$\eta_i=x_i^o/(\hat n_i\psi_i)$}, \mbox{$\beta_i'=(1/\hat n_i-1)/4$} and \mbox{$\alpha_i^*=1/(2\hat n_i\eta_i)$}.}
 \end{algorithmic}
 \end{algorithm}
 
-The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}, \hl{which incorporates state decomposition \mbox{\cite{wang2019state}} for privacy}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. It follows from Lemma~2, initial conditions $\xi_i(0)$ and $\psi_i(0)$, and protocols \eqref{eq:xi} and \eqref{eq:psi} that $\xi_i(k)\rightarrow \frac{1}{n+1}$ and $\psi_i(k)\rightarrow \frac{1}{n+1}x_r^o$. Therefore, the estimate of $n$, $\eta_i$ and $\beta_i'$ can be computed distributively. There is no explicit sharing of private information, and required information is generated through diffusion of the consensus protocols \eqref{eq:xi} and \eqref{eq:psi}. 
+The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_aware}, \hl{which incorporates state decomposition \mbox{\cite{wang2019state}} for privacy}. Since every participating renewable operator must communicate with the utility, the communication topology among all the participating operators and the utility is guaranteed to be connected. \hl{The utility broadcast preserves the sum of the operator states \mbox{$\sum_i(\psi_i+h_i)=2x_r^o$}. Thus the forecast states converge to \mbox{$x_r^o/n$}, while the count states converge to the utility reference \mbox{$1/(n+1)$}. Only the transmitted states are exchanged.}
 
 Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction and requires no additional peer-to-peer links. 
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
@@ -840,45 +827,21 @@ Several general observations can be seen from the case study:
 
 \subsection{Distributed Implementation and Its Scalability}
 
-\textcolor{red}{Tommy: please re-write and address the following aspects after verifying (33) and (34) work:} \textcolor{blue}{ (1) stability condition when $n$ is unknown to the operators but known to the utility, that is, choose $\epsilon \in (0,1/(\max_i|{\cal N}_i|+1)$ where $\max_i|{\cal N}_i|$ can be found distributively by using a maximum protocol. Optimal choice is $\epsilon =1/(2+2\max_i|{\cal N}_i|)$. (2) Convergence rate, and tradeoffs on choices of $\epsilon$. (3) Scalability: As $n$ increases, the algorithms are scalable from the renewable generation operators' perspective as long as $\max_i|{\cal N}_i|$ does not increase. In the star graph, the utility node acts as the node summing all the information and sharing the result with all the operator nodes so that $\max_i|{\cal N}_i|$ would not increase for the proposed algorithms. Utility also ensures convergence to the desired consensus even if the graph among the operators become disconnected. (4) Use a larger system to illustrate the results.}
 
 
 As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as those under centralized solutions. \st{As the number \mbox{$n$} of renewable operators increases,  Algorithm~1 is fully scalable, specifically, consensus protocols~\mbox{\eqref{eq:xi}}--\mbox{\eqref{eq:psi}} converge geometrically at a rate determined by the algebraic connectivity \mbox{$\lambda_2(L)$}, the second-smallest eigenvalue of graph Laplacian \mbox{$L$}. By Theorem~3.3 of~\mbox{\cite{qu}}, the convergence error satisfies \mbox{$\|z(k) - z_{ss}\one\| \leq (1-\varepsilon\lambda_2)^k \|z(0) - z_{ss}\one\|$} for consensus value \mbox{$z_{ss}$}, so the number of iterations to reach \mbox{$\varepsilon$}-accuracy scales as \mbox{$O\!\left(\log(1/\varepsilon)/\lambda_2\right)$}. For the star graph \mbox{$K_{1,n}$}, the Laplacian eigenvalues are \mbox{$0$}, \mbox{$1$} (with multiplicity \mbox{$n-1$}), and \mbox{$n+1$} (with multiplicity \mbox{$1$}), giving \mbox{$\lambda_2 = 1$} which is independently of \mbox{$n$}. In short, Algorithm~1 converges at a rate that does not degrade as \mbox{$n$} increases, making it well-suited for  participation of numerous renewable operators in electricity markets.}
-\hl{As the number \mbox{$n$} of renewable operators increases, the consensus updates in Algorithm~1 continue to converge geometrically, but the utility exchanges more messages per round.}
-\hl{For synchronous updates on the unit-weight star with \mbox{$n\ge2$} and step size \mbox{$\epsilon=1/[2(n+1)]$}, the number of rounds to reach relative accuracy \mbox{$0<\delta<1$} in the combined \mbox{$(\psi,h)$} state is \mbox{$O(n\log(1/\delta))$}.}
+\hl{On a connected peer graph, a maximum-consensus protocol finds \mbox{$\max_i|\mathcal N_i|$} by having operators repeatedly exchange the largest peer count seen so far. Here each operator instead reports its peer count directly to the utility at initialization. The utility takes the maximum and broadcasts the common step size \mbox{$\epsilon=1/[2(2+\max_i|\mathcal N_i|)]$}, so operators need no prior knowledge of \mbox{$n$}. The two additional connections are to the utility broadcast and the private state. Each operator exchanges states only with its neighbors and the utility. Its work per round stays bounded when its neighbor count stays bounded. The utility averages \mbox{$n$} reports per round and keeps the operators coupled even when their peer graph is disconnected, provided all utility links remain available.}
 
-\hl{We simulated 100 microgrid operators over 48 hours with 15-minute battery updates and 30 trajectories per forecast-error range. The percentages in the table give maximum deviations from forecast. Each battery starts at half capacity and operates between 10 and 90 percent state of charge. Operators update their forecast net exports and bids each interval. Table~\mbox{\ref{tab:mg100_returns}} compares ERS and RN under the same bid limits. ERS earned more at every range, although its advantage decreased as forecast errors increased. Conventional dispatch stayed within bounds over the tested conditional support at all visited states.}
+\hl{Figure~\mbox{\ref{fig:peer_disconnect}} shows how consensus changes when peer links are removed. Each operator starts with two neighbors in a ring and retains its link to the utility throughout. After 20 rounds, we either keep the ring intact, cut it into two chains, or remove all peer links. The initial public-state update combines two peer states, the utility average and the private state. The step-size rule therefore gives \mbox{$\epsilon=1/[2(2+2)]=1/8$}, leaving half the weight on the previous public state for every network size.}
 
-\begin{table}[!htbp]
+\hl{With only utility links, subtracting the operator means from the public and private states in \mbox{\eqref{eq:psi}} gives the disagreement update matrix} \colorbox{yellow}{$\left(\begin{smallmatrix}1-2\epsilon&\epsilon\\\epsilon&1-\epsilon\end{smallmatrix}\right)$}\hl{. Its larger eigenvalue, \mbox{$1-\epsilon(3-\sqrt{5})/2$}, bounds the fraction of forecast-state error remaining per round. At the chosen step size, retaining peer links only adds damping, and the count error in \mbox{\eqref{eq:xi}} decays faster, by a factor of \mbox{$1-\epsilon$}. Thus 283 rounds suffice to reduce both errors to one millionth of their initial norms in all three cases. Halving the step size would increase this bound to 572 rounds.}
+
+\begin{figure}[!htbp]
 \centering
-\caption{\hl{Mean 48-hour return per operator (\$)}}
-\label{tab:mg100_returns}
-\small
-\colorbox{yellow}{\begin{tabular}{rr|rrr}
-\hline
-Generation & Local demand & ERS & RN & ERS gain\\ \hline
-$0\%$ & $0\%$ & 1690.26 & 1549.35 & 140.91\\
-$\pm15\%$ & $\pm4\%$ & 1687.39 & 1558.32 & 129.06\\
-$\pm30\%$ & $\pm8\%$ & 1680.37 & 1565.08 & 115.29\\
-$\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
-\end{tabular}}
-\end{table}
-
-\hl{Table~\mbox{\ref{tab:mg100_gain}} shows the rounds needed to reach relative state error below \mbox{$10^{-6}$} on the 100-operator star from identical initial states. Halving the common step size approximately doubled the number of communication rounds.}
-
-\begin{table}[!htbp]
-\centering
-\caption{\hl{Consensus rounds by step size}}
-\label{tab:mg100_gain}
-\small
-\colorbox{yellow}{\begin{tabular}{rr}
-\hline
-Step size & Consensus rounds\\ \hline
-$1/808$ & 28,456\\
-$1/404$ & 14,225\\
-$1/202$ & 7,109\\ \hline
-\end{tabular}}
-\end{table}
+\includegraphics[width=\columnwidth]{figures/operator_disconnection_by_size.png}
+\caption{\hl{Consensus rounds with the utility star retained throughout. Each operator starts with two peers in a ring.}}
+\label{fig:peer_disconnect}
+\end{figure}
 
 \section{Conclusion}
 

@@ -111,8 +111,21 @@ Thank you for your guidance and for the opportunity to revise our manuscript. We
 % ===== R1 Issue 3 =====
 \item {\it Clarify whether $\beta_i$ is an exogenous risk preference or an endogenous strategic/design variable, and analyze unilateral deviations in $\beta_i$.}
 
-\textbf{Response:} $\beta_i$ are endogenous strategic or design parameters chosen by the operators. Since the choices of $\beta_i$ are made through Nash strategies, any unilateral deviation in $\beta_i$ by operator $i$ would result in a loss for the operator. \textcolor{red}{Tommy: the following needs to be clarified further. That is, what is the original $\beta_i$ value? If $\beta_1$ is changed to zero, how do $J_i$ change? If you want to talk about $\Pi_i$, then we have to see what happen to the overall system. }
-For instance, in Scenario~1 (Table~II of the manuscript), all three operators bid 50~MW under equal risk seeking (ERS). If operator~1 deviates from the agreed ERS coefficient by choosing $\beta_1=0$ while the other two bids remain at 50~MW, its profit-maximizing bid rises to 100~MW. Compared with its ERS bid, operator~1 gains \$500/h in expected profit $\Pi_1$, but its objective $J_1$, evaluated at the agreed ERS coefficient, falls by \$333.33/h.
+\textbf{Response:} The operators jointly choose the design coefficients $\beta_i$ and hold them fixed during bidding. In Scenario~1 (Table~II), all three use $\beta_i=-5/3$ and bid 50~MW each. Suppose operator~1 switches to $\beta_1=0$, so its objective becomes $J_1=\Pi_1$. With the other two bids fixed, its profit-maximizing bid is 100~MW. The day-ahead price then falls from 51 to 41~\$/MWh, while the expected real-time price remains 21~\$/MWh.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Change from ERS (\$/h) & Operator 1 & Operator 2 & Operator 3\\ \hline
+Expected profit $\Pi_i$ & $+500$ & $-500$ & $-500$\\
+Agreed ERS objective $J_i$ & $-333.33$ & $-1{,}333.33$ & $-1{,}333.33$
+\end{tabular}
+\end{center}
+The second row evaluates both bid profiles using the original coefficients. The mean price spread falls from 30 to 20~\$/MWh with unchanged variance, reducing the price-spread contribution to each $J_i$ by \$833.33/h. Operator~1 therefore prefers its original 50~MW bid under the agreed objective. The deviated profile is not a Nash equilibrium of the ERS game.
+
+Aggregate renewable profit falls by \$500/h. The wholesale customer pays \$4,000/h less on its 400~MW day-ahead purchase, and the utility's conventional-generation profit falls by \$3,500/h. 
+
+The deviated profile is also Pareto inefficient in renewable expected profits. For example, the feasible bids $(70,40,40)$~MW restore the original total of 150~MW and its 30~\$/MWh mean spread. Relative to the deviated bids $(100,50,50)$~MW, this allocation raises the three operators' expected profits by \$100/h, \$200/h, and \$200/h, respectively.
+
 
 
 \vspace*{.03in}
@@ -189,11 +202,13 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 % ===== R2 Issue 2 =====
 \item[2.] {\it Showing that every generator earns more when all adopt ERS does not show that unilateral deviation is unprofitable. Using Table I, ERS gives day-ahead quantities (50,50,50) MW. A generator maximizing expected profit can increase its own quantity from 50 to 100 MW, with the other two unchanged, and gain another \$500/h.}
 
-\textbf{Response:} \textcolor{red}{This needs to be rewritten} We agree with the reviewer's calculation. In Table~II, if operators~2 and~3 each keep their 50~MW bid, increasing operator~1's bid from 50 to 100~MW raises its expected profit $\Pi_1$ by \$500/h. Evaluated at the agreed ERS coefficient, the same bid change lowers its price-deviation contribution to $J_1$ by \$833.33/h, so $J_1$ falls by \$333.33/h. The 50~MW bid is therefore a best response for the ERS objective. The \$500/h gain assumes that the other two operators retain their ERS bids. If all three instead maximize expected profit, their risk-neutral equilibrium bids are 75~MW each, and each operator earns less than under ERS. \textcolor{red}{What happens to the overall system?} 
+\textbf{Response:} As the reviewer observes, operator~1 can increase its expected profit by \$500/h if it raises its bid from 50 to 100~MW while the other two bids stay at 50~MW each. In this example (Table~II in the revised manuscript), the higher bid raises the total day-ahead renewable bid from 150 to 200~MW and lowers the day-ahead price from \$51 to \$41/MWh. Each of the other two operators loses \$500/h, so aggregate renewable profit falls by \$500/h. The wholesale customer pays \$4,000/h less, and the utility earns \$3,500/h less from conventional generation. The same demand is served at the same production cost.
+
+The ERS Nash result applies to the objective $J_i$ in (5a) with the agreed coefficient held fixed. For operator~1, the narrower price spread reduces the price-deviation contribution to $J_1$ by \$833.33/h. Its \$500/h profit gain therefore lowers $J_1$ by \$333.33/h. If all three operators choose bids to maximize expected profit alone, their risk-neutral equilibrium is 75~MW each, and each earns \$375/h less than under ERS.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section~II clarifies that operators hold their chosen coefficients fixed during bidding.
+\textbf{Manuscript revision:} The \hl{highlighted text following (5b) on page~3 of Section~II} clarifies that the operators hold their coefficients fixed during bidding.
 
 % ===== R2 Issue 3 =====
 \item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
@@ -260,13 +275,13 @@ Footnote 2 is expanded with \hl{highlighted texts in the left column of page 3}.
 % ===== R3 Issue 3 =====
 \item[3.] {\it The Pareto optimality is achieved by jointly withholding day-ahead bids to raise prices, so the authors should analyze its impact on consumers and market efficiency.}
 
-\textbf{Response:} \textcolor{red}{what happens to the utility and consumers?} In the three-operator example, each renewable operator bids 50~MW under ERS instead of 75~MW under risk-neutral bidding. The total day-ahead renewable bid falls from 225 to 150~MW, so more conventional generation is scheduled day ahead and the day-ahead price rises from \$36 to \$51/MWh. The load buys its 400~MW forecast day ahead. Its expected real-time settlement is unchanged, so the \$15/MWh price increase raises its wholesale payment by \$6,000/h. Of that increase, \$1,125/h goes to renewable operators and \$4,875/h to conventional generators as additional expected profit.
+\textbf{Response:} In the three-operator example, moving from risk-neutral bidding to ERS reduces each renewable operator's day-ahead bid from 75 to 50~MW. The utility therefore schedules more conventional generation day ahead, and the day-ahead price rises from \$36 to \$51/MWh. The wholesale customer buys 400~MW day ahead and pays an additional \$6,000/h. Of this amount, \$1,125/h accrues to the renewable operators and \$4,875/h to the utility, which owns the conventional generators.
 
-Demand and actual renewable output are fixed for each realization, so changing the bids changes neither the energy served nor the cost of producing it. Total welfare is therefore unchanged in this model. The allocation is Pareto optimal for renewable operators' expected profits; wholesale buyers pay more.
+For any given realization of demand and renewable output, both strategies serve the same load at the same production cost. The higher payment therefore redistributes income from the wholesale customer to the generators, leaving total welfare unchanged in this model. The Pareto result applies to the renewable operators' expected profits.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section~VII-B compares wholesale payments, generator profits, and production cost under RN and ERS.
+\textbf{Manuscript revision:} The \hl{highlighted paragraph on page~10 in Section~VII-B} compares wholesale payments, generator profits, and production cost under the two strategies.
 
 % ===== R3 Issue 4 =====
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
