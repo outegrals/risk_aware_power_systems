@@ -1,0 +1,430 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.17}
+\definecolor{uncapped}{HTML}{215A81}
+\definecolor{midpoint}{HTML}{A6441B}
+\definecolor{redistributed}{HTML}{14735D}
+\pgfplotsset{bidplot/.style={
+  width=0.97\linewidth,scale only axis=false,
+  axis lines=left,axis line style={black!65},tick align=outside,
+  tick label style={font=\small},label style={font=\small},
+  ymajorgrids,grid style={black!12},no marks,
+  legend columns=-1,legend cell align=left,
+  legend style={at={(0.5,1.02)},anchor=south,draw=none,font=\small,
+                /tikz/every even column/.append style={column sep=8pt}}
+}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+
+% Each row is from the same simulated 48-hour trajectory. The data for
+% the three figures are embedded so that this file compiles on its own.
+\pgfplotstableread{
+hour uncapped forecast capped
+30 0.326886 0.252329 0.252329
+30.25 0.326786 0.252252 0.252252
+30.5 0.329034 0.253842 0.252021
+30.75 0.343490 0.264584 0.251637
+31 0.372697 0.286138 0.251101
+31.25 0.441535 0.327201 0.250416
+31.5 0.520706 0.371922 0.249585
+31.75 0.591400 0.420222 0.272723
+32 0.662757 0.466759 0.314412
+32.25 0.730217 0.507751 0.354345
+32.5 0.771169 0.541951 0.392351
+32.75 0.797258 0.570500 0.428268
+33 0.816361 0.641907 0.635757
+33.25 0.826839 0.646970 0.646970
+33.5 0.833986 0.647956 0.647956
+33.75 0.839449 0.648847 0.648847
+34 0.840489 0.648847 0.648847
+34.25 0.840564 0.648847 0.648847
+34.5 0.840564 0.648847 0.648847
+34.75 0.840564 0.648847 0.648847
+35 0.840564 0.648847 0.648847
+35.25 0.840564 0.648847 0.648847
+35.5 0.840564 0.648847 0.648847
+35.75 0.840564 0.648847 0.648847
+36 0.840564 0.648847 0.648847
+}\opdata
+\pgfplotstableread{
+rank forecast midbid forecastbid
+1 0.364994 0.364994 0.364994
+2 0.371890 0.371890 0.371890
+3 0.371922 0.371922 0.371922
+4 0.382414 0.382414 0.382414
+5 0.393322 0.393322 0.393322
+6 0.394403 0.394403 0.394403
+7 0.395991 0.395991 0.395991
+8 0.397789 0.397789 0.397789
+9 0.406627 0.406627 0.406627
+10 0.430739 0.430739 0.430739
+11 0.439670 0.439670 0.439670
+12 0.466719 0.466719 0.466719
+13 0.474294 0.474294 0.474294
+14 0.488036 0.488036 0.488036
+15 0.497534 0.497534 0.497534
+16 0.499269 0.499269 0.499269
+17 0.502457 0.502457 0.502457
+18 0.511880 0.511880 0.511880
+19 0.514767 0.514767 0.514767
+20 0.530652 0.530652 0.530652
+21 0.547981 0.547981 0.540440
+22 0.548231 0.548231 0.540440
+23 0.550178 0.550178 0.540440
+24 0.564386 0.564386 0.540440
+25 0.601464 0.601464 0.540440
+26 0.633207 0.633207 0.540440
+27 0.635297 0.635297 0.540440
+28 0.655796 0.655796 0.540440
+29 0.669762 0.669762 0.540440
+30 0.684009 0.684009 0.540440
+31 0.688260 0.688260 0.540440
+32 0.704827 0.704827 0.540440
+33 0.713511 0.713511 0.540440
+34 0.715775 0.715775 0.540440
+35 0.720925 0.720925 0.540440
+36 0.736987 0.736987 0.540440
+37 0.797872 0.797872 0.540440
+38 0.808326 0.808326 0.540440
+39 0.808619 0.808619 0.540440
+40 0.808674 0.808674 0.540440
+41 0.826904 0.826904 0.540440
+42 0.829459 0.829459 0.540440
+43 0.846970 0.846970 0.540440
+44 0.878629 0.878629 0.540440
+45 0.907905 0.907905 0.540440
+46 0.911905 0.911905 0.540440
+47 0.924742 0.924742 0.540440
+48 0.929831 0.929831 0.540440
+49 0.947893 0.947893 0.540440
+50 0.968920 0.968920 0.540440
+51 0.985667 0.985667 0.540440
+52 0.996038 0.996038 0.540440
+53 0.998854 0.998854 0.540440
+54 1.012589 1.012589 0.540440
+55 1.042424 1.042424 0.540440
+56 1.060822 1.060822 0.540440
+57 1.067416 1.067416 0.540440
+58 1.076245 1.076245 0.540440
+59 1.078256 1.078256 0.540440
+60 1.083437 1.083437 0.540440
+61 1.088297 1.088297 0.540440
+62 1.102756 1.102756 0.540440
+63 1.136848 1.136848 0.540440
+64 1.161189 1.161189 0.540440
+65 1.163603 1.163603 0.540440
+66 1.210923 1.210923 0.540440
+67 1.211657 1.211657 0.540440
+68 1.245592 1.245592 0.540440
+69 1.260239 1.260239 0.540440
+70 1.302677 1.302677 0.540440
+71 1.310274 1.310274 0.540440
+72 1.389157 1.389157 0.540440
+73 1.394908 1.394908 0.540440
+74 1.395300 1.395300 0.540440
+75 1.399781 1.399781 0.540440
+76 1.429448 1.429448 0.540440
+77 1.443143 -0.414017 0.540440
+78 1.494631 -0.414017 0.540440
+79 1.506015 -0.414017 0.540440
+80 1.530709 -0.414017 0.540440
+81 1.548898 -0.414017 0.540440
+82 1.561972 -0.414017 0.540440
+83 1.610131 -0.414017 0.540440
+84 1.615572 -0.414017 0.540440
+85 1.637280 -0.414017 0.540440
+86 1.664649 -0.414017 0.540440
+87 1.720171 -0.414017 0.540440
+88 1.730454 -0.414017 0.540440
+89 1.731920 -0.414017 0.540440
+90 1.749247 -0.414017 0.540440
+91 1.750963 -0.414017 0.540440
+92 1.780748 -0.414017 0.540440
+93 1.863600 -0.414017 0.540440
+94 1.896176 -0.414017 0.540440
+95 1.897685 -0.414017 0.540440
+96 1.914502 -0.414017 0.540440
+97 1.973119 -0.414017 0.540440
+98 2.002433 -0.414017 0.540440
+99 2.009757 -0.414017 0.540440
+100 2.500402 -0.414017 0.540440
+}\rankdata
+% Repeat the last interval's counts at hour 48 for its right endpoint.
+\pgfplotstableread{
+hour overforecast midnegative deliveryviol
+0 16 30 0
+0.25 16 30 0
+0.5 16 30 0
+0.75 16 30 0
+1 16 30 0
+1.25 16 30 0
+1.5 16 30 0
+1.75 16 30 0
+2 16 30 0
+2.25 16 30 0
+2.5 16 30 0
+2.75 16 30 0
+3 16 30 0
+3.25 16 30 0
+3.5 16 30 0
+3.75 16 30 0
+4 16 30 0
+4.25 16 30 0
+4.5 16 30 0
+4.75 16 30 0
+5 16 30 0
+5.25 16 30 0
+5.5 16 30 0
+5.75 16 30 0
+6 16 30 0
+6.25 16 30 0
+6.5 16 30 0
+6.75 16 30 0
+7 16 30 0
+7.25 16 30 0
+7.5 16 30 0
+7.75 16 30 0
+8 16 30 0
+8.25 15 30 0
+8.5 15 31 0
+8.75 15 31 0
+9 15 0 0
+9.25 17 28 0
+9.5 17 28 0
+9.75 16 29 0
+10 16 30 0
+10.25 16 30 0
+10.5 16 30 0
+10.75 16 30 0
+11 16 30 0
+11.25 16 30 0
+11.5 16 30 0
+11.75 16 30 0
+12 16 30 0
+12.25 16 30 0
+12.5 16 30 0
+12.75 16 30 0
+13 16 30 0
+13.25 16 30 0
+13.5 16 30 0
+13.75 16 30 0
+14 16 30 0
+14.25 16 30 0
+14.5 16 30 0
+14.75 16 30 0
+15 16 30 0
+15.25 16 30 0
+15.5 16 30 0
+15.75 16 30 0
+16 16 30 0
+16.25 16 30 0
+16.5 16 30 0
+16.75 16 30 0
+17 16 30 0
+17.25 16 30 0
+17.5 16 30 0
+17.75 16 30 0
+18 16 30 0
+18.25 16 30 0
+18.5 16 30 0
+18.75 16 30 0
+19 16 30 0
+19.25 16 30 0
+19.5 16 30 0
+19.75 16 30 0
+20 16 30 0
+20.25 16 30 0
+20.5 16 30 0
+20.75 16 30 0
+21 16 30 0
+21.25 16 30 0
+21.5 16 30 0
+21.75 16 30 0
+22 16 30 0
+22.25 16 30 0
+22.5 16 30 0
+22.75 16 30 0
+23 16 30 0
+23.25 16 30 0
+23.5 16 30 0
+23.75 16 30 0
+24 16 30 0
+24.25 16 30 0
+24.5 16 30 0
+24.75 16 30 0
+25 16 30 0
+25.25 16 30 0
+25.5 16 30 0
+25.75 16 30 0
+26 16 30 0
+26.25 16 30 0
+26.5 16 30 0
+26.75 16 30 0
+27 16 30 0
+27.25 16 30 0
+27.5 16 30 0
+27.75 16 30 0
+28 16 30 0
+28.25 16 30 0
+28.5 16 30 0
+28.75 16 30 0
+29 16 30 0
+29.25 16 30 0
+29.5 16 30 0
+29.75 16 30 0
+30 16 30 0
+30.25 16 30 0
+30.5 16 30 0
+30.75 16 30 0
+31 16 30 0
+31.25 21 0 0
+31.5 19 24 0
+31.75 17 29 0
+32 17 29 0
+32.25 15 26 0
+32.5 15 27 0
+32.75 16 27 0
+33 18 29 0
+33.25 16 30 0
+33.5 16 30 0
+33.75 16 30 0
+34 16 30 0
+34.25 16 30 0
+34.5 16 30 0
+34.75 16 30 0
+35 16 30 0
+35.25 16 30 0
+35.5 16 30 0
+35.75 16 30 0
+36 16 30 0
+36.25 16 30 0
+36.5 16 30 0
+36.75 16 30 0
+37 16 30 0
+37.25 16 30 0
+37.5 16 30 0
+37.75 16 30 0
+38 16 30 0
+38.25 16 30 0
+38.5 16 30 0
+38.75 16 30 0
+39 16 30 0
+39.25 16 30 0
+39.5 16 30 0
+39.75 16 30 0
+40 16 30 0
+40.25 16 30 0
+40.5 16 30 0
+40.75 16 30 0
+41 16 30 0
+41.25 16 30 0
+41.5 16 30 0
+41.75 18 30 0
+42 16 30 0
+42.25 16 30 0
+42.5 16 30 0
+42.75 16 30 0
+43 16 30 0
+43.25 16 30 0
+43.5 16 30 0
+43.75 16 30 0
+44 16 30 0
+44.25 16 30 0
+44.5 16 30 0
+44.75 16 30 0
+45 16 30 0
+45.25 16 30 0
+45.5 16 30 0
+45.75 16 30 0
+46 16 30 0
+46.25 16 30 0
+46.5 16 30 0
+46.75 16 30 0
+47 16 30 0
+47.25 16 30 0
+47.5 16 30 0
+47.75 16 30 0
+48 16 30 0
+}\rundata
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Allocating day-ahead bids under forecast and delivery caps}
+\end{center}
+
+\textbf{Setting.}
+In a 48-hour simulation, 100 microgrid operators submit day-ahead bids for 192 consecutive 15-minute delivery intervals. Each bid is a commitment to sell power. Each operator forecasts its available export after serving local demand and accounting for its battery. On this trajectory, renewable generation can deviate from forecast by up to 30\% and local demand by up to 8\%. The equal risk-seeking (ERS) strategy targets half the group's total forecast export in each interval. How should the operators divide that target when some cannot supply an equal share?
+
+\textbf{What does the bound mean?}
+Operator $i$ bids $\alpha_i x_i^o$ MW against a positive mean export forecast $x_i^o$ MW. A forecast cap requires $0\leq\alpha_i\leq1$. The simulation also tests a tighter delivery cap, the smaller of mean export and the tenth percentile of export for that interval. With $n$ operators and total forecast $x_r^o=\sum_i x_i^o$, the uncapped bid is $x_r^o/(2n)$ MW per operator. An operator overbids its forecast whenever this common bid exceeds $x_i^o$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bidplot,height=2.65in,xmin=30,xmax=36,xtick={30,...,36},
+  xlabel={Elapsed time (h)},ylabel={Power (MW)},ymin=0]
+\addplot[black!75,thick,densely dotted,const plot] table[x=hour,y=forecast]{\opdata};
+\addlegendentry{Export forecast}
+\addplot[uncapped,thick,const plot] table[x=hour,y=uncapped]{\opdata};
+\addlegendentry{Uncapped bid}
+\addplot[redistributed,thick,dashed,const plot] table[x=hour,y=capped]{\opdata};
+\addlegendentry{Delivery-capped bid}
+\end{axis}
+\end{tikzpicture}
+\caption{Operator 5's equal share exceeded its forecast in every interval. Six hours are shown. At hour 32.5, the uncapped bid was 0.771~MW against a forecast of 0.542~MW. Its delivery cap reduced its bid to 0.392~MW. Each step spans 15 minutes.}
+\end{figure}
+
+\textbf{Why can the midpoint rule give a negative bid?}
+When any uncapped bid exceeds its forecast, the midpoint rule takes the smallest and largest individual forecasts and averages them. It assigns the full forecast to every operator below that midpoint. Denote this group by $\Omega_{\rm ERS}$. Each remaining operator receives
+\[
+  \alpha_i x_i^o =
+  \frac{x_r^o/2-\sum_{j\in\Omega_{\rm ERS}}x_j^o}
+       {n-|\Omega_{\rm ERS}|}.
+\]
+The numerator is the amount still available. A nonnegative bid requires the selected operators' forecasts to sum to at most $x_r^o/2$. Selecting operators by the midpoint alone can violate that condition.
+
+\textbf{What happened at hour 31.5?}
+The target was $52.071$~MW. The midpoint rule assigned $62.007$~MW to 76 operators. Dividing the remaining $-9.936$~MW among the other 24 gave $-0.414$~MW each. Setting those bids to zero would still leave the group $9.936$~MW above target. This occurs even when the allocation uses the exact forecast inputs.
+
+\clearpage
+\textbf{How does the capped calculation allocate the same target?}
+For individual caps $u_i\geq0$, divide the feasible target $T=\min\{x_r^o/2,\sum_i u_i\}$ equally. Fix any bid exceeding its cap at $u_i$, then divide the remaining target equally among the other operators. Repeat until all bids fit. The final bids have the form $\alpha_i x_i^o=\min\{u_i,t\}$ with $\sum_i\min\{u_i,t\}=T$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bidplot,height=2.45in,xmin=1,xmax=100,xtick={1,20,40,60,76,100},
+  xlabel={Operator rank, from smallest to largest forecast},ylabel={Power (MW)}]
+\addplot[black!75,thick,densely dotted] table[x=rank,y=forecast]{\rankdata};
+\addlegendentry{Forecast cap}
+\addplot[midpoint,only marks,mark=o,mark size=1.4pt] table[x=rank,y=midbid]{\rankdata};
+\addlegendentry{Midpoint bid}
+\addplot[redistributed,thick,dashed] table[x=rank,y=forecastbid]{\rankdata};
+\addlegendentry{Redistributed bid}
+\draw[black!60,thin] (axis cs:1,0) -- (axis cs:100,0);
+\end{axis}
+\end{tikzpicture}
+\caption{All 100 bids at hour 31.5 under the same forecast caps. The midpoint rule gives the first 76 operators their full forecasts and assigns negative bids to the remaining 24. Redistribution fills 20 forecast caps and gives the other 80 operators equal, positive bids. Applying the tighter delivery caps fills 43 caps and also meets the 52.071~MW target.}
+\end{figure}
+
+\textbf{Across the 48-hour run.}
+At least one uncapped bid exceeded its forecast in every interval. Across the run, 23 operators accounted for all 3,082 bids above forecast out of 19,200 individual bids. The midpoint rule produced negative bids in 190 of 192 intervals. Redistribution under delivery caps kept all 19,200 bids between zero and the corresponding operator's cap.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bidplot,height=2.4in,xmin=0,xmax=48,xtick={0,6,...,48},
+  xlabel={Elapsed time (h)},ylabel={Operators per interval},ymin=-1]
+\addplot[uncapped,thick,const plot] table[x=hour,y=overforecast]{\rundata};
+\addlegendentry{Above forecast (uncapped)}
+\addplot[midpoint,thick,dashed,const plot] table[x=hour,y=midnegative]{\rundata};
+\addlegendentry{Below zero (midpoint)}
+\addplot[redistributed,thick,densely dotted,const plot] table[x=hour,y=deliveryviol]{\rundata};
+\addlegendentry{Outside delivery limits}
+\end{axis}
+\end{tikzpicture}
+\caption{Number of operators with an infeasible bid in each 15-minute interval. The zero line shows that every redistributed delivery-capped bid stayed within its limits.}
+\end{figure}
+\end{document}

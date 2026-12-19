@@ -808,7 +808,7 @@ Allocation & $\boldsymbol{\alpha}^*$ & $\Pi_i/x_i^o$\, in \$/(hr$\cdot$MW) & $\P
 ERS S1             & $(0.417,\,0.500,\,0.625)$ & $(33.5,\,36.0,\,39.8)$ & $10{,}800$ \\
 URS S1-A           & $(0.750,\,0.480,\,0.150)$ & $(43.5,\,35.4,\,25.5)$ & $10{,}800$ \\
 URS S1-B & $(0.100,\,0.480,\,1.125)$ & $(24.0,\,35.4,\,54.8)$ & $10{,}800$ \\
-URS S1-C & $(0.100,\,0.480,\,1.000)$ & $(24.2,\,36.4,\,53.0)$ & $10{,}784$ \\
+URS S1-C & $(0.100,\,0.480,\,1.000)$ & $(24.2,\,36.4,\,53.0)$ & \st{10,784}~\hl{10,780} \\
 URS S1-D           & $(0.292,\,0.350,\,1.000)$ & $(29.8,\,31.5,\,51.0)$ & $10{,}800$ \\
 \hline
 \end{tabular}}
@@ -841,6 +841,49 @@ As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as
 \includegraphics[width=\columnwidth]{figures/operator_disconnection_by_size.png}
 \caption{\hl{Consensus rounds with the utility star retained throughout. Each operator starts with two peers in a ring.}}
 \label{fig:peer_disconnect}
+\end{figure}
+
+\subsection{\texorpdfstring{\protect\hl{Bidding With Microgrid Storage}}{Bidding With Microgrid Storage}}
+
+\hl{To examine bidding over successive delivery intervals, we simulated 100 microgrid operators with wind and solar generation, local demand, and battery storage over 48 hours. Every 15 minutes, each operator forecasts the power it can export from its current stored energy and the possible realizations of generation and demand. The battery absorbs surplus power above a local export target or supplies power when generation falls short of the target, subject to its power limit and a stored-energy range of 10--90\% of capacity. The resulting stored energy carries into the next interval.}
+
+\hl{Figure~\mbox{\ref{fig:mg100_tracking}} shows operator~1's centralized ERS bid with and without delivery caps. Its own cap can lower its bid, while redistribution can raise it when other operators reach their caps. Algorithm~1 tracks the uncapped bid. Over 48 hours with forecast deviations bounded by 30\% for generation and 8\% for local demand, the largest difference from the uncapped solution across all 100 operators was below 0.16~W after 283 rounds per interval.}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/mg100_algorithm_tracking.png}
+\caption{\hl{Operator~1's centralized ERS bids with and without delivery caps. Hourly markers show the uncapped Algorithm~1 estimate.}}
+\label{fig:mg100_tracking}
+\end{figure}
+
+\hl{RN and ERS use the same storage policy and the same bid cap, the smaller of mean export and the tenth percentile of export for that interval. The ERS coefficient is adjusted for this cap. For each error range in Table~\mbox{\ref{tab:mg100_returns}}, we evaluate both strategies on the same 30 simulated trajectories. The percentages give the maximum deviations from the generation and local-demand forecasts. The dollar columns give mean returns per operator from day-ahead sales and real-time settlement of actual net exchange, after battery throughput costs. Wider error ranges can change both the delivery cap and the amount settled in real time. Conventional dispatch stayed within its limits over the tested range of realizations at each simulated state.}
+
+\begin{table}[!htbp]
+\centering
+\caption{\hl{48-hour returns for 100 microgrid operators}}
+\label{tab:mg100_returns}
+\small
+\setlength{\tabcolsep}{4pt}
+\colorbox{yellow}{\begin{tabular}{rr|rrr}
+\hline
+\multicolumn{2}{c|}{Max. forecast deviation} & \multicolumn{3}{c}{Mean return (\$/operator)}\\
+Generation & Local demand & ERS & RN & ERS$-$RN\\ \hline
+$0\%$ & $0\%$ & 1690.26 & 1549.35 & 140.91\\
+$\pm15\%$ & $\pm4\%$ & 1687.39 & 1558.32 & 129.06\\
+$\pm30\%$ & $\pm8\%$ & 1680.37 & 1565.08 & 115.29\\
+$\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
+\end{tabular}}
+\end{table}
+
+\hl{With generation and demand deviations of up to \mbox{$\pm30\%$} and \mbox{$\pm8\%$}, respectively, ERS earned \mbox{\$115.29} more per operator over 48 hours. ERS scheduled 23.8~MWh per operator compared with 44.3~MWh under RN. Summing the energy by which actual exports fell short of the bid in each interval gave 20.8~kWh per operator under ERS and 97.3~kWh under RN.}
+
+\hl{With delivery caps in place, the smaller ERS commitments require more conventional generation day ahead, raising the clearing price (Fig.~\mbox{\ref{fig:mg100_prices}}). Both strategies face the same real-time price on this trajectory because realized demand and output are identical.}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/mg100_settlement_prices.png}
+\caption{\hl{Day-ahead and real-time prices under ERS and RN with delivery caps.}}
+\label{fig:mg100_prices}
 \end{figure}
 
 \section{Conclusion}

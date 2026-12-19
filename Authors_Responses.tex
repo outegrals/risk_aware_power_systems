@@ -145,22 +145,21 @@ The design parameter is clarified with \hl{highlighted text in the left column o
 % ===== R1 Issue 5 =====
 \item {\it Revisit the scalability claim because the consensus gain and star-graph node degree depend on $n$.}
 
-\textbf{Response:} \textcolor{red}{Tommy: This needs further improvements. Scalability and convergence rate are two different issues. See the specific suggestions in the manuscript.}
-\st{We have corrected the size-independent convergence claim. For the revised state-decomposition update on a unit-weight star with $n\ge2$, synchronous updates and a common step size $\epsilon=1/[2(n+1)]$ give geometric convergence. To reach relative accuracy $0<\delta<1$ in the combined $(\psi,h)$ state, $O(n\log(1/\delta))$ rounds suffice. Thus more operators require more rounds for the same relative accuracy. The utility also exchanges $2n$ directed messages per round when $\xi_i$ and $\psi_i$ are sent together. }
+\textbf{Response:} We have corrected the scalability claim. The reviewer is correct that the utility has $n$ neighbors. In the revised Algorithm~1, the utility averages $n$ reports per round, while each operator communicates only with the utility and its peers. The utility selects the common step size from the largest number of operator peers. In Fig.~4, each operator starts with two peers, so $\epsilon=1/8$ for every system size tested. With all utility links available, 283 rounds suffice to reduce both consensus errors to one millionth of their initial values, whether the peer ring remains intact, splits into two chains, or loses all its links. Thus, for these configurations, the round bound is independent of $n$, while the utility's work per round grows with $n$.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The scalability statement, convergence factor, and iteration count are given in Section VII-D with \hl{highlighted text}. \textcolor{red}{Add where}
+\textbf{Manuscript revision:} The \hl{highlighted text in Section~VII-D on page~11} explains the step-size choice, the convergence bound, and the utility's work per round. Figure~4 shows the measured round counts.
 
 % ===== R1 Issue 6 =====
 \item {\it Strengthen the connection to dynamic microgrids and cyber-physical microgrid scope; the current formulation is primarily an electricity-market model.}
 
-\textbf{Response:} Thank you for your comment. A brief summary of microgrid functions related to this work is added. 
+\textbf{Response:} A microgrid aggregator bids the power available for export after serving local demand. In the 100-operator example, each battery's stored energy limits how much the microgrid can export in the next 15-minute interval. The aggregator uses that forecast to bid, and deviations from its commitment are settled in real time. With generation and demand errors bounded by $\pm30\%$ and $\pm8\%$, respectively, ERS earned \$115.29 more per operator than RN over 48 hours on the same physical trajectories. Voltage regulation remains the responsibility of local controllers.
 
 \vspace*{.03in}
 
 \textbf{Manuscript revision:}
-The first paragraph of Section II is expanded with \hl{highlighted text on page 2}.
+The \hl{highlighted opening paragraph of Section~II on page~2} describes the aggregator's role. The \hl{highlighted subsection ``Bidding With Microgrid Storage'' (Section~VII-E, page~12)} relates stored energy to feasible bids and reports 48-hour returns in Table~IV.
 
 % ===== R1 Issue 7 =====
 \item {\it Provide substantially stronger numerical validation, including larger systems, uncertainty sensitivity, and communication/convergence studies.}
@@ -206,9 +205,11 @@ A clarification is added in Section II with \hl{highlighted text at the bottom o
 
 The ERS Nash result applies to the objective $J_i$ in (5a) with the agreed coefficient held fixed. For operator~1, the narrower price spread reduces the price-deviation contribution to $J_1$ by \$833.33/h. Its \$500/h profit gain therefore lowers $J_1$ by \$333.33/h. If all three operators choose bids to maximize expected profit alone, their risk-neutral equilibrium is 75~MW each, and each earns \$375/h less than under ERS.
 
+
 \vspace*{.03in}
 
 \textbf{Manuscript revision:} The \hl{highlighted text following (5b) on page~3 of Section~II} clarifies that the operators hold their coefficients fixed during bidding.
+
 
 % ===== R2 Issue 3 =====
 \item[3.] {\it Variances and covariances enter the objectives only through terms independent of the bids. The same bidding rules therefore arise in a deterministic version of the model. This substantially limits the claimed contribution concerning uncertainty and risk-aware decisions.}
@@ -286,11 +287,14 @@ For any given realization of demand and renewable output, both strategies serve 
 % ===== R3 Issue 4 =====
 \item[4.] {\it The distributed algorithm is flawed, since unequal consensus gains lead to a weighted rather than simple average, the utility directly receives each operator private forecast, and convergence slows as the number of operators grows, which the authors should correct.}
 
-\textbf{Response:} \textcolor{red}{This needs to be rewritten} Lemma~2 now uses a common gain on a fixed undirected graph with synchronous updates, so the consensus limit is the arithmetic average. Algorithm~1 transmits a randomized initial state and retains the complementary state locally. This prevents direct disclosure of the forecast in the first message; a utility that knows the update weights may still infer a forecast from successive messages on a star. With $n$ operators and $\epsilon=1/[2(n+1)]$, the revised update converges geometrically and $O(n\log(1/\delta))$ rounds suffice to reach relative accuracy $\delta$. The utility exchanges $2n$ directed messages per round. 
+\textbf{Response:} The revised Algorithm~1 uses a common step size and a utility broadcast that preserves the sum of the forecast states, so each operator obtains the arithmetic mean of the forecasts at consensus. Each operator sends a randomized initial value to the trusted utility and keeps the complementary state local. The utility selects the step size from the maximum number of peers per operator, giving the same convergence bound for every network size in Fig.~4.
+
+
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} revises Lemma~2 and Algorithm~1 in Section~V and the scalability analysis in Section~VII.
+\textbf{Manuscript revision:} The \hl{highlighted text in Section~V (pages~7--8)} gives the common-gain update and the randomized initialization. The \hl{highlighted text in Section~VII-D (page~11)} gives the convergence bound for Fig.~4.
+
 
 % ===== R3 Issue 5 =====
 \item[5.] {\it The case study only verifies the closed-form results on a small example, so the authors should add realistic studies with microgrid dynamics, network constraints, and comparisons with existing bidding methods.}
@@ -337,20 +341,20 @@ Correction has been made with \hl{the highlighted sign in equation (15)}.
 % ===== R4 Issue 3 =====
 \item[Issue 3.] {\it The proposed strategies may yield bidding coefficients exceeding unity, as shown in Table III. The authors should clarify the feasible bidding range and discuss the applicability of the theoretical results under practical operating constraints.}
 
-\textbf{Response:} \textcolor{red}{This needs to be rewritten} In strategy S1-B of Table~III, operator~3 bids 90~MW against an 80~MW forecast, giving $\alpha_3=90/80=1.125$. This strategy permits overbidding. When bids are limited to forecast, $0\leq\alpha_i\leq1$. Corollary~5 gives the constrained risk-neutral Nash equilibrium and shows how to reallocate bids when a forecast cap binds while retaining Pareto optimality in expected profits.
+\textbf{Response:} The coefficient $\alpha_i$ is the operator's day-ahead bid divided by its forecast. When overbidding is permitted, $\alpha_i\geq0$ and can exceed one. In S1-B of Table~III, for example, operator~3 bids 90~MW against an 80~MW forecast, giving $\alpha_3=1.125$. When bids are capped at forecast, $0\leq\alpha_i\leq1$. Capping operator~3 at 80~MW in S1-C reduces the total bid from 150 to 140~MW. In S1-D, bids of 35, 35 and 80~MW satisfy all three caps and restore the 150~MW total that maximizes aggregate renewable profit.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section~VI gives the constrained solutions and their proof.
+\textbf{Manuscript revision:} The \hl{highlighted text in Section~II (page~3)} specifies the bid ranges. Section~VI gives the constrained analysis, and the \hl{highlighted text in Section~VII-C (page~11)} explains the capped bids in Table~III.
 
 % ===== R4 Issue 4 =====
 \item[Issue 4.] {\it Lemma 2 permits heterogeneous consensus gains, which do not generally guarantee convergence to the arithmetic average. The authors should specify sufficient conditions for average consensus to ensure the correctness of Algorithm 1.}
 
-\textbf{Response:} \textcolor{red}{This needs to be rewritten}  The typo of $\epsilon_i$ is corrected. All nodes use the same gain $\epsilon$. For synchronous updates on a fixed, connected, undirected graph, $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|}$ is sufficient in Lemma~2. The update matrix is then symmetric with unit row sums and positive diagonal entries, so the states converge to their initial arithmetic average. In Algorithm~1, each transmitted forecast state has one additional neighbor, its private state. Thus $0<\epsilon<\tfrac{1}{\max_i |\mathcal{N}_i|+1}$ suffices for both updates. Since each forecast pair starts with sum $2x_i^o$ and the utility pair starts at zero, the forecast states converge to $x_r^o/(n+1)$.
+\textbf{Response:} Lemma~2 requires synchronous updates on a fixed, connected, undirected graph with a common gain $0<\epsilon<1/\max_i|\mathcal N_i|$. With the same gain at both ends of each link, the two contributions cancel in the sum. The gain bound leaves each node a positive weight on its own state, so the states converge to their initial arithmetic average. In Algorithm~1, the utility sets $\epsilon=1/[2(2+\max_i|\mathcal N_i|)]$ from the maximum number of peers per operator. Broadcasting the mean of the reported states preserves the total $\sum_i(\psi_i+h_i)=2\sum_i x_i^o$ across the $2n$ forecast states, giving the consensus value $\frac{1}{n}\sum_i x_i^o$.
 
 \vspace*{.03in}
 
-\textbf{Manuscript revision:} The \hl{highlighted text} in Section~V specifies synchronous updates on a fixed undirected graph in Lemma~2 and shows the common gain in Algorithm~1.
+\textbf{Manuscript revision:} The \hl{highlighted text in Section~V (pages~7--8)} specifies the update assumptions in Lemma~2 and the averaging rule in Algorithm~1.
 
 % ===== R4 Issue 5 =====
 \item[Issue 5.] {\it Algorithm 1 initializes consensus variables with private generation forecasts, which may be disclosed through communication. The authors should clarify the privacy assumptions and justify the claimed privacy-preserving property.}
