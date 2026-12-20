@@ -74,7 +74,7 @@ In parallel, stochastic and robust optimization models have been developed for m
 In the paper, day-ahead and real-time electricity markets with renewable operators as market participants are analyzed systematically and analytically through the risk aware optimization framework. In this framework, the risk level of renewable operators is parameterized in terms of the penalty on price variations. Optimization of risk level parameters provides the means of moving the Nash equilibrium to the Pareto frontier. In this sense, individual risk level is not merely a preference parameter but a methodology through which self-interested agents can distributively move toward Pareto optimality  with Nash bids for the prescribed objectives. This is analogous to the so-called mechanism design literature~\cite{hurwicz1960optimality,myerson1979incentive} in the sense that,  rather than redesigning the market structure,  the agreed risk coefficients induce a profit-efficient Nash equilibrium. This risk aware optimization methodology is analytically formulated and rigorously analyzed, and it is also shown that the equal risk seeking (ERS) Nash strategy is best at avoiding disparity among the individual payoffs. The proposed distributed algorithm of implementing the ERS Nash strategy exchanges only privacy-preserving information through neighboring communication, in line with standard distributed algorithms \cite{qu, molzahn2017survey, yang2019survey}. This two-layer structure, in which the physical dispatch of renewable generation and microgrids is coordinated through an overlaid communication network, reflects the cyber-physical character of modern microgrids: the cyber layer carries only consensus variables  under the privacy assumptions of Algorithm 1.
 
 
-The remainder of the paper is organized as follows. Section~II formulates the day-ahead and real-time electricity markets in a stochastic setting and introduces risk aware objectives for renewable operators to perform cooperative and noncooperative optimization. In Section~III, coalition bidding strategy and Nash bidding strategy under fixed risk level parameters are derived. In Section~IV, Pareto-optimal condition is obtained for risk level parameters, equal risk seeking (ERS) strategy is synthesized to achieve Pareto optimality. Section~V presents a distributed algorithm for renewable operators to implement their ERS strategies. Illustrative case studies are provided in Section~VI, followed by the concluding remarks in Section~VII.
+The remainder of the paper is organized as follows. Section~II formulates the day-ahead and real-time electricity markets in a stochastic setting and introduces risk aware objectives for renewable operators to perform cooperative and noncooperative optimization. In Section~III, coalition bidding strategy and Nash bidding strategy under fixed risk level parameters are derived. In Section~IV, Pareto-optimal condition is obtained for risk level parameters, equal risk seeking (ERS) strategy is synthesized to achieve Pareto optimality. Section~V presents a distributed algorithm for renewable operators to implement their ERS strategies. Section~VI extends the analysis to constrained bids. Section~VII presents the illustrative examples, and Section~VIII concludes the paper.
 
 \section{Problem Formulation}
 
@@ -513,28 +513,6 @@ All operators gain equally from adopting the risk seeking strategy and moving fr
 
 In what follows, the Pareto-optimal bidding strategy is cast into a distributed optimization algorithm so that {\it minimum} information sharing is needed and privacy is protected.   
 
-\subsection{\texorpdfstring{Bidding Limits and Saturation}{Bidding Limits and Saturation}}
-Without caps, operator \mbox{$i$} overbids when its forecast share \mbox{$\eta_i$} is below \mbox{$1/(n+1)$} under RN or \mbox{$1/(2n)$} under ERS.
-
-\noindent\textbf{Corollary 5:} Under forecast caps \mbox{$0\leq\alpha_i\leq1$}, let \mbox{$Q=\sum_i\alpha_i x_i^o$}. (a) The unique RN equilibrium satisfies \mbox{$\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$}. (b) A Nash allocation attaining the maximum aggregate expected profit is
-
-\begin{equation}
-\mbox{$\displaystyle
-\alpha_i^*=\begin{cases}
-1,&i\in\Omega_{\rm ERS},\\[3pt]
-\dfrac{1/2-\sum_{j\in\Omega_{\rm ERS}}\eta_j}
-{(n-|\Omega_{\rm ERS}|)\eta_i},&i\notin\Omega_{\rm ERS}.
-\end{cases}$}
-\label{eq:cap_level}
-\end{equation}
-
-where \mbox{$\Omega_{\rm ERS}$} is the set of saturated operators and \mbox{$\beta_i=(2\eta_i\alpha_i^*-1)/(4a_2)$}.
-
-\noindent\textbf{Proof:} (a) With \mbox{$\beta_i=0$}, the sign of the derivative in \mbox{\eqref{eq:p1_Ji}} is the sign of \mbox{$x_r^o-Q-\alpha_i x_i^o$}. Strict concavity gives the stated interior or capped bid. Summing yields \mbox{$Q=\sum_i\min\{x_i^o,x_r^o-Q\}$}. The right side is continuous and nonincreasing from \mbox{$x_r^o$} to zero on \mbox{$[0,x_r^o]$}, so exactly one total, and hence one bid vector, solves this equation.
-
-(b) By \mbox{\eqref{eq:Pi_exp}}, aggregate expected profit is maximized at \mbox{$Q=x_r^o/2$}. Divide this target equally, fix any bids exceeding their forecasts at their caps, and divide the remaining target equally among the remaining operators. Each such step increases their common quantity and fixes at least one more bid. Since the caps sum to \mbox{$x_r^o>Q$}, the procedure terminates with a feasible allocation. Dividing the remaining quantity by each operator's forecast gives \mbox{\eqref{eq:cap_level}}.
-
-At this total, \mbox{\eqref{eq:p1_Ji}} vanishes precisely when \mbox{$1+4a_2\beta_i=2\eta_i\alpha_i^*$}. The stated coefficients satisfy this condition and \mbox{$\beta_i\geq-1/(4a_2)$}. By \mbox{\eqref{eq:p2_Ji}}, each bid therefore maximizes its prescribed objective on \mbox{$[0,1]$}. This proves Nash optimality, and aggregate expected-profit maximization gives Pareto optimality in expected profits.\hfill$\square$
 
 \section{Distributed Risk Aware Solutions}
 
@@ -584,6 +562,45 @@ The proposed distributed algorithm is given by Algorithm~\ref{alg:dist_risk_awar
 
 Algorithm~1 operates over an \emph{undirected, static} communication graph in which every renewable operator maintains a direct link with the utility, forming a star topology $K_{1,n}$. This structure guarantees connectivity for any $n \geq 1$: since every operator communicates with the utility, the graph is connected by construction and requires no additional peer-to-peer links. 
 %The analysis assumes synchronous updates and lossless communication links. Robustness to asynchronous operation, link failures, and dynamic operator participation are important extensions beyond the scope of this paper and are noted as future work.
+
+\section{Constrained Nash Solutions}
+
+Without caps, operator $i$ overbids when its forecast share $\eta_i$ is below $1/(n+1)$ under RN or $1/(2n)$ under ERS.
+
+\noindent\textbf{Corollary 5:} Under forecast caps $0\leq\alpha_i\leq1$, let $Q=\sum_i\alpha_i x_i^o$. The unique RN equilibrium satisfies $\alpha_i^*x_i^o=\min\{x_i^o,x_r^o-Q\}$.
+
+\noindent\textbf{Proof:} With $\beta_i=0$, the sign of the derivative in \eqref{eq:p1_Ji} is the sign of $x_r^o-Q-\alpha_i x_i^o$. Strict concavity gives the stated interior or capped bid. Summing yields $Q=\sum_i\min\{x_i^o,x_r^o-Q\}$. The right side is continuous and nonincreasing from $x_r^o$ to zero on $[0,x_r^o]$, so exactly one total, and hence one bid vector, solves this equation. \hfill$\Box$
+
+\noindent\textbf{Corollary 6:} {\it Let operator $i$ have a bid limit $u_i$ MW, with $0\leq u_i\leq x_i^o$ and $x_i^o>0$. The forecast cap corresponds to $u_i=x_i^o$. Let $T=\min\{x_r^o/2,\sum_i u_i\}$. A constrained Nash bidding strategy that maximizes aggregate expected profit is
+\begin{equation}
+  \alpha_i^* x_i^o=\min\{u_i,t\},\qquad \sum_i\min\{u_i,t\}=T,
+  \label{eq:cap_level}
+\end{equation}
+where $0\leq t\leq x_r^o/2$ and the common coefficient satisfies $1+4a_2\beta_i=t/(x_r^o-T)$ for all $i$.}
+
+\noindent\textbf{Proof:} Let $Q=\sum_i\alpha_i x_i^o$. By \eqref{eq:Pi_exp}, the bid-dependent term in aggregate expected profit is $2a_2 Q(x_r^o-Q)$. Its maximum over $0\leq Q\leq\sum_i u_i$ occurs at $Q=T$. The sum in \eqref{eq:cap_level} is continuous in $t$, equals zero at $t=0$, and is at least $T$ at $t=x_r^o/2$. Thus a feasible allocation attaining $T$ exists and is Pareto optimal in expected profits.
+
+At $Q=T$, the derivative in \eqref{eq:p1_Ji} has the sign of $(1+4a_2\beta_i)(x_r^o-T)-\alpha_i x_i^o=t-\alpha_i x_i^o$. It vanishes for an interior bid and is nonnegative at an upper limit. A zero cap permits only a zero bid. Strict concavity by \eqref{eq:p2_Ji} establishes that each bid maximizes its prescribed objective given the others. \hfill$\Box$
+
+Algorithm~\ref{alg:dist_constrained} implements \eqref{eq:cap_level}. At each broadcast, active operators whose caps are below the current share report to the utility. No reports means the minimum active cap meets the share. Otherwise, the utility adds the count and sum of the newly reported caps to its running totals. Each such pass fixes at least one bid, so at most $n$ share broadcasts are needed. Direct reports disclose the newly fixed bids to the utility.
+
+\begin{algorithm}[htb]
+\caption{Distributed and Constrained Nash Solution}
+\label{alg:dist_constrained}
+\begin{algorithmic}[1]
+\State \textbf{Phase 1.} Each operator uses its local cap $u_i$. Initially no bids are fixed ($\Omega_{\rm ERS}=\varnothing$).
+\State \textbf{Phase 2.} Apply Algorithm~\ref{alg:dist_risk_aware}. The utility obtains $\hat x_r^o=n\psi_{n+1}(K)>0$.
+\State \label{line:cap_share}The utility broadcasts $\displaystyle t=\frac{\hat x_r^o/2-\sum_{j\in\Omega_{\rm ERS}}u_j}{n-|\Omega_{\rm ERS}|}$.
+\If{$\min_{i\notin\Omega_{\rm ERS}}u_i\geq t$}
+   \State $\alpha_i^*=t/x_i^o$ for all $i\notin\Omega_{\rm ERS}$.
+\Else
+   \State \textbf{Phase 3.} Each remaining $i$ with $u_i<t$ fixes $\alpha_i^*=u_i/x_i^o$ and joins $\Omega_{\rm ERS}$.
+   \If{$|\Omega_{\rm ERS}|<n$}
+      \State Repeat from line~\ref{line:cap_share} using the updated count and sum of fixed bids.
+   \EndIf
+\EndIf
+\end{algorithmic}
+\end{algorithm}
 
 \section{Illustrative Example \label{sec:examples}}
 
@@ -721,18 +738,18 @@ With only utility links, subtracting the operator means from the public and priv
 
 \subsection{Bidding With Microgrid Storage}
 
-To examine bidding over successive delivery intervals, we simulated 100 microgrid operators with wind and solar generation, local demand, and battery storage over 48 hours. Every 15 minutes, each operator forecasts the power it can export from its current stored energy and the possible realizations of generation and demand. The battery absorbs surplus power above a local export target or supplies power when generation falls short of the target, subject to its power limit and a stored-energy range of 10--90\% of capacity. The resulting stored energy carries into the next interval.
+To examine bidding over successive delivery intervals, we simulated 100 microgrid operators with wind and solar generation, local demand, and battery storage over 48 hours. Every 15 minutes, each operator forecasts the power it can export from its current stored energy and the possible realizations of generation and demand. The battery absorbs surplus power above a local export target or supplies power when generation falls short of the target, subject to its power limit and a stored-energy range of 10--90\% of capacity. The resulting stored energy carries into the next interval. In the 48-hour run shown in Fig.~\mbox{\ref{fig:mg100_tracking}}, Algorithms~1 and~2 gave bids within 0.000022\% of the uncapped and delivery-capped centralized bids, respectively, across all 100 operators and 192 intervals.
 
-Figure~\mbox{\ref{fig:mg100_tracking}} shows operator~1's centralized ERS bid with and without delivery caps. Its own cap can lower its bid, while redistribution can raise it when other operators reach their caps. Algorithm~1 tracks the uncapped bid. Over 48 hours with forecast deviations bounded by 30\% for generation and 8\% for local demand, the largest difference from the uncapped solution across all 100 operators was below 0.16~W after 283 rounds per interval.
+Figure~\mbox{\ref{fig:mg100_tracking}} shows operator~1's bids over 48 hours with forecast deviations bounded by 30\% for generation and 8\% for local demand. In each interval, 15--21 operators overbid because their equal share exceeded their own forecast. Operator~1's uncapped bid stayed within its forecast but exceeded its delivery cap in the five intervals starting at hours 31.25 through 32.25. By hour 32.5, its uncapped bid of 0.771~MW was within its 0.990~MW delivery cap. Algorithm~1 ran for 283 rounds per interval, and Algorithm~2 used three to four additional broadcasts.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/mg100_algorithm_tracking.png}
-\caption{Operator~1's centralized ERS bids with and without delivery caps. Hourly markers show the uncapped Algorithm~1 estimate.}
+\includegraphics[width=\columnwidth]{figures/mg100_cap_bid_comparison.png}
+\caption{Operator~1's centralized ERS bids (lines) and distributed bids (markers). The lower panel enlarges hours 31--33 and shows each 15-minute bid. At hour 31.5, the delivery cap lowers the bid from 0.521 to 0.403~MW.}
 \label{fig:mg100_tracking}
 \end{figure}
 
-RN and ERS use the same storage policy and the same bid cap, the smaller of mean export and the tenth percentile of export for that interval. The ERS coefficient is adjusted for this cap. For each error range in Table~\mbox{\ref{tab:mg100_returns}}, we evaluate both strategies on the same 30 simulated trajectories. The percentages give the maximum deviations from the generation and local-demand forecasts. The dollar columns give mean returns per operator from day-ahead sales and real-time settlement of actual net exchange, after battery throughput costs. Wider error ranges can change both the delivery cap and the amount settled in real time. Conventional dispatch stayed within its limits over the tested range of realizations at each simulated state.
+RN and ERS use the same storage policy and the same bid cap, the smaller of mean export and the tenth percentile of export for that interval. The ERS coefficient is adjusted for this cap. Table~\mbox{\ref{tab:mg100_returns}} reports returns from the centralized, delivery-capped RN and ERS bids on the same 30 trajectories for each error range. The percentages give the maximum deviations from the generation and local-demand forecasts. The dollar columns give mean returns per operator from day-ahead sales and real-time settlement of actual net exchange, after battery throughput costs. Wider error ranges can change both the delivery cap and the amount settled in real time. Conventional dispatch stayed within its limits over the tested range of realizations at each simulated state.
 
 \begin{table}[!htbp]
 \centering
@@ -753,12 +770,12 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 
 With generation and demand deviations of up to \mbox{$\pm30\%$} and \mbox{$\pm8\%$}, respectively, ERS earned \mbox{\$115.29} more per operator over 48 hours. ERS scheduled 23.8~MWh per operator compared with 44.3~MWh under RN. Summing the energy by which actual exports fell short of the bid in each interval gave 20.8~kWh per operator under ERS and 97.3~kWh under RN.
 
-With delivery caps in place, the smaller ERS commitments require more conventional generation day ahead, raising the clearing price (Fig.~\mbox{\ref{fig:mg100_prices}}). Both strategies face the same real-time price on this trajectory because realized demand and output are identical.
+On this trajectory, Algorithm~2 preserves the uncapped ERS total in every interval and therefore yields the same day-ahead price (Fig.~\mbox{\ref{fig:mg100_prices}}). RN schedules more renewable generation and clears at a lower day-ahead price. Both strategies face the same real-time price because realized demand and output are identical.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/mg100_settlement_prices.png}
-\caption{Day-ahead and real-time prices under ERS and RN with delivery caps.}
+\includegraphics[width=\columnwidth]{figures/mg100_cap_settlement_prices.png}
+\caption{Day-ahead prices under delivery-capped ERS and RN, and their common real-time price. Markers show the ERS price obtained with Algorithm~2.}
 \label{fig:mg100_prices}
 \end{figure}
 

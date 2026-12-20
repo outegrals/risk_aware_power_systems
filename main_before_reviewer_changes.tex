@@ -845,14 +845,14 @@ As shown in Table \ref{tab:comparison}, Algorithm 1 produces the same results as
 
 \subsection{\texorpdfstring{\protect\hl{Bidding With Microgrid Storage}}{Bidding With Microgrid Storage}}
 
-\hl{To examine bidding over successive delivery intervals, we simulated 100 microgrid operators with wind and solar generation, local demand, and battery storage over 48 hours. Every 15 minutes, each operator forecasts the power it can export from its current stored energy and the possible realizations of generation and demand. The battery absorbs surplus power above a local export target or supplies power when generation falls short of the target, subject to its power limit and a stored-energy range of 10--90\% of capacity. The resulting stored energy carries into the next interval.}
+\hl{To examine bidding over successive delivery intervals, we simulated 100 microgrid operators with wind and solar generation, local demand, and battery storage over 48 hours. Every 15 minutes, each operator forecasts the power it can export from its current stored energy and the possible realizations of generation and demand. The battery absorbs surplus power above a local export target or supplies power when generation falls short of the target, subject to its power limit and a stored-energy range of 10--90\% of capacity. The resulting stored energy carries into the next interval. In the 48-hour run shown in Fig.~\mbox{\ref{fig:mg100_tracking}}, Algorithm~1 and the iterative cap allocation each gave bids within 0.000022\% of their respective centralized bids across all 100 operators and 192 intervals.}
 
-\hl{Figure~\mbox{\ref{fig:mg100_tracking}} shows operator~1's centralized ERS bid with and without delivery caps. Its own cap can lower its bid, while redistribution can raise it when other operators reach their caps. Algorithm~1 tracks the uncapped bid. Over 48 hours with forecast deviations bounded by 30\% for generation and 8\% for local demand, the largest difference from the uncapped solution across all 100 operators was below 0.16~W after 283 rounds per interval.}
+\hl{Figure~\mbox{\ref{fig:mg100_tracking}} shows operator~1's bids over 48 hours with forecast deviations bounded by 30\% for generation and 8\% for local demand. In each interval, 15--21 operators overbid because their equal share exceeded their own forecast. Operator~1's uncapped bid stayed within its forecast but exceeded its delivery cap in the five intervals starting at hours 31.25 through 32.25. By hour 32.5, its uncapped bid of 0.771~MW was within its 0.990~MW delivery cap. Algorithm~1 ran for 283 rounds per interval.}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/mg100_algorithm_tracking.png}
-\caption{\hl{Operator~1's centralized ERS bids with and without delivery caps. Hourly markers show the uncapped Algorithm~1 estimate.}}
+\includegraphics[width=\columnwidth]{figures/mg100_cap_bid_comparison.png}
+\caption{\hl{Operator~1's centralized ERS bids (lines) and distributed bids (markers). The lower panel enlarges hours 31--33 and shows each 15-minute bid to demonstrate when overbidding occurs.}}
 \label{fig:mg100_tracking}
 \end{figure}
 
@@ -881,8 +881,8 @@ $\pm60\%$ & $\pm16\%$ & 1649.08 & 1571.53 & 77.56\\ \hline
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/mg100_settlement_prices.png}
-\caption{\hl{Day-ahead and real-time prices under ERS and RN with delivery caps.}}
+\includegraphics[width=\columnwidth]{figures/mg100_cap_settlement_prices.png}
+\caption{\hl{Day-ahead prices under delivery-capped ERS and RN, and their common real-time price. Markers show the ERS price obtained with Algorithm~2.}}
 \label{fig:mg100_prices}
 \end{figure}
 
